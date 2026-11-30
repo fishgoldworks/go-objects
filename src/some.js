@@ -1,4 +1,5 @@
 'use strict';
+
 /**
  * Determines whether any own enumerable property matches a value or predicate.
  *
@@ -18,6 +19,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.some(input, 2);        // => true
- * @see https://github.com/koyote130708/go-objects/blob/main/docs/API.md#someobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#someobject-valueorpredicate
  */
 module.exports = require('./internal/collection').some;

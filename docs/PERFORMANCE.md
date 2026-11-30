@@ -4,7 +4,7 @@
 
 ## Current reproduction guidance
 
-The [testing and maintenance guide](project-testing.md#performance) owns current
+The [testing and maintenance guide](../CONTRIBUTING.md#performance) owns current
 comparison commands, including `scripts/test-performance-equivalence.js`, and
 temporary output handling. Reproduction needs the matching original baseline
 archive; do not substitute a registry version. Current [consumer compatibility](../README.md#runtime-support)
@@ -25,7 +25,7 @@ Baseline archive SHA-256: `3852e2c5bcb9e924f7fdd2407dad2a86a47803df4d39133b0ec63
 
 #### 1. Literal deep matchers no longer construct unused paths
 
-Deep search/count/remove/replace operations distinguish a literal matcher from a user predicate. Literal SameValueZero comparisons do not construct an independent callback path for each visited property. `findPath` and `deepFindEntry` still return a fresh path when they find a match. Predicates, replacement callbacks and `shouldDescend` still receive their full independent path arrays, normal arguments and receiver.
+Deep search/count/remove/replace operations distinguish a literal matcher from a user predicate. Literal SameValueZero comparisons do not construct an independent callback path for each visited property. [`findPath`](API.md#findpathobject-valueorpredicate-options) and [`deepFindEntry`](API.md#deepfindentryobject-valueorpredicate-options) still return a fresh path when they find a match. Predicates, replacement callbacks and `shouldDescend` still receive their full independent path arrays, normal arguments and receiver.
 
 For a chain with D links, constructing every prefix path introduces a quadratic sum of path-element copies. The literal-only route removes that work; it does not skip properties, callbacks, cycle detection or maximum-depth checks. A deterministic allocation regression test verifies that paths are created only when a callback/result requires them. These tests failed on the old implementation before the change.
 
@@ -41,7 +41,7 @@ A straightforward bounded Map cache and a single-entry alternative were rejected
 
 #### 3. Fewer temporary key arrays
 
-`keys` appends enumerable symbols to its local string-key array rather than creating both a filtered symbol array and a concatenated array. It retains the original `Object.keys`/`Object.getOwnPropertySymbols` order and enumerable-symbol checks. Iterating operations still recheck enumerability before reading each property, so earlier getters/callbacks and Proxy traps can remove or hide later properties without inherited reads.
+[`keys`](API.md#keysobject) appends enumerable symbols to its local string-key array rather than creating both a filtered symbol array and a concatenated array. It retains the original `Object.keys`/`Object.getOwnPropertySymbols` order and enumerable-symbol checks. Iterating operations still recheck enumerability before reading each property, so earlier getters/callbacks and Proxy traps can remove or hide later properties without inherited reads.
 
 #### 4. Cheaper supported-type classification for cloning
 
@@ -105,7 +105,7 @@ All times are **microseconds per operation**. `deepClone/500-native-objects` is 
 
 #### What these results do and do not show
 
-Repeated dotted and bracket path lookups, small-object key enumeration, literal deep searches, and the array/native-instance clone workloads show the clearest gains. The largest literal-chain gains ranged roughly **15–24×** across the three runs; the aggregate for `deepFind` is about **24×**.
+Repeated dotted and bracket path lookups, small-object key enumeration, literal deep searches, and the array/native-instance clone workloads show the clearest gains. The largest literal-chain gains ranged roughly **15–24×** across the three runs; the aggregate for [`deepFind`](API.md#deepfindobject-valueorpredicate-options) is about **24×**.
 
 **Trade-off:** cycling through 4,096 different short paths produced about **17% higher aggregate time** (0.1902 → 0.2227 µs/op), with paired-run slowdowns of about 10–17%. Cache lookup/admission has a cost when reuse is low. The full results retain this regression rather than reporting only cache hits.
 

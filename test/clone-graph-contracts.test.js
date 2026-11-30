@@ -1,4 +1,5 @@
 'use strict';
+
 // graph identity, descriptor ownership and backing memory (not type admission).
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -12,14 +13,18 @@ for (const method of ['clone', 'deepClone']) {
     const source = { stored: { n: 1 } };
     const getter = function () {
       gets++;
+
       return this.stored;
     };
+
     const setter = function (value) {
       sets++;
       this.stored = value;
     };
+
     Object.defineProperty(source, 'access', { get: getter, set: setter, enumerable: false, configurable: false });
     const copy = O[method](source, { unsupported: 'throw' });
+
     assert.equal(gets, 0);
     assert.equal(sets, 0);
     assert.deepEqual(
@@ -39,10 +44,12 @@ for (const method of ['clone', 'deepClone']) {
     const shared = { n: 1 },
       symbol = Symbol('alias'),
       source = Object.create(null);
+
     for (const key of ['__proto__', 'constructor', 'prototype', symbol])
       Object.defineProperty(source, key, { value: shared, writable: false, configurable: false, enumerable: false });
     Object.preventExtensions(source);
     const copy = O[method](source, { unsupported: 'throw' });
+
     assert.equal(Object.getPrototypeOf(copy), null);
     assert.equal(Object.isFrozen(copy), true);
     assert.deepEqual(Reflect.ownKeys(copy), Reflect.ownKeys(source));
@@ -53,15 +60,18 @@ for (const method of ['clone', 'deepClone']) {
         value: copy[symbol]
       });
     }
+
     assert.equal(copy[symbol] === shared, method === 'clone');
   });
 
   test(`${method} copies RegExp object-valued lastIndex and reconnects it only in deep mode`, () => {
     const source = /state/gy,
       state = { owner: source };
+
     source.lastIndex = state;
     Object.freeze(source);
     const copy = O[method](source, { unsupported: 'throw' });
+
     assert.notEqual(copy, source);
     assert.equal(copy.source, 'state');
     assert.equal(copy.flags, 'gy');
@@ -81,12 +91,14 @@ for (const method of ['clone', 'deepClone']) {
       reads++;
       throw new Error('own member is not a native operation');
     };
+
     for (const name of ['entries', 'set', 'size', Symbol.iterator])
       Object.defineProperty(source, name, { get: getter });
     Object.defineProperty(source, marker, { value: key });
     Object.freeze(source);
     const copy = O[method](source, { unsupported: 'throw' });
     const entries = [...Map.prototype.entries.call(copy)];
+
     assert.equal(entries.length, 1);
     assert.equal(entries[0][0], copy[marker]);
     assert.equal(entries[0][1], copy[marker]);
@@ -104,9 +116,11 @@ for (const method of ['clone', 'deepClone']) {
       reads++;
       throw new Error('do not invoke');
     };
+
     for (const name of ['values', 'add', Symbol.iterator]) Object.defineProperty(source, name, { get: getter });
     Object.defineProperty(source, 'item', { value: item });
     const copy = O[method](source, { unsupported: 'throw' });
+
     assert.equal(Set.prototype.has.call(copy, copy.item), true);
     assert.equal(copy.item === item, method === 'clone');
     assert.equal([...Set.prototype.values.call(copy)].length, 1);
@@ -118,13 +132,16 @@ for (const method of ['clone', 'deepClone']) {
     const buffer = new ArrayBuffer(32),
       bytes = new Uint8Array(buffer),
       view = new Float64Array(buffer, 8, 2);
+
     for (let index = 0; index < bytes.length; index++) bytes[index] = (index * 29 + 7) % 256;
     // Two distinct NaN payloads. Copy bytes rather than comparing numeric NaNs.
     const data = new DataView(buffer);
+
     data.setBigUint64(8, 0x7ff0000000000001n, true);
     data.setBigUint64(16, 0xfff80000000000a5n, true);
     const expected = Array.from(bytes);
     const copy = O[method](view);
+
     assert.notEqual(copy.buffer, buffer);
     assert.equal(copy.byteOffset, 8);
     assert.equal(copy.length, 2);
@@ -137,9 +154,11 @@ for (const method of ['clone', 'deepClone']) {
   test(`${method} preserves non-index numeric-looking typed-array keys while copying indexed bytes`, () => {
     const source = new Uint8Array([3, 7]),
       child = { n: 1 };
+
     for (const key of ['01', '+0', '1e0', ' 0', '1.0'])
       Object.defineProperty(source, key, { value: child, enumerable: false });
     const copy = O[method](source, { unsupported: 'throw' });
+
     assert.deepEqual(Array.from(copy), [3, 7]);
     assert.deepEqual(Reflect.ownKeys(copy), Reflect.ownKeys(source));
     for (const key of ['01', '+0', '1e0', ' 0', '1.0']) {
@@ -154,6 +173,7 @@ for (const method of ['clone', 'deepClone']) {
       view = new DataView(buffer, 4, 6),
       child = { view };
     let gets = 0;
+
     Object.defineProperty(buffer, 'child', { value: child, enumerable: false });
     Object.defineProperty(buffer, 'computed', {
       get() {
@@ -163,6 +183,7 @@ for (const method of ['clone', 'deepClone']) {
     });
     Object.preventExtensions(buffer);
     const copy = O[method](view, { unsupported: 'throw' });
+
     assert.notEqual(copy.buffer, buffer);
     assert.equal(copy.byteOffset, 4);
     assert.equal(copy.byteLength, 6);
@@ -184,9 +205,11 @@ for (const method of ['clone', 'deepClone']) {
     const input = new Proxy(target, {
       getOwnPropertyDescriptor(object, key) {
         if (key === 'later' && failing) throw error;
+
         return Reflect.getOwnPropertyDescriptor(object, key);
       }
     });
+
     assert.throws(
       () => O[method](input),
       (thrown) => thrown === error
@@ -195,6 +218,7 @@ for (const method of ['clone', 'deepClone']) {
     assert.equal(target.later.n, 2);
     failing = false;
     const copy = O[method](input);
+
     assert.notEqual(copy, input);
     assert.deepEqual(copy, target);
     assert.equal(copy.first === target.first, method === 'clone');
@@ -207,6 +231,7 @@ for (const method of ['clone', 'deepClone']) {
     const input = new Proxy(source, {
       getOwnPropertyDescriptor(object, key) {
         if (key === 'first') delete object.gone;
+
         return Reflect.getOwnPropertyDescriptor(object, key);
       },
       get() {
@@ -215,6 +240,7 @@ for (const method of ['clone', 'deepClone']) {
       }
     });
     const copy = O[method](input);
+
     assert.deepEqual(copy, { first: 1 });
     assert.equal(Object.hasOwn(copy, 'gone'), false);
     assert.equal(gets, 0);
@@ -226,6 +252,7 @@ test('deepClone reconnects two backing buffers, multiple views and metadata cycl
     second = new ArrayBuffer(24),
     root = new Uint8Array(first, 4, 8),
     peer = new DataView(second, 2, 8);
+
   first.peer = second;
   second.peer = first;
   first.view = root;
@@ -236,6 +263,7 @@ test('deepClone reconnects two backing buffers, multiple views and metadata cycl
   new Uint8Array(first).fill(3);
   new Uint8Array(second).fill(7);
   const copy = O.deepClone(root, { unsupported: 'throw' });
+
   assert.notEqual(copy, root);
   assert.notEqual(copy.buffer, first);
   assert.notEqual(copy.peer.buffer, second);
@@ -257,6 +285,7 @@ test('deepClone never coalesces equal buffers, equal views or equal record nodes
     first = { n: 1 },
     second = { n: 1 };
   const copy = O.deepClone({ a, b, first, second, again: a, sharedView: new Uint8Array(a.buffer) });
+
   assert.notEqual(copy.a, copy.b);
   assert.notEqual(copy.a.buffer, copy.b.buffer);
   assert.notEqual(copy.first, copy.second);
@@ -276,6 +305,7 @@ test('deepClone preserves one identity through Map keys, Set members, RegExp sta
     map = new Map(),
     set = new Set(),
     regex = /graph/g;
+
   Object.defineProperty(root, symbol, { value: item });
   Object.assign(root, { map, set, regex });
   item.root = root;
@@ -289,6 +319,7 @@ test('deepClone preserves one identity through Map keys, Set members, RegExp sta
   set.add(set);
   for (const value of [root, item, map, set, regex]) Object.freeze(value);
   const copy = O.deepClone(root, { unsupported: 'throw' });
+
   assert.equal(copy.regex.lastIndex, copy[symbol]);
   assert.equal(copy.map.get(copy[symbol]), copy.set);
   assert.equal(copy.map.get(copy.map), copy);
@@ -307,11 +338,13 @@ test('deepClone preserves raw mixed Buffer, BigInt and DataView bytes even when 
     node = Buffer.from(backing, 8, 12),
     big = new BigUint64Array(backing, 8, 2),
     view = new DataView(backing, 4, 24);
+
   new Uint8Array(backing).fill(0x96);
   node.owner = backing;
   const source = new Map([[node, { node, big, view, backing }]]);
   const copy = O.deepClone(source, { unsupported: 'throw' });
   const [[key, value]] = [...copy];
+
   assert.equal(Buffer.isBuffer(key), true);
   assert.equal(value.node, key);
   assert.equal(key.owner, value.backing);
@@ -335,6 +368,7 @@ test('deepClone joins cross-realm buffer/view descriptors to local Map and Set r
   })()`);
   const root = { foreign, map: new Map([[foreign.view, foreign.buffer]]), set: new Set([foreign, foreign.view]) };
   const copy = O.deepClone(root, { unsupported: 'throw' });
+
   assert.equal(copy.foreign.view.buffer, copy.foreign.buffer);
   assert.equal(copy.foreign.buffer.root, copy.foreign);
   assert.equal(copy.foreign.hidden, copy.foreign.view);
@@ -351,14 +385,19 @@ test('deepClone connects native Error stack-hook results into the same copied gr
   const previous = Object.getOwnPropertyDescriptor(Error, 'prepareStackTrace');
   const source = new Error('structured stack');
   const shared = { source };
+
   source.cause = shared;
   let calls = 0;
+
   try {
     Error.prepareStackTrace = () => {
       calls++;
+
       return shared;
     };
+
     const copy = O.deepClone({ source, shared });
+
     assert.equal(calls, 1);
     assert.equal(copy.source.stack, copy.shared);
     assert.equal(copy.source.cause, copy.shared);
@@ -374,15 +413,20 @@ test('deepClone connects native Error stack-hook results into the same copied gr
 test('deepClone keeps reentrant stack-hook cloning in a separate graph context', () => {
   const previous = Object.getOwnPropertyDescriptor(Error, 'prepareStackTrace');
   const shared = { n: 1 };
+
   shared.self = shared;
   const error = new Error('reentrant');
   let nested;
+
   try {
     Error.prepareStackTrace = () => {
       nested = O.deepClone(shared);
+
       return 'stack';
     };
+
     const copy = O.deepClone({ shared, error });
+
     assert.equal(copy.error.stack, 'stack');
     assert.notEqual(nested, shared);
     assert.notEqual(nested, copy.shared);
@@ -398,9 +442,11 @@ test('deepClone copies non-enumerable AggregateError lists with shared causes an
   const opaque = () => 1,
     shared = { opaque },
     error = new AggregateError([shared, shared], 'many', { cause: shared });
+
   delete error.stack; // The contract tested here is descriptor/entry identity, not stack preparation.
   error.errors.push(error);
   const copy = O.deepClone(error);
+
   assert.equal(copy.cause, copy.errors[0]);
   assert.equal(copy.errors[0], copy.errors[1]);
   assert.equal(copy.errors[2], copy);
@@ -409,6 +455,7 @@ test('deepClone copies non-enumerable AggregateError lists with shared causes an
   assert.equal(Object.getOwnPropertyDescriptor(copy, 'errors').enumerable, false);
   assert.throws(() => O.deepClone(error, { unsupported: 'throw' }), TypeError);
   const shallow = O.clone(error, { unsupported: 'throw' });
+
   assert.equal(shallow.errors, error.errors);
   assert.equal(shallow.cause, shared);
 });
@@ -421,11 +468,13 @@ test('deepClone contains failures in a hidden child and can retry without stale 
     {
       ownKeys(target) {
         if (fail) throw failure;
+
         return Reflect.ownKeys(target);
       }
     }
   );
   const root = {};
+
   Object.defineProperty(root, 'child', { value: child });
   assert.throws(
     () => O.deepClone(root),
@@ -435,6 +484,7 @@ test('deepClone contains failures in a hidden child and can retry without stale 
   fail = false;
   const first = O.deepClone(root),
     second = O.deepClone(root);
+
   assert.notEqual(first.child, child);
   assert.notEqual(first.child, second.child);
   assert.equal(first.child.n, 1);
@@ -443,6 +493,7 @@ test('deepClone contains failures in a hidden child and can retry without stale 
 
 test('deepClone keeps opaque internals unexpanded even when another path copies the same child', () => {
   const child = { n: 1 };
+
   class Opaque {
     constructor() {
       this.child = child;
@@ -451,6 +502,7 @@ test('deepClone keeps opaque internals unexpanded even when another path copies 
   const opaque = new Opaque(),
     source = { child, opaque, again: opaque },
     copy = O.deepClone(source);
+
   assert.notEqual(copy.child, child);
   assert.equal(copy.opaque, opaque);
   assert.equal(copy.again, opaque);
@@ -463,25 +515,32 @@ test('deepClone handles a deep alternating Map/Set chain iteratively and closes 
   const depth = 12000,
     root = new Map();
   let tail = root;
+
   for (let index = 0; index < depth; index++) {
     const next = index % 2 ? new Map() : new Set();
+
     if (tail instanceof Map) tail.set('next', next);
     else tail.add(next);
     tail = next;
   }
+
   if (tail instanceof Map) tail.set('root', root);
   else tail.add(root);
   const copy = O.deepClone(root, { unsupported: 'throw' });
   let original = root,
     current = copy;
+
   for (let index = 0; index < depth; index++) {
     assert.ok(current !== original, 'each chain container must be independent');
     const map = original instanceof Map;
+
     original = map ? original.get('next') : original.values().next().value;
     current = map ? current.get('next') : current.values().next().value;
   }
+
   assert.ok(current !== original, 'the terminal chain container must be independent');
   const backReference = current instanceof Map ? current.get('root') : current.values().next().value;
+
   assert.ok(backReference === copy, 'terminal cycle must close onto the copy');
 });
 
@@ -489,19 +548,23 @@ test('deepClone preserves wide distinct nodes and shared metadata without leakin
   const meta = { n: 1 },
     nodes = Array.from({ length: 2000 }, (_, id) => ({ id, meta })),
     root = { nodes, meta, keys: new Map(nodes.map((node) => [node, meta])) };
+
   meta.root = root;
   const copy = O.deepClone(root);
+
   assert.equal(new Set(copy.nodes).size, nodes.length);
   // Keep failures bounded: formatting this entire cyclic graph can exhaust the test worker.
   assert.ok(copy.meta.root === copy, 'shared metadata must point to the copied root');
   for (let index = 0; index < nodes.length; index++) {
     const item = copy.nodes[index];
+
     assert.ok(item !== nodes[index], 'wide node ' + index + ' must be independent');
     assert.equal(item.id, index);
     assert.ok(item.meta === copy.meta, 'wide node ' + index + ' must share cloned metadata');
     assert.ok(copy.keys.get(item) === copy.meta, 'Map key ' + index + ' must be the cloned node');
     assert.equal(copy.keys.has(nodes[index]), false);
   }
+
   copy.meta.n = 2;
   assert.equal(meta.n, 1);
 });

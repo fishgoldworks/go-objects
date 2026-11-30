@@ -7,19 +7,23 @@ import merge = require('go-objects/merge');
 const numbers: Record<string, number> = { n: 1 };
 const labels = setImmutable(numbers, 'label', 'new');
 const stringKey: string = 'label';
+
 // @ts-expect-error Dynamic reads may observe the new string, not only numbers.
 labels[stringKey]?.toFixed();
 const label: string = labels.label;
 const dynamicLabel: number | string | undefined = labels[stringKey];
 const updatedLabels = updateImmutable(numbers, 'label', () => 'new');
+
 // @ts-expect-error updater results must widen the containing dictionary too.
 updatedLabels[stringKey]?.toFixed();
 const wrappedLabels = O(numbers).setImmutable('label', 'new').unwrap();
+
 // @ts-expect-error wrappers must retain the same widened indexer.
 wrappedLabels[stringKey]?.toFixed();
 
 const numeric: Record<number, number> = { 1: 2 };
 const numberedLabels = O.setImmutable(numeric, '3', 'three');
+
 declare const numberKey: number;
 // @ts-expect-error numeric reads alias canonical numeric string keys.
 numberedLabels[numberKey]?.toFixed();
@@ -27,6 +31,7 @@ const knownNumericLabel: string = numberedLabels[3];
 const known = Symbol('known');
 const symbolic: Record<symbol, number> = {};
 const symbolLabels = O.setImmutable(symbolic, known, 'symbol');
+
 declare const symbolKey: symbol;
 // @ts-expect-error symbol-indexed dictionaries are not exempt.
 symbolLabels[symbolKey]?.toFixed();
@@ -34,12 +39,14 @@ const knownSymbolLabel: string = symbolLabels[known];
 
 const patterned: Record<`field_${string}`, number> = {};
 const patternLabels = O.setImmutable(patterned, 'field_label', 'pattern');
+
 declare const patternKey: `field_${string}`;
 // @ts-expect-error template-literal index signatures can contain the written field.
 patternLabels[patternKey]?.toFixed();
 const knownPatternLabel: string = patternLabels.field_label;
 const nested: Record<string, { n: number }> = {};
 const nestedLabels = O.updateImmutable(nested, ['row', 'n'], () => 'new');
+
 // @ts-expect-error the outer dictionary can contain a changed child record.
 nestedLabels[stringKey]?.n.toFixed();
 const nestedKnown: string = nestedLabels.row.n;
@@ -58,16 +65,20 @@ const plainLabel: string = plain.label;
 
 // Any source with indexed keys can overlap later fixed or indexed properties.
 const merged = merge(numbers, { label: 'new' });
+
 // @ts-expect-error first-source index signatures must include override value types.
 merged[stringKey]?.toFixed();
 const mergedValue: number | string | undefined = merged[stringKey];
 const wrappedMerged = O(numbers).merge({ label: 'new' }).unwrap();
+
 // @ts-expect-error same guarantee through the persistent wrapper.
 wrappedMerged[stringKey]?.toFixed();
 const mergedPattern = O.merge(patterned, { field_label: 'new' });
+
 // @ts-expect-error template indexers also overlap literal overrides.
 mergedPattern[patternKey]?.toFixed();
 const mergedSymbols = O.merge(symbolic, { [known]: 'new' });
+
 // @ts-expect-error indexed symbol overrides cannot retain number-only reads.
 mergedSymbols[symbolKey]?.toFixed();
 
@@ -91,6 +102,7 @@ const newFlag: boolean = plainMerge.active;
 // advertise writable properties or array methods which then fail at runtime.
 const frozen = Object.freeze({ n: 1 as number, other: { ok: true } });
 const noOpSet = O.setImmutable(frozen, 'n', 1);
+
 // @ts-expect-error The reused input's readonly property remains readonly.
 noOpSet.n = 2;
 // @ts-expect-error Unchanged readonly properties are not made writable either.
@@ -98,27 +110,35 @@ noOpSet.other = { ok: false };
 const noOpUpdate = O(frozen)
   .updateImmutable('n', (n) => n)
   .unwrap();
+
 // @ts-expect-error updater/wrapper results follow the same readonly contract.
 noOpUpdate.n = 2;
 const noOpUnset = O.unsetImmutable(frozen, 'absent');
+
 // @ts-expect-error Deleting an absent field can reuse the frozen root.
 noOpUnset.n = 2;
 const readonlyRows = Object.freeze([1, 2]);
 const noOpArray = O.setImmutable(readonlyRows, 0, 1);
+
 // @ts-expect-error A returned readonly array cannot be promised mutable.
 noOpArray.push(3);
 const noOpArrayUnset = O.unsetImmutable(readonlyRows, 100);
+
 // @ts-expect-error Same for an array deletion that does not find its element.
 noOpArrayUnset.push(3);
 const readonlyNested: { readonly child?: { n: number } } = {};
 const readonlyUnset = O.unsetImmutable(readonlyNested, ['child', 'n']);
+
 // @ts-expect-error Missing intermediate nodes may preserve readonly ancestors.
 readonlyUnset.child = {};
 const writable = O.setImmutable({ n: 1 }, 'n', 1);
+
 writable.n = 2;
 const writableArray = O.setImmutable([1, 2], 0, 3);
+
 writableArray.push(4);
 const addedProperty = O.setImmutable(frozen, 'newField', 4);
+
 addedProperty.newField = 5;
 
 // Runtime-rejected immutable paths should also be rejected when statically obvious.

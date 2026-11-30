@@ -9,10 +9,12 @@ const data: Record<string, unknown> = {};
 const optional: { name?: string; count: number } = { count: 1 };
 
 const symbols = O.pick(record, [id]);
+
 type SymbolPicked = Assert<Same<typeof symbols, { [id]: number }>>;
 const renamed = O.mapKeys(record, () => id);
 const renamedValue: number | string | undefined = renamed[id];
 const empty = O.pick(record, []);
+
 // @ts-expect-error No selected keys does not preserve required input fields.
 empty.count.toFixed();
 const dynamicNames: ('count' | 'name')[] = ['name'];
@@ -43,15 +45,18 @@ const lastNumber: number | undefined = O.findLast(mixed, isNumber);
 const allNumbers: number[] = O.findAll(mixed, isNumber);
 const filtered = O.filter(mixed, isNumber);
 const age: number | undefined = filtered.age;
+
 // @ts-expect-error A numeric guard excludes the string property.
 filtered.name;
 const entry = O.findEntry(mixed, isNumber);
+
 if (entry) {
   const key: 'age' = entry[0];
   const n: number = entry[1];
   // @ts-expect-error A guard cannot produce the rejected property's key.
   const wrong: 'name' = entry[0];
 }
+
 const wrappedNumbers: number[] = O(mixed).findAll(isNumber).unwrap();
 const wrappedNumber: number | undefined = O(mixed).findLast(isNumber).result();
 const wrappedFiltered: { age?: number } = O(mixed).filter(isNumber).unwrap();
@@ -60,10 +65,12 @@ const deepFirst: string | undefined = O.deepFind(data, deepGuard);
 const deepLast: string | undefined = O.deepFindLast(data, deepGuard);
 const deepAll: string[] = O.deepFindAll(data, deepGuard);
 const deepEntry = O.deepFindEntry(data, deepGuard);
+
 if (deepEntry) {
   const path: (string | symbol)[] = deepEntry[0];
   const text: string = deepEntry[1];
 }
+
 const wrappedDeep: string[] = O(data).deepFindAll(deepGuard).result();
 // @ts-expect-error Without a guard, arbitrary nested values stay unknown.
 const assumedDeepNumber: number = O.deepFind(data, 1);
@@ -74,6 +81,7 @@ const nested: string | undefined = O.get(literalDot, ['a', 'b']);
 // @ts-expect-error A parsed string path must not falsely describe the literal dotted key.
 const parsedAsLiteral: number = O.get(literalDot, 'a.b');
 const reads = O.getEach(record, ['count', id, 'name'] as const);
+
 type Reads = Assert<Same<typeof reads, [number | undefined, number | undefined, string | undefined]>>;
 const fallback: number | null = O.get(record, 'count', null);
 const unknownPath: string = 'count';
@@ -97,6 +105,7 @@ O.set(data, 'arbitrary.path', true);
 O.update(data, ['nested', id], (previous) => {
   // @ts-expect-error Erased schema values remain unknown.
   const number: number = previous;
+
   return previous;
 });
 O.deepRemoveAll(data, () => false);
@@ -111,12 +120,14 @@ const sharedBranch: typeof frozen.offPath = immutable.offPath;
 const updated = O.updateImmutable(frozen, ['nested', 'n'], (previous) => String(previous ?? 0));
 const updatedText: string = updated.nested.n;
 const deleted = O.unsetImmutable(frozen, ['nested', 'n']);
+
 // @ts-expect-error Immutable deletion removes the addressed field from the returned type.
 deleted.nested.n;
 const missingIndex = O.unsetImmutable([1, 2], [0]);
 const indexValue: number | undefined = missingIndex[0];
 const mappedArray: string[] = O.map([1, 2] as const, (n) => String(n));
 const retainedArray: unknown[] = O.deepMapKeys([{ first_name: 'Michael' }], (_, key) => key, { arrays: 'preserve' });
+
 // @ts-expect-error Array preservation is not a shallow mapKeys option.
 O.mapKeys(record, (_, key) => key, { arrays: 'preserve' });
 // @ts-expect-error Only documented collision policies are valid.
@@ -132,9 +143,11 @@ const justNames: ('count' | 'name' | typeof id)[] = names.unwrap();
 const previous: number | undefined = mutation.result();
 const current: typeof record = mutation.unwrap();
 const flag: boolean = original.has('count').unwrap();
+
 // @ts-expect-error Queries advance the new wrapper to a boolean, not an object collection.
 original.has('count').map((value) => value);
 const erased: unknown = {};
+
 if (O.hasProp(erased, id) && typeof erased === 'object' && erased !== null && id in erased) {
   const property: unknown = erased[id];
   // @ts-expect-error Existence does not prove a numeric value.

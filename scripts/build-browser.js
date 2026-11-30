@@ -1,4 +1,5 @@
 'use strict';
+
 const fs = require('node:fs');
 const path = require('node:path');
 const { minify_sync: minify } = require('terser');
@@ -35,6 +36,7 @@ module.exports = function browserBundles(root, name, source) {
     }
   );
   const output = {};
+
   for (const [file, result] of [
     [filename, readable],
     [minifiedName, minified]
@@ -44,5 +46,6 @@ module.exports = function browserBundles(root, name, source) {
     output[file] = result.code + '\n';
     output[file + '.map'] = result.map + '\n';
   }
+
   return output;
 };

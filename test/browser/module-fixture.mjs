@@ -10,6 +10,7 @@ export { default } from './esm/get.mjs';
 after`;
   // from 'this-comment-is-not-an-external-module'
   const unrelated = "from 'not-an-import'";
+
   if (quoted !== ['from ', "'./esm/get.mjs'"].join('')) throw new Error('Quoted module text was modified');
   if (
     template !==

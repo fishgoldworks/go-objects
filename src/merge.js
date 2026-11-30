@@ -18,6 +18,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.merge(input, { a: 9, d: 4 });  // => { a: 9, b: 2, c: 1, d: 4 }
- * @see https://github.com/koyote130708/go-objects/blob/main/docs/API.md#mergeobject-others
+ * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#mergeobject-others
  */
 module.exports = require('./internal/collection').merge;

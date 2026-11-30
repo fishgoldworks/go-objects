@@ -1,4 +1,5 @@
 'use strict';
+
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
@@ -10,12 +11,14 @@ for (const method of ['clone', 'deepClone']) {
       const child = { n: 1 },
         symbol = Symbol('meta');
       const source = Object.setPrototypeOf(new Array(4), null);
+
       source[1] = child;
       source[symbol] = child;
       Object.defineProperty(source, 'hidden', { value: child, enumerable: false, writable: false, configurable: true });
       source.self = source;
       if (freeze) Object.freeze(source);
       const result = O[method](source, { unsupported: 'throw' });
+
       assert.notEqual(result, source);
       assert.equal(Array.isArray(result), true);
       assert.equal(Object.getPrototypeOf(result), null);
@@ -29,6 +32,7 @@ for (const method of ['clone', 'deepClone']) {
       assert.equal(Object.getOwnPropertyDescriptor(result, 'hidden').writable, false);
     });
   }
+
   for (const makeView of [
     (buffer) => new Uint8Array(buffer),
     (buffer) => new DataView(buffer),
@@ -36,6 +40,7 @@ for (const method of ['clone', 'deepClone']) {
   ]) {
     test(`${method}: a view over a custom ArrayBuffer is opaque, not a new object secretly sharing writable memory (${makeView.toString()})`, () => {
       let constructed = 0;
+
       class CustomBuffer extends ArrayBuffer {
         constructor() {
           super(8);
@@ -45,8 +50,10 @@ for (const method of ['clone', 'deepClone']) {
       const buffer = new CustomBuffer(),
         view = makeView(buffer),
         raw = new Uint8Array(buffer);
+
       raw[0] = 42;
       let reads = 0;
+
       Object.defineProperty(view, 'secret', {
         get() {
           reads++;
@@ -60,9 +67,11 @@ for (const method of ['clone', 'deepClone']) {
       assert.equal(raw[0], 42);
     });
   }
+
   test(method + ': cross-realm null-prototype arrays retain their supported graph shape', () => {
     const source = vm.runInNewContext('Object.setPrototypeOf([{n:1}],null)');
     const result = O[method](source, { unsupported: 'throw' });
+
     assert.equal(Array.isArray(result), true);
     assert.notEqual(result, source);
     assert.equal(Object.getPrototypeOf(result), null);
@@ -90,6 +99,7 @@ for (const Type of [
       view = new Type(buffer),
       source = { buffer, first: view, second: view };
     const result = O.deepClone(source);
+
     assert.notEqual(result, source);
     assert.equal(result.buffer, buffer);
     assert.equal(result.first, view);
@@ -97,10 +107,12 @@ for (const Type of [
     assert.throws(() => O.deepClone(source, { unsupported: 'throw' }), TypeError);
   });
 }
+
 test('deepClone: ordinary backing buffers still ignore an own constructor getter and retain isolated aliases', () => {
   let reads = 0;
   const buffer = new ArrayBuffer(16),
     view = new Uint8Array(buffer, 2, 4);
+
   Object.defineProperty(buffer, 'constructor', {
     get() {
       reads++;
@@ -110,6 +122,7 @@ test('deepClone: ordinary backing buffers still ignore an own constructor getter
   view[0] = 7;
   buffer.view = view;
   const copy = O.deepClone({ buffer, view }, { unsupported: 'throw' });
+
   assert.notEqual(copy.buffer, buffer);
   assert.equal(copy.view.buffer, copy.buffer);
   assert.equal(copy.buffer.view, copy.view);
@@ -122,6 +135,7 @@ test('shallow strict cloning does not inspect an opaque view stored as an ordina
   const view = new Uint8Array(new CustomBuffer(8)),
     source = { view };
   const copy = O.clone(source, { unsupported: 'throw' });
+
   assert.notEqual(copy, source);
   assert.equal(copy.view, view);
 });

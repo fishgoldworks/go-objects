@@ -2,7 +2,7 @@
 
 ## Read first
 
-- Read the [contributor guide](docs/project-testing.md) for development and validation.
+- Read the [contributor guide](CONTRIBUTING.md) for development and validation.
 - Read the [API reference](docs/API.md) before changing a public contract.
 
 ## Shared workflow

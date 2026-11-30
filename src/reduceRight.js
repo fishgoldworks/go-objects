@@ -24,6 +24,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 3 };
  * Objects.reduceRight(input, (text, n) => text + n, '');   // => '321'
- * @see https://github.com/koyote130708/go-objects/blob/main/docs/API.md#reducerightobject-reducer-initialvalue
+ * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#reducerightobject-reducer-initialvalue
  */
 module.exports = require('./internal/collection').reduceRight;

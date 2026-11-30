@@ -1,4 +1,5 @@
 'use strict';
+
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
@@ -10,12 +11,18 @@ const esm = import('../package/index.mjs');
 const browserEsm = import('../package/dist/go-objects.mjs');
 const umd = require('../package/dist/go-objects.js');
 const context = {};
+
 vm.runInNewContext(fs.readFileSync(require.resolve('../package/dist/go-objects.js'), 'utf8'), context);
 const canonical = (value) => {
   // Cross-realm record/array prototypes differ; convert only these small data fixtures.
-  if (Array.isArray(value)) return Array.from(value, canonical);
-  if (value && typeof value === 'object')
+  if (Array.isArray(value)) {
+    return Array.from(value, canonical);
+  }
+
+  if (value && typeof value === 'object') {
     return Object.fromEntries(Reflect.ownKeys(value).map((k) => [k, canonical(value[k])]));
+  }
+
   return value;
 };
 
@@ -33,12 +40,14 @@ for (const [name, make] of Object.entries(cases)) {
       ['browser ESM', (await browserEsm).default],
       ['UMD global', context.Objects]
     ];
+
     for (const [format, api] of namespaces) {
       for (const wrapped of [false, true]) {
         const [source, args, expected, expectedMutation] = make();
         const snapshot = canonical(source);
         let output, chain;
         const first = api(source);
+
         if (wrapped) {
           chain = first[name](...args);
           output = chain.result();
@@ -56,10 +65,13 @@ for (const [name, make] of Object.entries(cases)) {
         }
       }
     }
+
     const direct = require('../src/' + name);
     const directEsm = (await import('../package/esm/' + name + '.mjs')).default;
+
     for (const fn of [direct, directEsm]) {
       const [source, args, expected] = make();
+
       assert.deepEqual(canonical(fn(source, ...args)), expected, 'standalone:' + name);
     }
   });
@@ -70,12 +82,14 @@ test('wrapper branches keep separate query results while explicit mutations shar
     original = O(source);
   const first = original.set('a', 3),
     second = original.set('b', 4);
+
   assert.equal(first.result(), 1);
   assert.equal(second.result(), 2);
   assert.equal(first.unwrap(), source);
   assert.equal(second.unwrap(), source);
   const filtered = original.filter((v) => v === 3),
     entries = original.entries();
+
   assert.deepEqual(filtered.unwrap(), { a: 3 });
   assert.deepEqual(entries.unwrap(), [
     ['a', 3],
@@ -88,6 +102,7 @@ test('wrapper exceptions never overwrite earlier bookkeeping', () => {
   const input = { a: 1 },
     first = O(input).set('a', 2),
     error = new Error('callback');
+
   assert.throws(
     () =>
       first.map(() => {

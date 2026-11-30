@@ -1,4 +1,5 @@
 'use strict';
+
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const O = require('..');
@@ -78,12 +79,14 @@ const tolerant = new Set([
   'has',
   'getEach'
 ]);
+
 test('required-argument matrix includes every public utility', () =>
   assert.deepEqual(Object.keys(required).sort(), Object.keys(O).sort()));
 for (const [name, minimum] of Object.entries(required)) {
   test(name + ' rejects every omitted required-argument position through standalone and wrapper calls', () => {
     for (let supplied = 0; supplied < minimum; supplied++) {
       const [input, args] = cases[name]();
+
       assert.throws(() => O[name](...[input, ...args].slice(0, supplied)), TypeError, `${name}: supplied=${supplied}`);
       if (supplied > 0) assert.throws(() => O(input)[name](...args.slice(0, supplied - 1)), TypeError);
     }
@@ -92,6 +95,7 @@ for (const [name, minimum] of Object.entries(required)) {
     test(name + ' rejects nullish and scalar collection roots', () => {
       for (const root of [undefined, null, false, 0, NaN, '', 'abc', 1n, Symbol('input')]) {
         const [, args] = cases[name]();
+
         assert.throws(() => O[name](root, ...args), TypeError, `${name}: ${String(root)}`);
       }
     });

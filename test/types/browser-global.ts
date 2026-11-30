@@ -9,6 +9,7 @@ const original: { a: number } = Objects({ a: 1 }).has('a').unwrap();
 
 const dictionary: Record<string, number> = {};
 const selection = Objects.pick(dictionary, ['missing']);
+
 // @ts-expect-error The browser-global declaration must not invent an indexed entry.
 selection.missing.toFixed();
 const ordinary: number = Objects.pick({ n: 1 }, ['n']).n;
@@ -17,12 +18,15 @@ const ordinary: number = Objects.pick({ n: 1 }, ['n']).n;
 declare const dynamicKey: string;
 declare const patternedKey: `item_${string}`;
 const requiredRecord = { name: 'Michael' };
+
 // @ts-expect-error A broad literal segment can address the required field.
 Objects.unset(requiredRecord, [dynamicKey]);
 const patternedData: Record<`item_${string}`, number> = {};
+
 // @ts-expect-error A patterned parsed path is not a known schema destination.
 Objects.set(patternedData, patternedKey, 3);
 const patternedResult = Objects.setImmutable(patternedData, [patternedKey], 'changed');
+
 // @ts-expect-error Untouched entries cannot all become strings by declaration.
 patternedResult.item_b.toUpperCase();
 Objects.set(patternedData, [patternedKey], 3);

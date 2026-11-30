@@ -9,18 +9,23 @@ type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ?
 type Expect<T extends true> = T;
 const profile = { id: 42, displayName: 'Michael', notes: 'Private' };
 const picked = Objects.pick(profile, ['id', 'displayName']);
+
 type Picked = Expect<Equal<typeof picked, { id: number; displayName: string }>>;
 const omitted = Objects.omit(profile, ['notes']);
+
 type Omitted = Expect<Equal<typeof omitted, { id: number; displayName: string }>>;
 const numbers = { apples: 2, bread: 3 };
 const mapped = map(numbers, (value, key, source) => {
   const n: number = value;
   const k: 'apples' | 'bread' = key;
   const same: typeof numbers = source;
+
   return String(n + same[k]);
 });
+
 type Mapped = Expect<Equal<typeof mapped, { apples: string; bread: string }>>;
 const filtered = Objects.filter(numbers, (value) => value > 2);
+
 type Filtered = Expect<Equal<typeof filtered, { apples?: number; bread?: number }>>;
 const sum: number = Objects.reduce(numbers, (total, n) => total + n, 0);
 const text: string = Objects.reduceRight(numbers, (total, n) => total + n, '');
@@ -50,6 +55,7 @@ const numericKeys: '1'[] = Objects.keys(numeric);
 const numericValue: string | undefined = get(numeric, '1');
 const present: boolean = has(optional, ['profile', 'name']);
 const previous: number | undefined = update(numbers, 'apples', (n) => (n ?? 0) + 1);
+
 // @ts-expect-error Known numeric values cannot be replaced with a string.
 update(numbers, 'apples', () => 'invalid');
 // @ts-expect-error Known keys must not accept incompatible writes.
@@ -61,20 +67,25 @@ Objects.update(numbers, 'apples', null);
 const match: boolean = Objects.some(numbers, (n) => n > 1);
 const all: boolean = Objects.every(numbers, 2);
 const explicitUndefined: boolean = Objects.some({ x: undefined }, undefined);
+
 // @ts-expect-error Quantifiers require a matcher argument.
 Objects.some(numbers);
 const entry = Objects.findEntry(profile, (v): v is number => typeof v === 'number');
+
 if (entry?.[0] === 'id') {
   const id: number = entry[1];
 }
+
 // The numeric guard removes the nonnumeric entry alternatives.
 // @ts-expect-error No displayName entry can satisfy this numeric predicate.
 if (entry?.[0] === 'displayName') {
 }
+
 const zero: number = Objects.count(numbers);
 const selectedCount: number = Objects.count({ x: undefined }, undefined);
 const renamed = Objects.mapKeys(numbers, (n, k) => k.toUpperCase(), { onCollision: 'throw' });
 const renamedValue: number | undefined = renamed['APPLES'];
+
 Objects.deepMapKeys({ a: { A: 1 } }, (v, k, parent, path) => String(k).toLowerCase(), {
   onCollision: 'throw',
   maxDepth: 2,
@@ -88,6 +99,7 @@ const transformed = Objects(numbers)
   .map((n) => String(n))
   .pick(['apples'])
   .unwrap();
+
 type Transformed = Expect<Equal<typeof transformed, { apples: string }>>;
 const mutating = Objects(numbers).update('apples', (n) => (n ?? 0) + 1);
 const current: typeof numbers = mutating.unwrap();
@@ -95,12 +107,14 @@ const old: number | undefined = mutating.result();
 const query = mutating.has('apples');
 const boolCurrent: boolean = query.unwrap();
 const boolResult: boolean = query.result();
+
 // @ts-expect-error An object transformation cannot follow a boolean query.
 query.map((v) => v);
 const constructed = new Objects(numbers);
 const viaNew: typeof numbers = constructed.unwrap();
 const constructMap: { apples: string; bread: string } = constructed.map((n) => String(n)).unwrap();
 const mutableClone: typeof optional = Objects.deepClone(optional, { unsupported: 'throw' });
+
 // @ts-expect-error Invalid clone options are rejected at compile time.
 Objects.clone(optional, { unsupported: 'skip' });
 const arrayMap: string[] = Objects.map([1, 2] as const, (n) => String(n));
@@ -131,9 +145,11 @@ const dynamicKeys: string[] = ['apples'];
 const dynamicPicked: Partial<typeof numbers> = Objects.pick(numbers, dynamicKeys);
 const arrayLength: number | undefined = Objects.get([1, 2], 'length');
 const directSymbol: number | undefined = Objects.get(symbols, symbol);
+
 Objects.deepFind({ a: { b: 1 } }, (value, key, parent, path) => {
   const unknownValue: unknown = value;
   const keys: (string | symbol)[] = path;
+
   return unknownValue === 1 && keys.length > 0;
 });
 const absentUndefined: number = Objects.count({ a: 1 }, undefined);
@@ -141,9 +157,11 @@ const noMatchLiteral: boolean = Objects.some({ a: 1 } as const, 2);
 const invalidKey: unknown = {};
 const rejectedKey: boolean = Objects.hasKey({}, invalidKey);
 const rejectedProp: boolean = Objects.hasProp({}, invalidKey);
+
 // @ts-expect-error A numeric record's predicate cannot require strings.
 Objects.some(numbers, (n: string) => n.length > 0);
 const functionRecord = { handler: () => 1 };
+
 // @ts-expect-error Match-based replacement functions are invoked, not stored literally.
 Objects.replace(
   functionRecord,
@@ -156,14 +174,17 @@ Objects.replace(
   () => () => 2
 );
 const dynamicRecord: Record<string, unknown> = {};
+
 Objects.some(dynamicRecord, (value) => {
   // @ts-expect-error Unknown record values must not become implicit any.
   const leaked: number = value;
+
   return typeof value === 'number';
 });
 Objects.findEntry(dynamicRecord, (value) => {
   // @ts-expect-error Predicate context remains unknown, not any.
   const leaked: string = value;
+
   return value === undefined;
 });
 Objects.replace(
@@ -172,11 +193,13 @@ Objects.replace(
   (value) => {
     // @ts-expect-error Replacement context remains unknown, not any.
     const leaked: number = value;
+
     return value;
   }
 );
 Objects(dynamicRecord).every((value) => {
   // @ts-expect-error Fluent predicates preserve unknown callback values.
   const leaked: number = value;
+
   return value !== undefined;
 });

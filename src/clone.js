@@ -20,6 +20,6 @@
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.clone(input);          // => { a: { n: 1 }, b: 2 }
- * @see https://github.com/koyote130708/go-objects/blob/main/docs/API.md#clonevalue-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#clonevalue-options
  */
 module.exports = require('./internal/clone').clone;

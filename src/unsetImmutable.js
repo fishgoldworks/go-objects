@@ -1,4 +1,5 @@
 'use strict';
+
 /**
  * Creates an updated root without one own property, leaving the input unchanged.
  *
@@ -24,6 +25,6 @@
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.unsetImmutable(input, ['a', 'n']);   // => { a: {}, b: 2 }
- * @see https://github.com/koyote130708/go-objects/blob/main/docs/API.md#unsetimmutableobject-path
+ * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#unsetimmutableobject-path
  */
 module.exports = require('./internal/immutable').unsetImmutable;

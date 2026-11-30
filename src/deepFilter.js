@@ -23,6 +23,6 @@
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFilter(input, v => typeof v !== 'number' || v > 1);  // => { a: {}, b: 2 }
- * @see https://github.com/koyote130708/go-objects/blob/main/docs/API.md#deepfilterobject-predicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfilterobject-predicate-options
  */
 module.exports = require('./internal/deep').deepFilter;

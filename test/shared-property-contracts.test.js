@@ -1,4 +1,5 @@
 'use strict';
+
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
@@ -10,8 +11,10 @@ const otherRealm = vm.runInNewContext('({ Object, record: { n: 1 } })');
 // Advertising a native constructor does not make a custom prototype native.
 function customRecord(NativeObject = Object, properties = { n: 1 }) {
   const proto = Object.create(null);
+
   Object.defineProperty(proto, 'constructor', { value: NativeObject });
   Object.defineProperty(proto, 'inherited', { value: 9, enumerable: true });
+
   return Object.assign(Object.create(proto), properties);
 }
 
@@ -21,6 +24,7 @@ for (const [label, NativeObject] of [
 ]) {
   test(`plain-record recognition rejects a custom prototype advertising the ${label} Object constructor`, () => {
     const input = customRecord(NativeObject);
+
     assert.equal(common.isPlainRecord(input), false);
     assert.equal(common.traversable(input), false);
   });
@@ -28,6 +32,7 @@ for (const [label, NativeObject] of [
   for (const method of ['clone', 'deepClone']) {
     test(`${method} keeps custom ${label}-constructor records opaque under both policies`, () => {
       const input = customRecord(NativeObject);
+
       assert.equal(O[method](input), input);
       assert.throws(() => O[method](input, { unsupported: 'throw' }), TypeError);
       assert.equal(input.n, 1);
@@ -46,10 +51,12 @@ for (const method of ['setImmutable', 'updateImmutable', 'unsetImmutable']) {
         method === 'updateImmutable'
           ? () => {
               calls++;
+
               return 2;
             }
           : 2;
       const args = method === 'unsetImmutable' ? [input, path] : [input, path, value];
+
       assert.throws(() => O[method](...args), TypeError);
       assert.equal(calls, 0);
       assert.equal(child.n, 1);
@@ -61,6 +68,7 @@ for (const method of ['setImmutable', 'updateImmutable', 'unsetImmutable']) {
 test('deep traversal visits a custom record edge without expanding its properties', () => {
   const child = customRecord();
   const visited = [];
+
   O.deepForEach({ child, tail: 2 }, (value, key, parent, path) => visited.push([key, path, value]));
   assert.deepEqual(visited, [
     ['child', ['child'], child],
@@ -72,6 +80,7 @@ test('deep transformation retains a custom record leaf instead of normalising it
   const child = customRecord();
   const input = { child };
   const result = O.deepMap(input, (value) => value);
+
   assert.notEqual(result, input);
   assert.equal(result.child, child);
   assert.equal(Object.getPrototypeOf(result.child), Object.getPrototypeOf(child));
@@ -93,6 +102,7 @@ for (const [name, run, options] of [
 
 test('plain-record recognition retains local, foreign and null prototypes without reading own constructors', () => {
   let reads = 0;
+
   for (const record of [{ n: 1 }, Object.assign(Object.create(null), { n: 1 }), otherRealm.record]) {
     Object.defineProperty(record, 'constructor', {
       configurable: true,
@@ -103,11 +113,13 @@ test('plain-record recognition retains local, foreign and null prototypes withou
     });
     assert.equal(common.isPlainRecord(record), true);
     const result = O.setImmutable(record, ['n'], 2);
+
     assert.equal(Object.getPrototypeOf(result), Object.getPrototypeOf(record));
     assert.equal(result.n, 2);
     assert.equal(record.n, 1);
     assert.notEqual(O.deepClone(record), record);
   }
+
   assert.equal(reads, 0);
 });
 
@@ -116,18 +128,25 @@ test('prototype constructor accessors and custom toString methods are not execut
   const accessorPrototype = Object.defineProperty(Object.create(null), 'constructor', {
     get() {
       calls++;
+
       return Object;
     }
   });
+
   function Custom() {}
+
   Custom.toString = () => {
     calls++;
+
     return Function.prototype.toString.call(Object);
   };
+
   const customPrototype = Object.defineProperty(Object.create(null), 'constructor', { value: Custom });
+
   for (const proto of [accessorPrototype, customPrototype]) {
     assert.equal(common.isPlainRecord(Object.create(proto)), false);
   }
+
   assert.equal(calls, 0);
 });
 
@@ -138,6 +157,7 @@ test('plain-record prototype reflection errors still propagate unchanged', () =>
       throw error;
     }
   });
+
   assert.throws(
     () => common.isPlainRecord(Object.create(proto)),
     (caught) => caught === error
@@ -147,6 +167,7 @@ test('plain-record prototype reflection errors still propagate unchanged', () =>
 test('all six property queries continue inspecting custom-prototype data without including inherited keys', () => {
   const symbol = Symbol('own');
   const input = customRecord(Object, { n: 1, [symbol]: 2 });
+
   assert.deepEqual(O.keys(input), ['n', symbol]);
   assert.deepEqual(O.values(input), [1, 2]);
   assert.deepEqual(O.entries(input), [
@@ -167,12 +188,14 @@ test('hasValue treats function values as identities, not callbacks, and stops be
     calls++;
     throw new Error('This function is data.');
   };
+
   const input = {
     first: value,
     get later() {
       throw new Error('Membership already matched.');
     }
   };
+
   assert.equal(O.hasValue(input, value), true);
   assert.equal(
     O.hasValue({ first: value }, () => {}),
@@ -197,9 +220,11 @@ for (const method of ['hasKey', 'hasProp']) {
         throw error;
       }
     };
+
     for (const key of [invalid, 0.5, NaN, Infinity, 9007199254740992, 1n, null, undefined]) {
       assert.equal(O[method](input, key), false);
     }
+
     assert.throws(
       () => O[method](input, 'valid'),
       (caught) => caught === error

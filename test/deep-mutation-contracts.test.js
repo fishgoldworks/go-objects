@@ -1,4 +1,5 @@
 'use strict';
+
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const O = require('..');
@@ -12,6 +13,7 @@ function invoke(name, object, matcher, replacement, options) {
 for (const name of ['deepRemove', 'deepReplace']) {
   test(name + ' stops on a matched container before descent or later property reads', () => {
     const branch = {};
+
     Object.defineProperty(branch, 'unread', {
       enumerable: true,
       get() {
@@ -19,6 +21,7 @@ for (const name of ['deepRemove', 'deepReplace']) {
       }
     });
     const input = { branch };
+
     Object.defineProperty(input, 'later', {
       enumerable: true,
       get() {
@@ -27,6 +30,7 @@ for (const name of ['deepRemove', 'deepReplace']) {
     });
     const seen = [];
     const replacement = { saved: true };
+
     assert.equal(
       invoke(
         name,
@@ -34,6 +38,7 @@ for (const name of ['deepRemove', 'deepReplace']) {
         (value, key, parent, path) => {
           assert.equal(parent, input);
           seen.push(path);
+
           return value === branch;
         },
         replacement,
@@ -68,9 +73,11 @@ for (const name of ['deepRemoveLast', 'deepReplaceLast']) {
         assert.equal(parent, last);
         assert.equal(key, 'n');
         assert.deepEqual(path, ['last', 'n']);
+
         return value + 10;
       }
     );
+
     assert.equal(result, 2);
     assert.equal(first.n, 1);
     assert.equal(replacements, name === 'deepReplaceLast' ? 1 : 0);
@@ -81,12 +88,14 @@ for (const name of ['deepRemoveLast', 'deepReplaceLast']) {
     const branch = { n: 1 };
     const input = { branch };
     const order = [];
+
     Object.defineProperty(input, 'later', {
       enumerable: true,
       get() {
         assert.equal(branch.n, 1, 'no library mutation during selection');
         branch.n = 7;
         order.push('later getter');
+
         return 'unmatched';
       }
     });
@@ -95,6 +104,7 @@ for (const name of ['deepRemoveLast', 'deepReplaceLast']) {
       input,
       (value, key) => {
         order.push('match ' + key);
+
         return typeof value === 'number';
       },
       (value, key, parent, path) => {
@@ -103,9 +113,11 @@ for (const name of ['deepRemoveLast', 'deepReplaceLast']) {
         assert.equal(parent[key], 7);
         assert.deepEqual(path, ['branch', 'n']);
         order.push('replacement');
+
         return 9;
       }
     );
+
     assert.equal(result, 1);
     assert.deepEqual(order, [
       'match branch',
@@ -120,6 +132,7 @@ for (const name of ['deepRemoveLast', 'deepReplaceLast']) {
   test(name + ' makes no pending library edit when a later getter aborts selection', () => {
     const error = new Error('later read');
     const input = { branch: { n: 1 } };
+
     Object.defineProperty(input, 'later', {
       enumerable: true,
       get() {
@@ -127,10 +140,12 @@ for (const name of ['deepRemoveLast', 'deepReplaceLast']) {
       }
     });
     let replacements = 0;
+
     assert.throws(
       () =>
         invoke(name, input, 1, () => {
           replacements++;
+
           return 9;
         }),
       (value) => value === error
@@ -144,6 +159,7 @@ for (const name of ['deepRemoveLast', 'deepReplaceLast']) {
       const branch = { n: 3 };
       const input = { branch };
       const result = invoke(name, input, () => true, 8, { maxDepth });
+
       assert.equal(result, maxDepth === 1 ? branch : 3);
       if (maxDepth === 1) {
         assert.equal(branch.n, 3);
@@ -166,10 +182,12 @@ for (const name of ['deepRemoveAll', 'deepReplaceAll']) {
       input,
       (value, key, parent, path) => {
         seen.push(path);
+
         return key === 'drop' || typeof value === 'number';
       },
       9
     );
+
     assert.deepEqual(seen, [['drop'], ['keep'], ['keep', 'n']]);
     assert.equal(previous[0], branch);
     assert.equal(previous[1], 1);
@@ -183,6 +201,7 @@ for (const name of ['deepRemoveAll', 'deepReplaceAll']) {
   test(name + ' expands an edited shared child once while still visiting alias and cycle edges', () => {
     const branch = { n: 1 };
     const input = { a: branch, b: branch };
+
     input.self = input;
     const seen = [],
       descended = [];
@@ -191,16 +210,19 @@ for (const name of ['deepRemoveAll', 'deepReplaceAll']) {
       input,
       (value, key, parent, path) => {
         seen.push(path);
+
         return typeof value === 'number';
       },
       (value) => value + 1,
       {
         shouldDescend(value, key, parent, path) {
           descended.push(path);
+
           return true;
         }
       }
     );
+
     assert.deepEqual(result, [1]);
     assert.deepEqual(seen, [['a'], ['a', 'n'], ['b'], ['self']]);
     assert.deepEqual(descended, [['a']]);
@@ -223,14 +245,17 @@ for (const name of ['deepRemoveAll', 'deepReplaceAll']) {
           input.newRoot = 5;
           input.b.newChild = 6;
         }
+
         if (key === 'b') {
           assert.equal(Object.hasOwn(input.a, 'first'), name === 'deepReplaceAll');
           if (name === 'deepReplaceAll') assert.equal(input.a.first, 10);
         }
+
         return typeof value === 'number';
       },
       (value) => value * 10
     );
+
     assert.deepEqual(result, [1, 3, 6]);
     assert.deepEqual(seen, [['a'], ['a', 'first'], ['b'], ['b', 'last'], ['b', 'newChild']]);
     assert.equal(input.a.hidden, 2);
@@ -242,6 +267,7 @@ for (const name of ['deepRemoveAll', 'deepReplaceAll']) {
   test(name + ' propagates a later descent error after retaining earlier successful edits', () => {
     const error = new Error('cannot descend');
     const input = { first: 1, next: { n: 2 } };
+
     assert.throws(
       () =>
         invoke(name, input, 1, 9, {
@@ -269,6 +295,7 @@ for (const name of ['deepRemoveAll', 'deepReplaceAll']) {
     });
     const input = { first: { n: 1 }, later };
     const seen = [];
+
     assert.throws(
       () =>
         invoke(
@@ -276,6 +303,7 @@ for (const name of ['deepRemoveAll', 'deepReplaceAll']) {
           input,
           (value, key, parent, path) => {
             seen.push(path);
+
             return typeof value === 'number';
           },
           9
@@ -291,6 +319,7 @@ for (const name of ['deepRemoveAll', 'deepReplaceAll']) {
     const input = JSON.parse('{"__proto__":1,"constructor":2,"prototype":3,"nested":{"n":4}}');
     const proto = Object.getPrototypeOf(input);
     const result = invoke(name, input, (value) => typeof value === 'number', 7);
+
     assert.deepEqual(result, [1, 2, 3, 4]);
     assert.equal(Object.getPrototypeOf(input), proto);
     for (const key of ['__proto__', 'constructor', 'prototype']) {
@@ -304,6 +333,7 @@ for (const name of ['deepRemoveAll', 'deepReplaceAll']) {
         });
       }
     }
+
     assert.deepEqual(input.nested, name === 'deepReplaceAll' ? { n: 7 } : {});
     assert.equal(Object.hasOwn(Object.prototype, 'n'), false);
   });
@@ -311,6 +341,7 @@ for (const name of ['deepRemoveAll', 'deepReplaceAll']) {
 
 test('deepReplaceAll prunes a selected container even when the replacement returns that exact container', () => {
   const branch = {};
+
   Object.defineProperty(branch, 'n', {
     enumerable: true,
     get() {
@@ -318,6 +349,7 @@ test('deepReplaceAll prunes a selected container even when the replacement retur
     }
   });
   const input = { branch };
+
   assert.deepEqual(
     O.deepReplaceAll(
       input,
@@ -336,6 +368,7 @@ test('deepReplaceAll prunes a selected container even when the replacement retur
 
 test('deepReplaceAll shares a literal replacement graph without expanding it', () => {
   const replacement = {};
+
   replacement.self = replacement;
   Object.defineProperty(replacement, 'unread', {
     enumerable: true,
@@ -344,6 +377,7 @@ test('deepReplaceAll shares a literal replacement graph without expanding it', (
     }
   });
   const input = { a: { n: 1 }, b: { n: 1 } };
+
   assert.deepEqual(O.deepReplaceAll(input, 1, replacement), [1, 1]);
   assert.equal(input.a.n, replacement);
   assert.equal(input.b.n, replacement);
@@ -362,8 +396,12 @@ for (const name of ['deepReplace', 'deepReplaceLast', 'deepReplaceAll']) {
     const result = O[name](
       input,
       (value, key, parent) => {
-        if (key !== 'n') return false;
+        if (key !== 'n') {
+          return false;
+        }
+
         Object.defineProperty(parent, key, { value: 5 });
+
         return value === 1;
       },
       function (value, key, parent, path) {
@@ -371,9 +409,11 @@ for (const name of ['deepReplace', 'deepReplaceLast', 'deepReplaceAll']) {
         assert.equal(value, 1);
         assert.equal(parent[key], 5);
         assert.deepEqual(path, ['branch', 'n']);
+
         return 7;
       }
     );
+
     assert.deepEqual(result, name === 'deepReplaceAll' ? [1] : 1);
     assert.deepEqual(Object.getOwnPropertyDescriptor(branch, 'n'), {
       value: 7,
@@ -388,25 +428,32 @@ for (const name of ['deepReplace', 'deepReplaceLast', 'deepReplaceAll']) {
     let getters = 0,
       setters = 0,
       replacements = 0;
+
     assert.throws(
       () =>
         O[name](
           input,
           (value, key, parent) => {
-            if (key !== 'n') return false;
+            if (key !== 'n') {
+              return false;
+            }
+
             Object.defineProperty(parent, key, {
               get() {
                 getters++;
+
                 return 3;
               },
               set() {
                 setters++;
               }
             });
+
             return value === 1;
           },
           () => {
             replacements++;
+
             return 8;
           }
         ),
@@ -423,6 +470,7 @@ for (const name of ['deepRemove', 'deepRemoveLast', 'deepRemoveAll']) {
   test(name + ' deletes configurable readonly sparse indices and symbol edges without shrinking a locked array', () => {
     const extra = Symbol('extra');
     const list = new Array(5);
+
     for (const key of ['1', '3', extra])
       Object.defineProperty(list, key, {
         value: 4,
@@ -432,8 +480,10 @@ for (const name of ['deepRemove', 'deepRemoveLast', 'deepRemoveAll']) {
       });
     Object.defineProperty(list, 'length', { writable: false });
     const input = { list };
+
     assert.deepEqual(O[name](input, 4), name === 'deepRemoveAll' ? [4, 4, 4] : 4);
     const removed = name === 'deepRemove' ? ['1'] : name === 'deepRemoveLast' ? [extra] : ['1', '3', extra];
+
     for (const key of ['1', '3', extra]) assert.equal(Object.hasOwn(list, key), !removed.includes(key));
     assert.equal(list.length, 5);
     assert.equal(Object.getOwnPropertyDescriptor(list, 'length').writable, false);
@@ -444,9 +494,11 @@ for (const name of ['deepRemove', 'deepRemoveLast', 'deepRemoveAll']) {
 test('deepRemoveAll removes a configurable accessor using its one observed undefined value', () => {
   let reads = 0;
   const branch = {};
+
   Object.defineProperty(branch, 'optional', {
     get() {
       reads++;
+
       return undefined;
     },
     set() {
@@ -464,6 +516,7 @@ test('deepReplaceAll leaves the failing slot intact when a later replacement thr
   const input = { branch: { a: 1, b: 2, c: 3 } };
   const error = new Error('second replacement');
   const calls = [];
+
   assert.throws(
     () =>
       O.deepReplaceAll(
@@ -472,6 +525,7 @@ test('deepReplaceAll leaves the failing slot intact when a later replacement thr
         (value, key, parent, path) => {
           calls.push(path);
           if (key === 'b') throw error;
+
           return value * 10;
         }
       ),
@@ -492,14 +546,17 @@ test('deepReplaceLast writes to the captured parent even if later user code deta
     input,
     (value, key) => {
       if (key === 'later') input.branch = replacementBranch;
+
       return value === 1;
     },
     (value, key, parent, path) => {
       assert.equal(parent, branch);
       assert.deepEqual(path, ['branch', 'n']);
+
       return value + 1;
     }
   );
+
   assert.equal(result, 1);
   assert.equal(input.branch, replacementBranch);
   assert.equal(replacementBranch.n, 8);
@@ -515,9 +572,11 @@ test('deepReplaceAll remains reentrant while later outer visits observe complete
     (value, key, parent, path) => {
       paths.push(path);
       if (key === 'a') assert.equal(O.deepReplace(input, 2, 5), 2);
+
       return value * 10;
     }
   );
+
   assert.deepEqual(result, [1, 5]);
   assert.deepEqual(input, { branch: { a: 10, b: 50 } });
   assert.deepEqual(paths, [
@@ -531,12 +590,14 @@ test('deepReplaceAll stores returned functions and thenables without inspecting 
   const fn = function () {
     throw new Error('stored function must not execute');
   };
+
   const thenable = {
     get then() {
       throw new Error('stored thenable must not be inspected');
     }
   };
   const input = { branch: { a: 1, b: 2 } };
+
   assert.deepEqual(
     O.deepReplaceAll(
       input,
@@ -559,6 +620,7 @@ test('deepRemoveAll rejects a false deletion-trap result and accepts a genuine f
     });
     const input = { first: { n: 1 }, later };
     const run = () => O.deepRemoveAll(input, (value) => typeof value === 'number');
+
     if (allowed) assert.deepEqual(run(), [1, 2]);
     else assert.throws(run, TypeError);
     assert.deepEqual(input.first, {});

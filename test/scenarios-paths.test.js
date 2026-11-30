@@ -1,4 +1,5 @@
 'use strict';
+
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const O = require('..');
@@ -43,10 +44,12 @@ const valid = [
   ['whitespace literal key', ' a ', ' a ']
 ];
 const token = Symbol('path');
+
 valid.push(['symbol argument', token, token], ['symbol segment', [token], token]);
 for (const [label, path, key] of valid) {
   test('path grammar round-trip: ' + label, () => {
     const source = Object.create(null);
+
     Object.defineProperty(source, key, { value: 7, writable: true, enumerable: true, configurable: true });
     assert.equal(O.get(source, path), 7);
     assert.equal(O.has(source, path), true);
@@ -61,11 +64,14 @@ for (const [label, path, key] of valid) {
     assert.deepEqual(O.setEach(source, [path], 10), [9]);
     assert.equal(source[key], 10);
     const copy = O.setImmutable(source, path, 11);
+
     assert.equal(copy[key], 11);
     assert.equal(source[key], 10);
     const updated = O.updateImmutable(source, path, (n) => n + 2);
+
     assert.equal(updated[key], 12);
     const removed = O.unsetImmutable(source, path);
+
     assert.equal(Object.hasOwn(removed, key), false);
     assert.equal(source[key], 10);
     assert.equal(O.unset(source, path), true);
@@ -109,26 +115,31 @@ const malformed = [
   '[0][',
   'a[0]..x'
 ];
+
 for (const [name, operation] of Object.entries(operations)) {
   test(name + ' rejects every malformed grammar partition without invoking accessors/updaters', () => {
     let calls = 0;
     const source = {
       get x() {
         calls++;
+
         return {};
       }
     };
+
     for (const path of malformed) {
       assert.throws(
         () =>
           operation(source, path, () => {
             calls++;
+
             return 1;
           }),
         SyntaxError,
         `${name}: ${JSON.stringify(path)}`
       );
     }
+
     assert.equal(calls, 0);
     assert.deepEqual(Reflect.ownKeys(source), ['x']);
   });
@@ -137,6 +148,7 @@ for (const [name, operation] of Object.entries(operations)) {
     const coercible = {
       [Symbol.toPrimitive]() {
         calls++;
+
         return 'x';
       }
     };
@@ -158,18 +170,22 @@ for (const [name, operation] of Object.entries(operations)) {
       [coercible],
       new Array(1)
     ];
+
     for (const path of paths) assert.throws(() => operation({}, path), TypeError);
     assert.equal(calls, 0);
   });
 }
 
 const mutations = Object.entries(operations).filter(([name]) => !['get', 'getEach', 'has'].includes(name));
+
 for (const [name, operation] of mutations) {
   test(name + ' blocks all prototype-sensitive segments in literal, bracket, encoded and array paths', () => {
     let calls = 0;
     const source = { safe: {} };
+
     for (const segment of ['__proto__', 'constructor', 'prototype']) {
       const escaped = [...segment].map((ch) => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0')).join('');
+
       for (const path of [
         segment,
         [segment],
@@ -183,12 +199,14 @@ for (const [name, operation] of mutations) {
           () =>
             operation(source, path, () => {
               calls++;
+
               return 1;
             }),
           TypeError
         );
       }
     }
+
     assert.equal(calls, 0);
     assert.deepEqual(source, { safe: {} });
     assert.equal(Object.hasOwn(Object.prototype, 'marker'), false);
@@ -197,6 +215,7 @@ for (const [name, operation] of mutations) {
 
 test('read helpers can inspect prototype-sensitive own data without following prototypes', () => {
   const input = JSON.parse('{"__proto__":{"constructor":{"prototype":3}}}');
+
   assert.equal(O.get(input, ['__proto__', 'constructor', 'prototype']), 3);
   assert.equal(O.has(input, ['__proto__', 'constructor', 'prototype']), true);
   assert.equal(O.get({}, 'constructor.prototype', 'fallback'), 'fallback');
@@ -213,6 +232,7 @@ for (const [label, value] of [
 ]) {
   test('read fallback differs from an own value: ' + label, () => {
     const object = { x: value };
+
     assert.equal(O.get(object, 'x', 99), value === undefined ? 99 : value);
     assert.equal(O.has(object, 'x'), true);
     assert.equal(O.get(object, ['x', 'y'], 99), 99);
@@ -227,6 +247,7 @@ test('empty segment arrays mean root reads but are invalid mutation targets', ()
     assert.deepEqual(O.getEach(input, [[]], 'fallback'), [input]);
     assert.equal(O.has(input, []), input !== null && (typeof input === 'object' || typeof input === 'function'));
   }
+
   for (const [, mutate] of mutations) assert.throws(() => mutate({}, []), RangeError);
 });
 
@@ -235,14 +256,18 @@ test('path arrays are copied before getters and updaters can change them', () =>
   const input = {
     get a() {
       path[1] = 'wrong';
+
       return { b: 1, wrong: 2 };
     }
   };
+
   assert.equal(O.get(input, path), 1);
   const updatePath = ['a', 'b'],
     source = { a: { b: 1 } };
+
   O.update(source, updatePath, (n) => {
     updatePath[1] = 'wrong';
+
     return n + 1;
   });
   assert.deepEqual(source, { a: { b: 2 } });
@@ -254,10 +279,12 @@ for (const writable of [false, true])
       for (const name of ['set', 'update', 'setEach']) {
         let calls = 0;
         const object = {};
+
         Object.defineProperty(object, 'x', { value: 1, writable, configurable, enumerable: false });
         if (writable) {
           operations[name](object, 'x', (n) => {
             calls++;
+
             return n + 1;
           });
           assert.equal(object.x, name === 'update' ? 2 : 8);
@@ -268,6 +295,7 @@ for (const writable of [false, true])
             () =>
               operations[name](object, 'x', () => {
                 calls++;
+
                 return 2;
               }),
             TypeError
@@ -282,6 +310,7 @@ for (const writable of [false, true])
 test('nested mutation can traverse a readonly pointer while respecting the child slot', () => {
   const child = { n: 1 },
     root = Object.freeze({ child });
+
   assert.equal(O.set(root, 'child.n', 2), 1);
   assert.equal(
     O.update(root, 'child.n', (n) => n + 1),
@@ -296,6 +325,7 @@ test('nested mutation can traverse a readonly pointer while respecting the child
 test('unset deletes a configurable accessor without evaluating it', () => {
   let calls = 0;
   const object = {};
+
   Object.defineProperty(object, 'x', {
     get() {
       calls++;
@@ -311,9 +341,11 @@ test('unset deletes a configurable accessor without evaluating it', () => {
 test('unset non-configurable terminal accessor throws without calling its getter', () => {
   let calls = 0;
   const object = {};
+
   Object.defineProperty(object, 'x', {
     get() {
       calls++;
+
       return 1;
     },
     configurable: false
@@ -332,6 +364,7 @@ for (const [label, key, arrayExpected] of [
 ]) {
   test('created container boundary: ' + label, () => {
     const source = {};
+
     O.set(source, ['values', key, 'n'], 1);
     assert.equal(Array.isArray(source.values), arrayExpected);
     assert.equal(source.values[key].n, 1);
@@ -344,12 +377,15 @@ test('batch paths are parsed before reads and writes; readonly failures are not 
   const source = {
     get a() {
       reads++;
+
       return 1;
     }
   };
+
   assert.throws(() => O.getEach(source, ['a', 'bad[']), SyntaxError);
   assert.equal(reads, 0);
   const target = { a: 1 };
+
   Object.defineProperty(target, 'b', { value: 2, writable: false });
   assert.throws(() => O.setEach(target, ['a', 'b'], 9), TypeError);
   assert.equal(target.a, 9);
@@ -358,6 +394,7 @@ test('batch paths are parsed before reads and writes; readonly failures are not 
 
 test('batch duplicates observe earlier writes and empty batches do not read data', () => {
   const source = { a: 1 };
+
   assert.deepEqual(O.setEach(source, ['a', 'a', ['a']], 2), [1, 2, 2]);
   assert.deepEqual(O.setEach(source, [], 3), []);
   assert.equal(source.a, 2);
@@ -370,19 +407,23 @@ test('batch duplicates observe earlier writes and empty batches do not read data
 
 test('update checks target changes made by the updater instead of silently losing writes', () => {
   const object = { a: { n: 1 } };
+
   assert.throws(
     () =>
       O.update(object, 'a.n', () => {
         Object.freeze(object.a);
+
         return 2;
       }),
     TypeError
   );
   assert.equal(object.a.n, 1);
   const removed = { a: { n: 4 } };
+
   assert.equal(
     O.update(removed, 'a.n', (n) => {
       delete removed.a;
+
       return n + 1;
     }),
     4

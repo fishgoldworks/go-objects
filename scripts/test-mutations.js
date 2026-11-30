@@ -1,4 +1,5 @@
 'use strict';
+
 // Bounded mutation checks, not a general-purpose/exhaustive mutation engine.
 // Every fault is applied in a disposable copy. Source files in this checkout are never changed.
 const fs = require('node:fs');
@@ -10,15 +11,15 @@ const definitions = [
   [
     'Error brand guard disabled',
     'src/internal/clone.js',
-    'if (!genuineError(input)) return unsupported(input);',
-    'if (false) return unsupported(input);',
+    'if (!genuineError(input)) {\n        return unsupported(input);\n      }',
+    'if (false) {\n        return unsupported(input);\n      }',
     'test/error-brand-and-array-prototypes.test.js'
   ],
   [
     'Error @@toStringTag spoof guard disabled',
     'src/internal/clone.js',
-    'if (inspected.has(node) || Object.getOwnPropertyDescriptor(node, Symbol.toStringTag)) return false;',
-    'if (inspected.has(node)) return false;',
+    'if (inspected.has(node) || Object.getOwnPropertyDescriptor(node, Symbol.toStringTag)) {\n      return false;\n    }',
+    'if (inspected.has(node)) {\n      return false;\n    }',
     'test/error-brand-and-array-prototypes.test.js'
   ],
   [
@@ -31,15 +32,15 @@ const definitions = [
   [
     'wrapper factory mistakes an existing receiver for construction',
     'src/ObjectWrapper.js',
-    'if (!new.target) return new ObjectWrapper(value);',
-    'if (!(this instanceof ObjectWrapper)) return new ObjectWrapper(value);',
+    'if (!new.target) {\n    return new ObjectWrapper(value);\n  }',
+    'if (!(this instanceof ObjectWrapper)) {\n    return new ObjectWrapper(value);\n  }',
     'test/wrapper-contracts.test.js'
   ],
   [
     'null-prototype arrays are treated as opaque',
     'src/internal/clone.js',
-    "if (proto === null) return 'Array';",
-    "if (false) return 'Array';",
+    "if (proto === null) {\n      return 'Array';\n    }",
+    "if (false) {\n      return 'Array';\n    }",
     'test/clone-buffer-aliases.test.js'
   ],
   [
@@ -157,8 +158,8 @@ const definitions = [
   [
     'has evaluates terminal getter',
     'src/internal/path.js',
-    'if (i === segments.length - 1) return true;',
-    'if (i === segments.length - 1) { void node[segments[i]]; return true; }',
+    'if (i === segments.length - 1) {\n      return true;\n    }',
+    'if (i === segments.length - 1) {\n      void node[segments[i]];\n      return true;\n    }',
     'test/query-and-update.test.js'
   ],
   [
@@ -248,15 +249,15 @@ const definitions = [
   [
     'depth zero still reads values',
     'src/internal/traversal.js',
-    'if (options.maxDepth === 0) return;',
-    'if (false) return;',
+    'if (options.maxDepth === 0) {\n    return;\n  }',
+    'if (false) {\n    return;\n  }',
     'test/scenarios-deep.test.js'
   ],
   [
     'last deep search short-circuits first match',
     'src/internal/deep.js',
-    "if (mode !== 'last') return t.STOP;",
-    'if (true) return t.STOP;',
+    "if (mode !== 'last') {\n          return t.STOP;\n        }",
+    'if (true) {\n          return t.STOP;\n        }',
     'test/scenarios-deep.test.js'
   ],
   [
@@ -276,15 +277,15 @@ const definitions = [
   [
     'clone trusts Date prototype without native brand',
     'src/internal/clone.js',
-    'let state;\n      try {\n        state = Date.prototype.getTime.call(input);\n      } catch {\n        return unsupported(input);\n      }',
+    'let state;\n\n      try {\n        state = Date.prototype.getTime.call(input);\n      } catch {\n        return unsupported(input);\n      }',
     'let state; state = Date.prototype.getTime.call(input);',
     'test/native-brand-validation.test.js'
   ],
   [
     'clone reconnects seen values to originals',
     'src/internal/clone.js',
-    'if (copies.has(input)) return copies.get(input);',
-    'if (copies.has(input)) return input;',
+    'if (copies.has(input)) {\n      return copies.get(input);\n    }',
+    'if (copies.has(input)) {\n      return input;\n    }',
     'test/scenarios-cloning.test.js'
   ],
   [
@@ -330,6 +331,7 @@ const definitions = [
     'test/scenarios-surfaces.test.js'
   ]
 ];
+
 // This is deliberately limited to Node's explicitly selected TAP reporter, not
 // arbitrary TAP. Complete counts and the green baseline's test identities are
 // needed: a file loader failure also emits "not ok", without running assertions.
@@ -338,13 +340,17 @@ function summariseTestRun(result, label, requireGreen = false) {
     throw new Error('Mutation check failed to execute: ' + label + ': ' + (result.error?.message || result.signal));
   const output = result.stdout || '';
   const counts = {};
+
   for (const name of ['tests', 'pass', 'fail', 'cancelled', 'skipped', 'todo']) {
     const matches = [...output.matchAll(new RegExp('^# ' + name + ' (\\d+)$', 'gm'))];
+
     if (matches.length !== 1) throw new Error('Incomplete test summary: ' + label);
     counts[name] = Number(matches[0][1]);
   }
+
   const names = [...output.matchAll(/^(?:not )?ok \d+ - (.+)$/gm)].map((match) => match[1]);
   const plans = [...output.matchAll(/^1\.\.(\d+)$/gm)];
+
   if (
     plans.length !== 1 ||
     Number(plans[0][1]) !== names.length ||
@@ -363,18 +369,23 @@ function summariseTestRun(result, label, requireGreen = false) {
     (names[0] === label || names[0].replaceAll('\\', '/').endsWith('/' + label.replaceAll('\\', '/')))
   )
     throw new Error('Baseline contains only a test-file wrapper, not registered tests: ' + label);
+
   return {
     names,
     total: counts.tests,
     failingTests: [...output.matchAll(/^not ok \d+ - (.+)$/gm)].map((match) => match[1])
   };
 }
+
 function compareMutation(result, baseline, label) {
   const actual = summariseTestRun(result, label);
+
   if (actual.total !== baseline.total || JSON.stringify(actual.names) !== JSON.stringify(baseline.names))
     throw new Error('Mutation test inventory changed or did not complete: ' + label);
+
   return { detected: result.status !== 0 && actual.failingTests.length > 0, failingTests: actual.failingTests };
 }
+
 module.exports = { summariseTestRun, compareMutation };
 function main() {
   const destination = process.argv[2]
@@ -382,32 +393,42 @@ function main() {
     : path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'go-objects-mutation-report-')), 'results.json');
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'go-objects-mutations-'));
   const records = [];
+
   function execute(args, timeout = 10000) {
     // Node's default reporter varies by version; detection below consumes TAP.
     if (args[0] === '--test') args = ['--test', '--test-reporter=tap', ...args.slice(1)];
+
     return spawnSync(process.execPath, args, { cwd: temp, encoding: 'utf8', timeout, maxBuffer: 8 * 1024 * 1024 });
   }
+
   try {
     const baselines = new Map();
+
     for (const name of ['package.json', 'index.js', 'src', 'package', 'types', 'index.d.ts', 'index.d.mts', 'test']) {
       fs.cpSync(path.join(root, name), path.join(temp, name), { recursive: true });
     }
+
     for (const file of new Set(definitions.map((row) => row[4]))) {
       const baseline = execute(['--test', file]);
+
       baselines.set(file, summariseTestRun(baseline, file, true));
     }
+
     for (const [name, file, from, to, testFile] of definitions) {
       const target = path.join(temp, file),
         source = fs.readFileSync(target, 'utf8');
+
       if (source.split(from).length !== 2) throw new Error('Mutation must match exactly once: ' + name);
       try {
         fs.writeFileSync(target, source.replace(from, to));
         const syntax = execute(['--check', file]);
+
         if (syntax.error || syntax.signal || syntax.status !== 0)
           throw new Error('Invalid mutant syntax: ' + name + '\n' + syntax.stderr);
         const start = performance.now(),
           result = execute(['--test', testFile]);
         const { detected, failingTests } = compareMutation(result, baselines.get(testFile), name);
+
         records.push({
           name,
           file,
@@ -422,6 +443,7 @@ function main() {
         fs.writeFileSync(target, source);
       }
     }
+
     const report = {
       node: process.version,
       isolatedCopy: true,
@@ -431,6 +453,7 @@ function main() {
       scope: definitions.length + ' hand-selected runtime faults; not an exhaustive mutation score.',
       mutations: records
     };
+
     fs.mkdirSync(path.dirname(destination), { recursive: true });
     fs.writeFileSync(destination, JSON.stringify(report, null, 2) + '\n');
     console.log(`${report.detected}/${report.total} deliberate mutations detected. Report: ${destination}`);
@@ -439,4 +462,5 @@ function main() {
     fs.rmSync(temp, { recursive: true, force: true });
   }
 }
+
 if (require.main === module) main();

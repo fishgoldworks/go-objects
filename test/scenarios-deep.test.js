@@ -1,4 +1,5 @@
 'use strict';
+
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const O = require('..');
@@ -6,6 +7,7 @@ const readSearch = ['deepFind', 'deepFindLast', 'deepFindAll', 'deepFindKey', 'f
 const transform = ['deepMap', 'deepMapKeys', 'deepFilter'];
 const changes = ['deepRemove', 'deepRemoveLast', 'deepRemoveAll', 'deepReplace', 'deepReplaceLast', 'deepReplaceAll'];
 const allDeep = [...readSearch, 'deepForEach', ...transform, ...changes];
+
 function invoke(name, object, callback, options) {
   return name.startsWith('deepReplace') ? O[name](object, callback, 99, options) : O[name](object, callback, options);
 }
@@ -17,6 +19,7 @@ for (const name of allDeep) {
     const input = {
       get a() {
         reads++;
+
         return { n: 1 };
       }
     };
@@ -30,6 +33,7 @@ for (const name of allDeep) {
       ...[-1, 0.5, NaN, -Infinity, '1', null, undefined, Number.MAX_SAFE_INTEGER + 1].map((maxDepth) => ({ maxDepth })),
       ...[null, false, 1, 'callback', {}].map((shouldDescend) => ({ shouldDescend }))
     ];
+
     for (const options of invalid)
       assert.throws(
         () =>
@@ -38,6 +42,7 @@ for (const name of allDeep) {
             input,
             () => {
               callbacks++;
+
               return true;
             },
             options
@@ -53,13 +58,16 @@ for (const name of allDeep) {
     const input = {
       get first() {
         reads++;
+
         return 1;
       },
       get second() {
         reads++;
+
         return 2;
       }
     };
+
     assert.throws(
       () =>
         invoke(name, input, () => {
@@ -75,14 +83,17 @@ for (const name of allDeep) {
     const input = {
       get a() {
         reads++;
+
         return 1;
       }
     };
+
     invoke(
       name,
       input,
       () => {
         calls++;
+
         return true;
       },
       { maxDepth: 0 }
@@ -98,6 +109,7 @@ for (const name of ['deepForEach', ...transform, ...readSearch]) {
     const child = Object.assign(Object.create(null), { first: 1, deleted: 2, changed: 3, [hidden]: 4 });
     const input = { child };
     const seen = [];
+
     invoke(name, input, (value, key, parent, path) => {
       seen.push([...path]);
       if (key === 'first') {
@@ -106,6 +118,7 @@ for (const name of ['deepForEach', ...transform, ...readSearch]) {
         delete child[hidden];
         child.new = 9;
       }
+
       return name === 'deepMapKeys' ? key : name === 'deepMap' ? value : ['deepFilter', 'deepForEach'].includes(name);
     });
     assert.deepEqual(seen, [['child'], ['child', 'first']]);
@@ -125,6 +138,7 @@ for (const [label, value] of [
   test('deep literal matcher partition: ' + label, () => {
     const s = Symbol('key'),
       input = { a: { [s]: value }, b: { leaf: value } };
+
     assert.deepEqual(O.findPath(input, value), ['a', s]);
     assert.deepEqual(O.deepFindEntry(input, value), [['a', s], value]);
     assert.equal(O.deepFindKey(input, value), s);
@@ -139,8 +153,10 @@ test('deepFindLast inspects forward preorder rather than invoking predicates in 
   const seen = [];
   const value = O.deepFindLast(input, (value, key) => {
     seen.push(key);
+
     return typeof value === 'number';
   });
+
   assert.deepEqual(seen, ['a', 'b', 'c']);
   assert.equal(value, 2);
 });
@@ -148,6 +164,7 @@ test('deepFindLast inspects forward preorder rather than invoking predicates in 
 test('deep visited container aliases count edges once, not leaves once per alias', () => {
   const shared = { x: 1 },
     root = { a: shared, b: shared };
+
   root.self = root;
   assert.equal(
     O.deepCount(root, () => true),
@@ -163,9 +180,11 @@ test('deep visited container aliases count edges once, not leaves once per alias
 test('shouldDescend sees the parent context and a separate path snapshot', () => {
   const child = { n: 1 },
     input = { a: child, again: child, b: { m: 2 } };
+
   input.self = input;
   const visited = [],
     decisions = [];
+
   O.deepForEach(
     input,
     (_, key, parent, path) => {
@@ -178,6 +197,7 @@ test('shouldDescend sees the parent context and a separate path snapshot', () =>
         assert.equal(parent[key], value);
         decisions.push([...path]);
         path.push('corrupt');
+
         return key !== 'a';
       }
     }
@@ -191,6 +211,7 @@ for (const name of ['deepForEach', ...transform]) {
     const error = new Error('prune');
     const input = { a: { n: 1 } };
     const fn = name === 'deepMapKeys' ? (_, k) => k : name === 'deepMap' ? (v) => v : () => true;
+
     assert.throws(
       () =>
         O[name](input, fn, {
@@ -209,8 +230,10 @@ for (const name of transform) {
     const symbol = Symbol('alias'),
       branch = { n: 1 },
       root = { a: branch, b: branch, [symbol]: branch };
+
     branch.parent = root;
     const output = O[name](root, name === 'deepMapKeys' ? (_, k) => k : name === 'deepMap' ? (v) => v : () => true);
+
     assert.notEqual(output, root);
     assert.notEqual(output.a, branch);
     assert.equal(output.a, output.b);
@@ -231,6 +254,7 @@ test('deepFilter deliberately prunes unmatched containers without reading their 
     },
     allowed: 7
   };
+
   assert.deepEqual(
     O.deepFilter(root, (_, key) => key !== 'denied'),
     { allowed: 7 }
@@ -242,6 +266,7 @@ test('deepFilter with shared aliases uses the first expanded path, not a per-pat
   const shared = { secret: 1, public: 2 },
     root = { admin: shared, guest: shared };
   const output = O.deepFilter(root, (_, key, parent, path) => key !== 'secret' || path[0] === 'admin');
+
   assert.equal(output.admin, output.guest);
   assert.equal(output.guest.secret, 1);
   assert.notEqual(output.admin, shared);
@@ -254,6 +279,7 @@ test('deep transforms preserve unvisited branches by reference at depth/shouldDe
         root = { a: child };
       const callback = name === 'deepMapKeys' ? (_, k) => k : name === 'deepMap' ? (v) => v : () => true;
       const output = O[name](root, callback, options);
+
       assert.notEqual(output, root);
       assert.equal(output.a, child);
     }
@@ -264,6 +290,7 @@ for (const name of changes) {
   test(name + ' handles no matches and respects immutable descriptors', () => {
     const root = { a: { n: 1 } };
     const expected = name.endsWith('All') ? [] : undefined;
+
     assert.deepEqual(invoke(name, root, 9), expected);
     assert.deepEqual(root, { a: { n: 1 } });
     Object.freeze(root.a);
@@ -273,11 +300,13 @@ for (const name of changes) {
   test(name + ' gives predicate callbacks stable paths and parent-bound context', () => {
     const root = { a: { n: 1 } };
     const seen = [];
+
     invoke(name, root, function (value, key, parent, path) {
       assert.equal(this, parent);
       assert.equal(parent[key], value);
       seen.push([...path]);
       path.push('unused');
+
       return typeof value === 'number';
     });
     assert.deepEqual(seen, [['a'], ['a', 'n']]);
@@ -299,6 +328,7 @@ for (const name of ['deepRemoveAll', 'deepReplaceAll']) {
     const replacement = { n: 1 };
     const result =
       name === 'deepRemoveAll' ? O[name](input, (v) => v === child) : O[name](input, (v) => v === child, replacement);
+
     assert.deepEqual(result, [child]);
     assert.equal(reads, 0);
     if (name === 'deepReplaceAll') assert.equal(input.a, replacement);
@@ -306,6 +336,7 @@ for (const name of ['deepRemoveAll', 'deepReplaceAll']) {
   });
   test(name + ' leaves earlier successful changes in place after a later failure', () => {
     const input = { a: { n: 1 }, b: Object.freeze({ n: 1 }) };
+
     assert.throws(() => invoke(name, input, 1), TypeError);
     assert.equal(input.b.n, 1);
     assert.equal(
@@ -319,10 +350,12 @@ for (const name of ['deepReplace', 'deepReplaceLast', 'deepReplaceAll']) {
   test(name + ' replacement callbacks receive the captured value and an independent path', () => {
     let calls = 0;
     const input = { a: { n: 1 } };
+
     O[name](
       input,
       (value, key, parent, path) => {
         path.length = 0;
+
         return key === 'n';
       },
       function (value, key, parent, path) {
@@ -332,6 +365,7 @@ for (const name of ['deepReplace', 'deepReplaceLast', 'deepReplaceAll']) {
         assert.equal(this, input.a);
         assert.equal(parent, input.a);
         assert.deepEqual(path, ['a', 'n']);
+
         return value + 1;
       }
     );
@@ -343,6 +377,7 @@ for (const name of ['deepReplace', 'deepReplaceLast', 'deepReplaceAll']) {
 test('array-preserving key mapping ignores structural indices but visits extra properties', () => {
   const symbol = Symbol('extra'),
     input = new Array(4);
+
   input[2] = { a: 1 };
   input['01'] = 2;
   input[-1] = 3;
@@ -352,10 +387,12 @@ test('array-preserving key mapping ignores structural indices but visits extra p
     input,
     (_, key) => {
       seen.push(key);
+
       return key;
     },
     { arrays: 'preserve', onCollision: 'throw' }
   );
+
   assert.deepEqual(seen, ['a', '01', '-1', symbol]);
   assert.equal(output.length, 4);
   assert.equal(0 in output, false);
@@ -373,10 +410,12 @@ test('deep key collisions compare canonical names and stop before reading a late
       a: 2,
       get later() {
         reads++;
+
         return 3;
       }
     }
   };
+
   assert.throws(() => O.deepMapKeys(input, (_, key) => key.toLowerCase(), { onCollision: 'throw' }), TypeError);
   assert.equal(reads, 0);
   assert.equal(input.a.A, 1);

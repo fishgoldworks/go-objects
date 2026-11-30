@@ -1,4 +1,5 @@
 'use strict';
+
 // immutable engine boundaries; parser algorithms and broad type inference have other owners.
 // These assert observable results/ownership, not the exact internal copy sequence.
 const { test } = require('node:test');
@@ -8,8 +9,14 @@ const O = require('..');
 const methods = ['setImmutable', 'updateImmutable', 'unsetImmutable'];
 
 function invoke(method, input, path, replacement = 7) {
-  if (method === 'unsetImmutable') return O[method](input, path);
-  if (method === 'updateImmutable') return O[method](input, path, () => replacement);
+  if (method === 'unsetImmutable') {
+    return O[method](input, path);
+  }
+
+  if (method === 'updateImmutable') {
+    return O[method](input, path, () => replacement);
+  }
+
   return O[method](input, path, replacement);
 }
 
@@ -20,6 +27,7 @@ for (const method of methods) {
     const field = Symbol('field');
     const stable = Object.freeze({ id: 'stable' });
     const item = Object.create(null);
+
     Object.defineProperty(item, field, { value: 1, enumerable: false });
     Object.defineProperty(item, 'stable', { value: stable, enumerable: true });
     Object.defineProperty(rows, '1', { value: item, enumerable: false });
@@ -31,12 +39,14 @@ for (const method of methods) {
 
     const result = invoke(method, root, ['rows', 1, field]);
     const copies = [result, result.rows, result.rows[1]];
+
     for (let index = 0; index < originals.length; index++) {
       assert.notEqual(copies[index], originals[index]);
       assert.equal(Object.getPrototypeOf(copies[index]), Object.getPrototypeOf(originals[index]));
       assert.deepEqual(Object.getOwnPropertyDescriptors(originals[index]), before[index]);
       assert.equal(Object.isExtensible(copies[index]), true);
     }
+
     assert.equal(result.alias, item);
     assert.equal(result.rows[1].stable, stable);
     assert.equal(result.rows.length, 3);
@@ -47,11 +57,14 @@ for (const method of methods) {
       [result.rows, '1']
     ]) {
       const descriptor = Object.getOwnPropertyDescriptor(parent, key);
+
       assert.equal(descriptor.enumerable, false);
       assert.equal(descriptor.writable, true);
       assert.equal(descriptor.configurable, true);
     }
+
     const descriptor = Object.getOwnPropertyDescriptor(result.rows[1], field);
+
     if (method === 'unsetImmutable') assert.equal(descriptor, undefined);
     else assert.deepEqual(descriptor, { value: 7, enumerable: false, writable: true, configurable: true });
   });
@@ -64,9 +77,11 @@ for (const method of methods) {
       calls++;
       throw new Error('constructor must not be read');
     };
+
     Object.defineProperty(input, 'constructor', { get: getConstructor, configurable: false });
     Object.defineProperty(input, '__proto__', { value: prototypeData, enumerable: true });
     const result = invoke(method, input, ['value']);
+
     assert.equal(calls, 0);
     assert.equal(Object.getPrototypeOf(result), Object.prototype);
     assert.deepEqual(
@@ -97,9 +112,11 @@ for (const method of methods) {
         ? O.updateImmutable(input, 'value', (current) => {
             calls++;
             assert.equal(current, payload);
+
             return 7;
           })
         : invoke(method, input, 'value');
+
     assert.equal(calls, method === 'updateImmutable' ? 1 : 0);
     assert.equal(Object.hasOwn(result, 'value'), method !== 'unsetImmutable');
     if (method !== 'unsetImmutable') assert.equal(result.value, 7);
@@ -131,6 +148,7 @@ for (const method of methods) {
         throw new Error('input deletion');
       }
     });
+
     assert.throws(
       () => invoke(method, source, ['child', 'value']),
       (error) => error === failure
@@ -142,10 +160,12 @@ for (const method of methods) {
 
   test(method + ' handles the largest array index without treating an adjacent ordinary key as an index', () => {
     const input = [];
+
     Object.defineProperty(input, '4294967294', { value: 1, enumerable: false });
     input['4294967295'] = 'ordinary key';
     Object.freeze(input);
     const result = invoke(method, input, [4294967294]);
+
     assert.equal(Array.isArray(result), true);
     assert.equal(result.length, 4294967295);
     assert.equal(input.length, 4294967295);
@@ -170,12 +190,14 @@ for (const method of methods) {
         }
       }
     );
+
     for (const path of [['missing', 'constructor', 'x'], ['missing', {}], []]) {
       assert.throws(
         () => O[method](source, path, method === 'updateImmutable' ? () => ++callbacks : 7),
         path.length === 0 ? RangeError : TypeError
       );
     }
+
     assert.equal(reflections, 0);
     assert.equal(callbacks, 0);
   });
@@ -194,13 +216,16 @@ test('inherited array-index accessors are not consulted when setting a missing o
   `,
     context
   );
+
   for (const method of ['setImmutable', 'updateImmutable']) {
     const result = invoke(method, source, [0, 'value']);
+
     assert.equal(result[0].value, 7);
     assert.equal(Object.getPrototypeOf(result), Object.getPrototypeOf(source));
     assert.equal(result.length, 2);
     assert.equal(Object.hasOwn(result, '1'), false);
   }
+
   assert.equal(O.unsetImmutable(source, [0, 'value']), source);
   assert.equal(vm.runInContext('calls', context), 0);
   assert.equal(Object.hasOwn(source, '0'), false);
@@ -213,8 +238,10 @@ test('updater receives exactly one observed value and is called once for a new b
     calls++;
     assert.equal(arguments.length, 1);
     assert.equal(previous, undefined);
+
     return 7;
   });
+
   assert.equal(calls, 1);
   assert.equal(input.branch, undefined);
   assert.equal(Array.isArray(result.branch), true);
@@ -232,8 +259,10 @@ test('reentrant immutable updates and caller path edits cannot redirect an activ
     calls++;
     path.splice(0, path.length, 'stable', 'id');
     nested = O.updateImmutable(input, path, (n) => n + 10);
+
     return previous + 1;
   });
+
   assert.equal(calls, 1);
   assert.equal(result.branch.value, 2);
   assert.equal(result.stable, input.stable);
@@ -254,6 +283,7 @@ test('returned thenables are stored without reading then or awaiting them', () =
   const source = Object.freeze({ field: 1 });
   const updated = O.updateImmutable(source, 'field', () => thenable);
   const set = O.setImmutable(source, 'field', thenable);
+
   assert.equal(updated.field, thenable);
   assert.equal(set.field, thenable);
   assert.equal(reads, 0);
@@ -262,10 +292,12 @@ test('returned thenables are stored without reading then or awaiting them', () =
 
 test('throwing updaters retain non-extensible undefined parents without attaching missing containers', () => {
   const source = Object.create(null);
+
   Object.defineProperty(source, 'branch', { value: undefined, enumerable: false });
   Object.preventExtensions(source);
   const before = Object.getOwnPropertyDescriptors(source);
   const failure = new Error('updater');
+
   assert.throws(
     () =>
       O.updateImmutable(source, ['branch', 0, 'value'], () => {
@@ -289,8 +321,10 @@ test('unchanged immutable updates return the original even when enumeration woul
   const result = O.updateImmutable(source, 'value', (previous) => {
     calls++;
     assert.equal(previous, value);
+
     return previous;
   });
+
   assert.equal(result, source);
   assert.equal(calls, 1);
 });
@@ -300,8 +334,10 @@ test('a callback can freeze the original without preventing a separate structura
   const result = O.updateImmutable(source, ['branch', 'value'], (value) => {
     Object.freeze(source.branch);
     Object.freeze(source);
+
     return value + 1;
   });
+
   assert.equal(Object.isFrozen(source), true); // Callback effects are not rolled back.
   assert.equal(source.branch.value, 1);
   assert.equal(result.branch.value, 2);
@@ -311,9 +347,11 @@ test('a callback can freeze the original without preventing a separate structura
 
 test('finite cyclic deletion copies each addressed occurrence without retargeting unrelated aliases', () => {
   const root = { value: 1 };
+
   root.self = root;
   Object.freeze(root);
   const result = O.unsetImmutable(root, ['self', 'self', 'value']);
+
   assert.notEqual(result, root);
   assert.notEqual(result.self, root);
   assert.notEqual(result.self.self, root);
@@ -333,6 +371,7 @@ test('immutable array copying does not consult an own constructor or species acc
     reads++;
     throw new Error('own constructor read');
   };
+
   Object.defineProperty(input, 'constructor', { get: getConstructor });
   Object.defineProperty(input, Symbol.species, {
     get() {
@@ -342,6 +381,7 @@ test('immutable array copying does not consult an own constructor or species acc
   });
   for (const method of methods) {
     const result = invoke(method, input, [0]);
+
     assert.equal(Array.isArray(result), true);
     assert.equal(result.length, 2);
     assert.deepEqual(
@@ -353,6 +393,7 @@ test('immutable array copying does not consult an own constructor or species acc
       Object.getOwnPropertyDescriptor(input, Symbol.species)
     );
   }
+
   assert.equal(reads, 0);
   assert.equal(input[0], 1);
 });
@@ -360,17 +401,20 @@ test('immutable array copying does not consult an own constructor or species acc
 test('record length keys remain ordinary data while array length paths are rejected before the updater', () => {
   const source = Object.freeze({ length: Object.freeze({ value: 1 }) });
   const result = O.updateImmutable(source, ['length', 'value'], (n) => n + 1);
+
   assert.equal(result.length.value, 2);
   assert.equal(source.length.value, 1);
   assert.equal(O.setImmutable({}, ['length'], 0).length, 0);
   assert.equal(Object.hasOwn(O.unsetImmutable(source, 'length'), 'length'), false);
   let calls = 0;
+
   assert.throws(() => O.updateImmutable({ rows: [] }, ['rows', 'length', 'value'], () => ++calls), TypeError);
   assert.equal(calls, 0);
 });
 
 test('only canonical array indexes cause missing ancestors to become arrays', () => {
   const symbol = Symbol('entry');
+
   for (const [key, arrayExpected] of [
     [0, true],
     ['0', true],
@@ -381,6 +425,7 @@ test('only canonical array indexes cause missing ancestors to become arrays', ()
   ]) {
     const source = Object.freeze({});
     const result = O.updateImmutable(source, ['entries', key, 'value'], () => 7);
+
     assert.equal(Array.isArray(result.entries), arrayExpected);
     assert.equal(result.entries[key].value, 7);
     assert.equal(Object.hasOwn(source, 'entries'), false);
@@ -390,9 +435,11 @@ test('only canonical array indexes cause missing ancestors to become arrays', ()
 test('copied off-path accessors preserve their descriptor and use the result as receiver', () => {
   let calls = 0;
   const source = { value: 1 };
+
   Object.defineProperty(source, 'mirror', {
     get() {
       calls++;
+
       return this.value;
     },
     enumerable: false,
@@ -402,6 +449,7 @@ test('copied off-path accessors preserve their descriptor and use the result as 
   for (const method of methods) {
     const before = calls;
     const result = invoke(method, source, 'value');
+
     assert.equal(calls, before);
     assert.deepEqual(
       Object.getOwnPropertyDescriptor(result, 'mirror'),

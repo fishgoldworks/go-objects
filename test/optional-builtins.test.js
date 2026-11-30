@@ -1,10 +1,12 @@
 'use strict';
+
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm'),
   fs = require('node:fs'),
   path = require('node:path'),
   { createRequire } = require('node:module');
+
 test('cloning loads and preserves ordinary graphs without newer optional native constructors', () => {
   const filename = path.resolve(__dirname, '../src/internal/clone.js'),
     output = { exports: {} };
@@ -17,10 +19,13 @@ test('cloning loads and preserves ordinary graphs without newer optional native 
     AggregateError: undefined,
     Float16Array: undefined
   };
+
   vm.runInNewContext(fs.readFileSync(filename, 'utf8'), sandbox, { filename });
   const source = { value: 42 };
+
   source.self = source;
   const clone = output.exports.deepClone(source);
+
   assert.notEqual(clone, source);
   assert.equal(clone.self, clone);
   assert.equal(clone.value, 42);
@@ -35,6 +40,7 @@ const optionalMembers = [
   'RegExp.prototype.dotAll',
   'RegExp.prototype.unicodeSets'
 ];
+
 for (const removed of [
   [],
   ...optionalNames.map((name) => [name]),
@@ -53,6 +59,7 @@ for (const removed of [
         timeout: 30000
       }
     );
+
     assert.equal(child.status, 0, child.error?.message || child.stderr || child.stdout);
     assert.ok(child.stdout.includes('Optional capability imports completed: 9 surfaces'));
   });

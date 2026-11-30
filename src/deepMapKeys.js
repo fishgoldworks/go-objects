@@ -24,6 +24,6 @@
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepMapKeys(input, (_, k) => k.toUpperCase());   // => { A: { N: 1 }, B: 2 }
- * @see https://github.com/koyote130708/go-objects/blob/main/docs/API.md#deepmapkeysobject-callback-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepmapkeysobject-callback-options
  */
 module.exports = require('./internal/deep').deepMapKeys;

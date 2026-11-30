@@ -18,6 +18,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.except(input, { b: 2 });   // => { a: 1, c: 1 }
- * @see https://github.com/koyote130708/go-objects/blob/main/docs/API.md#exceptobject-others
+ * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#exceptobject-others
  */
 module.exports = require('./internal/collection').except;

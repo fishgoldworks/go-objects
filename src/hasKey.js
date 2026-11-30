@@ -16,6 +16,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.hasKey(input, 'a');    // => true
- * @see https://github.com/koyote130708/go-objects/blob/main/docs/API.md#haskeyobject-key
+ * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#haskeyobject-key
  */
 module.exports = require('./internal/collection').hasKey;

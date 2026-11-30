@@ -1,4 +1,5 @@
 'use strict';
+
 /**
  * Updates an own-property path by calling an updater once with its previous value.
  *
@@ -11,7 +12,7 @@
  * @param object The input object to update in place.
  * @param path A string, symbol, safe integer or array of those keys. String paths support dot and
  * quoted/numeric bracket syntax.
- * @param updater Called once with the previous value; returns the replacement without awaiting it.
+ * @param updater Called once without a receiver, with the previous value; returns the replacement without awaiting it.
  * Avoid mutating the input in the callback.
  * @returns {ReturnType<typeof import('../types/api.js').update>} The value observed before invoking
  * the updater, or `undefined` when the property was absent.
@@ -27,6 +28,6 @@
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.update(input, 'a.n', n => n + 1);  // => 1
  * input;                                     // => { a: { n: 2 }, b: 2 }
- * @see https://github.com/koyote130708/go-objects/blob/main/docs/API.md#updateobject-path-updater
+ * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#updateobject-path-updater
  */
 module.exports = require('./internal/path').update;

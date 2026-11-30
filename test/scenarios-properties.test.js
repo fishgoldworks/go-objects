@@ -1,4 +1,5 @@
 'use strict';
+
 // Contract partitions: enumeration, selection, matching, effects, and writes.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -20,10 +21,12 @@ const sampleValues = [
   ['symbol', Symbol('value')],
   ['object identity', {}]
 ];
+
 for (const [label, value] of sampleValues) {
   test('literal matching: ' + label + ' across search, count, quantifiers and membership', () => {
     const other = Symbol('not a match');
     const input = { before: other, target: value, after: other };
+
     assert.equal(O.hasValue(input, value), true);
     assert.equal(O.findKey(input, value), 'target');
     assert.deepEqual(O.findEntry(input, value), ['target', value]);
@@ -39,6 +42,7 @@ for (const [label, value] of sampleValues) {
 test('numeric/string and structurally-equal references are not loose or deep matches', () => {
   const shared = { n: 1 };
   const input = { a: 1, b: '1', c: 1n, d: shared, e: { n: 1 } };
+
   assert.deepEqual(O.findAll(input, 1), [1]);
   assert.deepEqual(O.findAll(input, '1'), ['1']);
   assert.equal(O.count(input, shared), 1);
@@ -52,6 +56,7 @@ for (const enumerable of [false, true])
       test(`descriptor partition: enumerable=${enumerable}, writable=${writable}, configurable=${configurable}`, () => {
         const symbol = Symbol('field');
         const input = {};
+
         for (const key of ['field', symbol])
           Object.defineProperty(input, key, { value: 3, enumerable, writable, configurable });
         assert.deepEqual(O.keys(input), enumerable ? ['field', symbol] : []);
@@ -61,6 +66,7 @@ for (const enumerable of [false, true])
         assert.equal(O.hasKey(input, symbol), enumerable);
         const mapped = O.map(input, (n) => n * 2);
         const picked = O.pick(input, ['field', symbol]);
+
         assert.deepEqual(Reflect.ownKeys(mapped), enumerable ? ['field', symbol] : []);
         if (enumerable) {
           assert.deepEqual(Object.getOwnPropertyDescriptor(mapped, symbol), {
@@ -71,6 +77,7 @@ for (const enumerable of [false, true])
           });
           assert.equal(picked.field, 3);
         }
+
         assert.equal(Object.getOwnPropertyDescriptor(input, 'field').writable, writable);
       });
     }
@@ -80,6 +87,7 @@ test('enumeration order is numeric indices, insertion-ordered strings, then symb
     s2 = Symbol('second');
   const input = { z: 'z', 10: 10, 2: 2, '01': '01', [-1]: -1, [s1]: 's1', a: 'a', [s2]: 's2' };
   const expected = ['2', '10', 'z', '01', '-1', 'a', s1, s2];
+
   assert.deepEqual(O.keys(input), expected);
   assert.deepEqual(
     O.entries(input).map(([key]) => key),
@@ -110,6 +118,7 @@ const visits = [
     'mapKeys',
     (fn) => (v, k, o) => {
       fn(v, k, o);
+
       return k;
     }
   ],
@@ -121,6 +130,7 @@ const visits = [
     'some',
     (fn) => (v, k, o) => {
       fn(v, k, o);
+
       return false;
     }
   ],
@@ -128,6 +138,7 @@ const visits = [
     'find',
     (fn) => (v, k, o) => {
       fn(v, k, o);
+
       return false;
     }
   ],
@@ -135,6 +146,7 @@ const visits = [
     'findKey',
     (fn) => (v, k, o) => {
       fn(v, k, o);
+
       return false;
     }
   ],
@@ -142,14 +154,17 @@ const visits = [
     'findEntry',
     (fn) => (v, k, o) => {
       fn(v, k, o);
+
       return false;
     }
   ]
 ];
+
 for (const [name, callback] of visits) {
   test(name + ' snapshots keys, skips deleted/hidden keys and ignores appended keys', () => {
     const input = Object.assign(Object.create({ later: 999 }), { first: 1, later: 2, hiddenLater: 3 });
     const seen = [];
+
     O[name](
       input,
       callback((value, key, source) => {
@@ -160,6 +175,7 @@ for (const [name, callback] of visits) {
           Object.defineProperty(input, 'hiddenLater', { enumerable: false });
           input.appended = 4;
         }
+
         return true;
       })
     );
@@ -187,13 +203,16 @@ for (const name of [
     const input = {
       get first() {
         reads++;
+
         return 1;
       },
       get second() {
         reads++;
+
         return 2;
       }
     };
+
     assert.throws(
       () =>
         O[name](input, () => {
@@ -208,6 +227,7 @@ for (const name of [
 for (const name of ['reduce', 'reduceRight']) {
   test(name + ' handles a single undefined value without calling reducer', () => {
     let calls = 0;
+
     assert.equal(
       O[name]({ x: undefined }, () => {
         calls++;
@@ -221,6 +241,7 @@ for (const name of ['reduce', 'reduceRight']) {
         (a, b) => {
           calls++;
           assert.equal(a, undefined);
+
           return b;
         },
         undefined
@@ -233,12 +254,14 @@ for (const name of ['reduce', 'reduceRight']) {
     const source = {
       get a() {
         delete source.b;
+
         return 2;
       },
       b: 3
     };
     // In either traversal direction, the first available value seeds the reduction.
     const expected = name === 'reduce' ? 2 : 5;
+
     assert.equal(
       O[name](source, (a, b) => a + b),
       expected
@@ -251,6 +274,7 @@ for (const name of ['reduce', 'reduceRight']) {
   });
   test(name + ' binds this and passes current key and original object', () => {
     const source = { a: 1, b: 2 };
+
     assert.equal(
       O[name](
         source,
@@ -258,6 +282,7 @@ for (const name of ['reduce', 'reduceRight']) {
           assert.equal(this, source);
           assert.equal(object, source);
           assert.equal(source[key], value);
+
           return acc + value;
         },
         0
@@ -273,9 +298,11 @@ for (const name of ['pick', 'omit']) {
     const input = {
       get a() {
         calls++;
+
         return 1;
       }
     };
+
     for (const list of [null, {}, 'a', [undefined], [1.5], new Array(1)]) {
       assert.throws(() => O[name](input, list), TypeError);
       assert.equal(calls, 0);
@@ -287,6 +314,7 @@ test('pick canonicalizes duplicate numeric keys; omit excludes symbols by identi
   const s1 = Symbol('same'),
     s2 = Symbol('same');
   const object = { 1: 7, [s1]: 8, [s2]: 9 };
+
   assert.deepEqual(O.pick(object, [1, '1', s1]), { 1: 7, [s1]: 8 });
   assert.deepEqual(O.omit(object, [s1]), { 1: 7, [s2]: 9 });
 });
@@ -297,9 +325,11 @@ for (const name of ['merge', 'intersect', 'except']) {
     const input = {
       get x() {
         reads++;
+
         return 1;
       }
     };
+
     assert.throws(() => O[name](input, {}, null), TypeError);
     assert.equal(reads, 0);
   });
@@ -312,6 +342,7 @@ for (const name of ['merge', 'intersect', 'except']) {
     const expected =
       name === 'merge' ? { ...a, ...b, ...c } : name === 'intersect' ? { x: NaN, [symbol]: 4 } : { z: 1 };
     const actual = O[name](a, b, c);
+
     assert.deepEqual(actual, expected);
     assert.notEqual(actual, a);
     assert.equal(a.z, 1);
@@ -324,29 +355,35 @@ for (const name of ['remove', 'removeLast', 'removeAll', 'replace', 'replaceLast
     const match = {},
       miss = {},
       list = new Array(7);
+
     list[1] = match;
     list[3] = miss;
     list[5] = match;
     const before = Object.keys(list),
       result = O[name](list, match, 99);
+
     assert.deepEqual(result, name.endsWith('All') ? [match, match] : match);
     const changed = name.endsWith('All') ? ['1', '5'] : name.endsWith('Last') ? ['5'] : ['1'];
+
     for (const key of before) {
       if (!changed.includes(key)) assert.equal(list[key], key === '3' ? miss : match);
       else if (name.startsWith('remove')) assert.equal(Object.hasOwn(list, key), false);
       else assert.equal(list[key], 99);
     }
+
     assert.equal(list.length, 7);
     assert.equal(Object.hasOwn(list, 0), false);
   });
   test(name + ' returns its no-match sentinel without modifying input', () => {
     const object = { a: 1 };
+
     assert.deepEqual(O[name](object, 9, 2), name.endsWith('All') ? [] : undefined);
     assert.deepEqual(object, { a: 1 });
   });
   if (name.endsWith('All'))
     test(name + ' preserves writes already completed before a later runtime failure', () => {
       const object = { a: 1 };
+
       Object.defineProperty(object, 'b', { value: 1, enumerable: true, writable: false, configurable: false });
       assert.throws(() => O[name](object, 1, 2), TypeError);
       assert.equal(object.b, 1);
@@ -363,7 +400,9 @@ for (const name of ['replace', 'replaceLast', 'replaceAll']) {
     const fn = () => {
       calls++;
     };
+
     const input = { a: 1 };
+
     O[name](input, 1, () => fn);
     assert.equal(input.a, fn);
     assert.equal(calls, 0);
@@ -379,10 +418,12 @@ for (const name of ['replace', 'replaceLast', 'replaceAll']) {
         setterCalls++;
       }
     };
+
     assert.throws(
       () =>
         O[name](input, 1, () => {
           replacements++;
+
           return 2;
         }),
       TypeError

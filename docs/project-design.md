@@ -1,6 +1,6 @@
 # go-objects design and compatibility
 
-This guide records library-specific implementation decisions. The [full API reference](API.md) owns complete public contracts; the [README](../README.md) gives the overview and starting examples. The [testing and maintenance guide](project-testing.md) owns contributor workflows, and [package.json](../package.json) owns exact commands. The shared Fishgold engineering playbook is a reference, not a dependency.
+This guide records library-specific implementation decisions. The [full API reference](API.md) owns complete public contracts; the [README](../README.md) gives the overview and starting examples. The [testing and maintenance guide](../CONTRIBUTING.md) owns contributor workflows, and [package.json](../package.json) owns exact commands. The shared Fishgold engineering playbook is a reference, not a dependency.
 
 ## Ownership and formats
 
@@ -16,7 +16,7 @@ Internal modules and `ObjectWrapper` subpaths remain private. The public root an
 
 - Record-only checks accept null prototypes and genuine native `Object.prototype` identities across realms, not custom prototypes advertising a native constructor. Shallow inspection remains available for other object shapes.
 - Collections observe own enumerable string/symbol keys. Read callbacks and Proxy traps remain observable; no callback or Proxy sandbox is promised.
-- Deep traversal expands each shared/cyclic container once. Path-sensitive redaction across aliases is not a security boundary. `deepFilter` prunes branches, and cutoff branches retain original references.
+- Deep traversal expands each shared/cyclic container once. Path-sensitive redaction across aliases is not a security boundary. [`deepFilter`](API.md#deepfilterobject-predicate-options) prunes branches, and cutoff branches retain original references.
 - Immutable paths copy only the addressed ancestors. Off-path aliases/cycles retain original references; this is structural sharing, not graph cloning. Supported cross-realm/null prototypes and descriptors are preserved; copied data descriptors become writable/configurable. Accessor paths, unsafe prototype-sensitive keys and array `length` mutation are rejected.
 - Mutable multi-property operations may retain earlier writes when a later operation fails. Validation is not transactional rollback.
 - Cloning preserves supported graph aliases, descriptors and backing-buffer relationships. Unsupported classes, unusual native prototypes and proxies are opaque by default or throw in strict mode. Detached-buffer failures propagate. Error branding remains conservative where JavaScript supplies no unspoofable brand operation.
@@ -27,4 +27,4 @@ Internal modules and `ObjectWrapper` subpaths remain private. The public root an
 
 Builds stage all generated outputs, validate every format in a fresh process, then replace them sequentially. A replacement failure restores all touched outputs; an unrestorable backup is retained and its location reported. This guards failed builds, not simultaneous builds or process termination during replacement. Run one build per checkout at a time. Generated declarations are owned by the build; authored declarations remain in `types/` and root entry files.
 
-Reopen a behaviour review when its implementation, dependencies, public contract or supported environment changes, or a reproducible counterexample appears. Old passing reports are historical evidence, not continuing clearance. The retained [performance report](PERFORMANCE.md) explains the historical optimisation decisions and measurements; the [testing guide](project-testing.md#performance) owns current reproduction commands. Completed scratch reports and plans are disposable.
+Reopen a behaviour review when its implementation, dependencies, public contract or supported environment changes, or a reproducible counterexample appears. Old passing reports are historical evidence, not continuing clearance. The retained [performance report](PERFORMANCE.md) explains the historical optimisation decisions and measurements; the [testing guide](../CONTRIBUTING.md#performance) owns current reproduction commands. Completed scratch reports and plans are disposable.

@@ -17,14 +17,25 @@ function exerciseCallback(method, decorate = (callback) => callback) {
     assert.equal(this, source);
     assert.equal(args.length, reducing ? 4 : 3);
     const [value, key, input] = reducing ? args.slice(1) : args;
+
     assert.equal(input, source);
     seen.push([key, value]);
-    if (reducing) return args[0] + value;
-    if (method === 'mapKeys') return typeof key === 'symbol' ? key : key.toUpperCase();
-    if (method === 'filter') return value >= 3;
+    if (reducing) {
+      return args[0] + value;
+    }
+
+    if (method === 'mapKeys') {
+      return typeof key === 'symbol' ? key : key.toUpperCase();
+    }
+
+    if (method === 'filter') {
+      return value >= 3;
+    }
+
     return value * 2;
   });
   let result;
+
   assert.doesNotThrow(() => {
     result = reducing ? O[method](source, callback, '') : O[method](source, callback);
   });
@@ -33,6 +44,7 @@ function exerciseCallback(method, decorate = (callback) => callback) {
     ['b', 3],
     [symbol, 5]
   ];
+
   assert.deepEqual(seen, method === 'reduceRight' ? visits.reverse() : visits);
   const expected = {
     forEach: source,
@@ -42,6 +54,7 @@ function exerciseCallback(method, decorate = (callback) => callback) {
     reduce: '235',
     reduceRight: '532'
   };
+
   assert.deepEqual(result, expected[method]);
   if (method === 'forEach') assert.equal(result, source);
   assert.deepEqual(source, { a: 2, b: 3, [symbol]: 5 });
@@ -51,20 +64,26 @@ for (const method of callbackMethods) {
   test(`${method}: regular callback receives exact receiver, arguments and order`, () => {
     exerciseCallback(method);
   });
+
   test(`${method}: callback remains callable without Function.prototype`, () => {
     exerciseCallback(method, (callback) => Object.setPrototypeOf(callback, null));
   });
+
   test(`${method}: an own call method cannot substitute the callback body`, () => {
     let substitutions = 0;
+
     exerciseCallback(method, (callback) => {
       callback.call = () => {
         substitutions++;
+
         return 'substituted';
       };
+
       return callback;
     });
     assert.equal(substitutions, 0);
   });
+
   test(`${method}: callback call accessor is not consulted`, () => {
     exerciseCallback(method, (callback) =>
       Object.defineProperty(callback, 'call', {
@@ -74,8 +93,10 @@ for (const method of callbackMethods) {
       })
     );
   });
+
   test(`${method}: callable Proxy uses its apply trap without reading callback properties`, () => {
     let applications = 0;
+
     exerciseCallback(
       method,
       (callback) =>
@@ -85,6 +106,7 @@ for (const method of callbackMethods) {
           },
           apply(target, receiver, args) {
             applications++;
+
             return Reflect.apply(target, receiver, args);
           }
         })
@@ -99,22 +121,27 @@ for (const method of ['map', 'reduce']) {
     const callback = function (...args) {
       assert.equal(this, receiver);
       this.calls++;
+
       return method === 'map' ? args[0] + 1 : args[0] + args[1];
     }.bind(receiver);
     const result = method === 'map' ? O.map({ x: 2 }, callback) : O.reduce({ x: 2 }, callback, 1);
+
     assert.deepEqual(result, method === 'map' ? { x: 3 } : 3);
     assert.equal(receiver.calls, 1);
   });
+
   test(`${method}: an apply-trap failure propagates unchanged before later values are read`, () => {
     const sentinel = new Error('apply failed');
     let reads = 0;
     const source = {
       get a() {
         reads++;
+
         return 1;
       },
       get b() {
         reads++;
+
         return 2;
       }
     };
@@ -123,6 +150,7 @@ for (const method of ['map', 'reduce']) {
         throw sentinel;
       }
     });
+
     assert.throws(
       () => (method === 'map' ? O.map(source, callback) : O.reduce(source, callback, 0)),
       (error) => error === sentinel
@@ -139,9 +167,11 @@ test('forEach ignores false and thenable callback results without stopping or aw
     }
   });
   const source = { a: 1, b: 2, c: 3 };
+
   assert.equal(
     O.forEach(source, (value, key) => {
       calls.push(key);
+
       return value === 1 ? false : thenable;
     }),
     source
@@ -155,8 +185,10 @@ test('map keeps its initial array length when a callback truncates the source', 
   const result = O.map(source, (value, key) => {
     seen.push(key);
     source.length = 1;
+
     return value * 10;
   });
+
   assert.equal(result.length, 3);
   assert.deepEqual(Object.keys(result), ['0']);
   assert.equal(result[0], 10);
@@ -165,6 +197,7 @@ test('map keeps its initial array length when a callback truncates the source', 
 
 test('map treats constructor and species accessors as metadata, not allocation hooks', () => {
   const source = [2, 4];
+
   Object.defineProperty(source, 'constructor', {
     get() {
       throw new Error('constructor read');
@@ -184,6 +217,7 @@ test('map treats constructor and species accessors as metadata, not allocation h
 test('filter compacts only canonical array indices and preserves extra string/symbol data', () => {
   const symbol = Symbol('extra');
   const source = [];
+
   source[2] = { n: 2 };
   source[7] = { n: 7 };
   source['01'] = 'leading zero';
@@ -191,6 +225,7 @@ test('filter compacts only canonical array indices and preserves extra string/sy
   source['4294967295'] = 'not an array index';
   source[symbol] = 'symbol';
   const result = O.filter(source, () => true);
+
   assert.equal(result.length, 2);
   assert.equal(result[0], source[2]);
   assert.equal(result[1], source[7]);
@@ -204,8 +239,10 @@ for (const method of ['mapKeys', 'filter']) {
     const source = { a: before };
     const result = O[method](source, () => {
       source.a = { version: 2 };
+
       return method === 'mapKeys' ? 'renamed' : true;
     });
+
     assert.equal(result[method === 'mapKeys' ? 'renamed' : 'a'], before);
     assert.notEqual(source.a, before);
   });
@@ -218,9 +255,11 @@ test('mapKeys strict collisions stop before reading later getters and never coer
     b: 2,
     get c() {
       laterReads++;
+
       return 3;
     }
   };
+
   assert.throws(() => O.mapKeys(source, (_, key) => (key === 'a' ? 1 : '1'), { onCollision: 'throw' }), TypeError);
   assert.equal(laterReads, 0);
   const invalidKey = {
@@ -228,6 +267,7 @@ test('mapKeys strict collisions stop before reading later getters and never coer
       throw new Error('must not coerce');
     }
   };
+
   assert.throws(() => O.mapKeys({ a: 1 }, () => invalidKey), TypeError);
 });
 
@@ -239,9 +279,11 @@ test('pick snapshots the requested list but observes duplicate and newly added p
       reads++;
       keys.length = 0;
       source.b = reads * 10;
+
       return reads;
     }
   };
+
   assert.deepEqual(O.pick(source, keys), { a: 2, b: 10 });
   assert.equal(reads, 2);
   assert.deepEqual(keys, []);
@@ -252,6 +294,7 @@ for (const method of ['pick', 'omit']) {
     let closed = 0;
     let reads = 0;
     const keys = [];
+
     keys[Symbol.iterator] = function* () {
       try {
         yield 'a';
@@ -260,12 +303,15 @@ for (const method of ['pick', 'omit']) {
         closed++;
       }
     };
+
     const source = {
       get a() {
         reads++;
+
         return 1;
       }
     };
+
     assert.throws(() => O[method](source, keys), TypeError);
     assert.equal(closed, 1);
     assert.equal(reads, 0);
@@ -277,12 +323,14 @@ test('omit snapshots exclusions before a retained getter edits the caller key li
   const source = {
     get a() {
       omitted.length = 0;
+
       return 1;
     },
     get b() {
       throw new Error('excluded getter');
     }
   };
+
   assert.deepEqual(O.omit(source, omitted), { a: 1 });
 });
 
@@ -293,10 +341,12 @@ test('merge snapshots each source when reached, including repeated source argume
     get a() {
       reads++;
       later.c = reads;
+
       return reads;
     }
   };
   const result = O.merge(first, later, first);
+
   assert.deepEqual(result, { a: 2, b: 2, c: 1 });
   assert.equal(reads, 2);
   assert.equal(later.c, 2);
@@ -305,14 +355,17 @@ test('merge snapshots each source when reached, including repeated source argume
 for (const method of ['intersect', 'except']) {
   test(`${method}: matching distinguishes absent/inherited/non-enumerable undefined from own data`, () => {
     const other = Object.create({ inherited: undefined });
+
     Object.defineProperty(other, 'hidden', { value: undefined });
     other.present = undefined;
     const source = { missing: undefined, inherited: undefined, hidden: undefined, present: undefined };
+
     assert.deepEqual(
       O[method](source, other),
       method === 'intersect' ? { present: undefined } : { missing: undefined, inherited: undefined, hidden: undefined }
     );
   });
+
   test(`${method}: comparison short-circuits irrelevant source getters`, () => {
     const last = {
       get a() {
@@ -321,18 +374,22 @@ for (const method of ['intersect', 'except']) {
     };
     const first = { a: NaN };
     const deciding = method === 'intersect' ? {} : { a: NaN };
+
     assert.deepEqual(O[method](first, deciding, last), {});
   });
+
   test(`${method}: comparison results use the first observed value, not a reread`, () => {
     const retained = {};
     const source = { a: retained };
     const other = {
       get a() {
         source.a = { changed: true };
+
         return method === 'intersect' ? retained : {};
       }
     };
     const result = O[method](source, other);
+
     assert.equal(result.a, retained);
     assert.notEqual(source.a, retained);
   });
@@ -345,6 +402,7 @@ test('record-producing operations preserve null prototypes but normalise foreign
     Object.assign(Object.create(null), { a: reference, [symbol]: reference }),
     Object.assign(vm.runInNewContext('({})'), { a: reference, [symbol]: reference })
   ];
+
   for (const source of sources) {
     const outputs = [
       O.map(source, (v) => v),
@@ -356,6 +414,7 @@ test('record-producing operations preserve null prototypes but normalise foreign
       O.intersect(source),
       O.except(source)
     ];
+
     for (const output of outputs) {
       assert.notEqual(output, source);
       assert.equal(Object.getPrototypeOf(output), Object.getPrototypeOf(source) === null ? null : Object.prototype);

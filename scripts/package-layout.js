@@ -1,4 +1,5 @@
 'use strict';
+
 const fs = require('node:fs'),
   path = require('node:path');
 const root = path.resolve(__dirname, '..'),
@@ -16,9 +17,11 @@ const consumerFiles = [
   'docs/API.md',
   'docs/MIGRATION.md'
 ];
+
 function consumerManifest(names) {
   const metadata = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
   const manifest = {};
+
   for (const key of [
     'name',
     'description',
@@ -87,14 +90,17 @@ function consumerManifest(names) {
   // Keep its CommonJS target as a fallback after modern import/require conditions.
   for (const key of Object.keys(manifest.exports)) {
     const entry = manifest.exports[key];
+
     if (entry && typeof entry === 'object')
       manifest.exports[key] = [entry, entry.require ? entry.require.default : entry.default];
   }
+
   // Order only manifest fields; nested conditions and fallback arrays retain their precedence.
   for (const field of ['dependencies', 'optionalDependencies', 'peerDependencies']) {
     if (manifest[field])
       manifest[field] = Object.fromEntries(Object.entries(manifest[field]).sort(([a], [b]) => a.localeCompare(b)));
   }
+
   const fields = [
     'name',
     'version',
@@ -128,8 +134,10 @@ function consumerManifest(names) {
     'peerDependencies',
     'peerDependenciesMeta'
   ];
+
   return Object.fromEntries(
     fields.filter((field) => manifest[field] !== undefined).map((field) => [field, manifest[field]])
   );
 }
+
 module.exports = { root, packageRoot, consumerFiles, consumerEngines, consumerManifest, isTemporaryPath };

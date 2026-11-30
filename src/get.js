@@ -21,6 +21,6 @@
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.get(input, 'a.n');     // => 1
- * @see https://github.com/koyote130708/go-objects/blob/main/docs/API.md#getobject-path-defaultvalue
+ * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#getobject-path-defaultvalue
  */
 module.exports = require('./internal/path').get;

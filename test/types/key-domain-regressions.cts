@@ -4,6 +4,7 @@ import update = require('go-objects/update');
 import unset = require('go-objects/unset');
 // Negative cases are compile-only: reproduced defects plus guards retained while fixing them.
 const optional: { n?: number } = {};
+
 // @ts-expect-error Optional means absent OR number, not a present undefined under exact optional types.
 set(optional, 'n', undefined);
 // @ts-expect-error Updaters must preserve the declared present-property type.
@@ -16,6 +17,7 @@ O(optional).set('n', undefined);
 O.replace(optional, 1, undefined);
 
 const incomplete: { settings?: { email: boolean; locale: string } } = {};
+
 // @ts-expect-error This would manufacture settings without its required locale.
 set(incomplete, ['settings', 'email'], true);
 // @ts-expect-error Updaters cannot manufacture incomplete intermediate records either.
@@ -25,9 +27,11 @@ O.setEach(incomplete, [['settings', 'email']], true);
 // @ts-expect-error Nested wrapper writes are subject to the same creation check.
 O(incomplete).update(['settings', 'email'], () => true);
 const indexed: { users: { name: string; id: number }[] } = { users: [] };
+
 // @ts-expect-error An absent array element would be created without id.
 set(indexed, ['users', 0, 'name'], 'Michael');
 const dictionary: Record<string, { name: string; id: number }> = {};
+
 // @ts-expect-error An absent dictionary entry would be created without id.
 set(dictionary, ['new', 'name'], 'Michael');
 
@@ -60,27 +64,34 @@ set(optional, 'n', 1);
 update(optional, 'n', (previous) => (previous ?? 0) + 1);
 unset(optional, 'n');
 const explicit: { n?: number | undefined } = {};
+
 set(explicit, 'n', undefined);
 O.replace(explicit, 1, undefined);
 const complete: { settings?: { email: boolean; locale?: string } } = {};
+
 set(complete, ['settings', 'email'], true);
 const existing = { settings: { email: true, locale: 'en' } };
+
 set(existing, ['settings', 'email'], false);
 const oneField: { users: { name: string }[] } = { users: [] };
+
 set(oneField, ['users', 0, 'name'], 'Michael');
 set(incomplete, ['settings'], { email: true, locale: 'en' });
 const next = O.setImmutable(incomplete, ['settings', 'email'], true);
 const possibleLocale: string | undefined = 'locale' in next.settings ? next.settings.locale : undefined;
+
 if (union.kind === 'number') {
   set(union, 'value', 2);
   O.replace(union, 2, 3);
 }
+
 O.replace(union, 1, 2); // A numeric match only mutates numeric slots.
 declare const sharedType: { kind: 'a'; n: number } | { kind: 'b'; n: number };
 set(sharedType, 'n', 3);
 declare const optionalUnion: { kind: 'a'; n?: number } | { kind: 'b'; n?: string };
 unset(optionalUnion, 'n');
 const dynamic: Record<string, unknown> = {};
+
 set(dynamic, ['a', 'b'], true);
 O.deepRemoveAll(dynamic, () => false);
 
@@ -106,11 +117,14 @@ O(nullableCollection).map((v) => v);
 
 // Preserve useful, complete initialization through ordinary literal array indices.
 const rows: { rows?: { name: string; id: number }[] } = {};
+
 O.set(rows, ['rows', 0], { name: 'Michael', id: 1 });
 O.set(rows, ['rows', '3'], { name: 'Michael', id: 2 });
 const digitKey: { branch?: { '01': string } } = {};
+
 O.set(digitKey, ['branch', '01'], 'literal, not an array index');
 const negativeKey: { branch?: { '-1': string } } = {};
+
 O.set(negativeKey, ['branch', -1], 'literal');
 // @ts-expect-error A negative index would create a record, not the required array.
 O.set(rows, ['rows', -1], { name: 'M', id: 3 });

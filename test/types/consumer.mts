@@ -28,6 +28,7 @@ const subset: { retries: number } = pick(data, ['retries']);
 const chain: Wrapper<typeof data, number | undefined> = Objects(data).update('retries', (n) => (n ?? 0) + 1);
 const path: Path = ['retries'];
 const cloneOptions: CloneOptions = { unsupported: 'throw' };
+
 browser.deepClone(data, cloneOptions);
 browserHas(data, path);
 deepMapKeys(data, (v, k) => k, { onCollision: 'throw' });

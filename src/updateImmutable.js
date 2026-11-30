@@ -1,4 +1,5 @@
 'use strict';
+
 /**
  * Creates an updated root by computing a path value without writing to the input.
  *
@@ -12,7 +13,7 @@
  * @param object The input object or value.
  * @param path A string, symbol, safe integer or array of those keys. String paths support dot and
  * quoted/numeric bracket syntax.
- * @param updater Called once with the previous value; returns the replacement without awaiting it.
+ * @param updater Called once without a receiver, with the previous value; returns the replacement without awaiting it.
  * Avoid mutating the input in the callback.
  * @returns {ReturnType<typeof import('../types/api.js').updateImmutable>} The updated root, or the
  * original root for an existing value unchanged by `Object.is`.
@@ -26,6 +27,6 @@
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.updateImmutable(input, ['a', 'n'], n => n + 1);  // => { a: { n: 2 }, b: 2 }
- * @see https://github.com/koyote130708/go-objects/blob/main/docs/API.md#updateimmutableobject-path-updater
+ * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#updateimmutableobject-path-updater
  */
 module.exports = require('./internal/immutable').updateImmutable;

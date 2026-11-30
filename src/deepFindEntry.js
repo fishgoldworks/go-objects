@@ -1,4 +1,5 @@
 'use strict';
+
 /**
  * Returns the path and observed value of the first deep match during depth-first traversal.
  *
@@ -22,6 +23,6 @@
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFindEntry(input, 1);   // => [['a', 'n'], 1]
- * @see https://github.com/koyote130708/go-objects/blob/main/docs/API.md#deepfindentryobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindentryobject-valueorpredicate-options
  */
 module.exports = require('./internal/deep').deepFindEntry;

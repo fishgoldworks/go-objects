@@ -1,4 +1,5 @@
 'use strict';
+
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
@@ -16,6 +17,7 @@ test('public namespace is callable and exports every standalone utility', () => 
 test('wrapper factories are isolated', () => {
   const first = O({ a: 1 }),
     second = O({ b: 2 });
+
   assert.notEqual(first, second);
   assert.deepEqual(first.unwrap(), { a: 1 });
   assert.deepEqual(new O({ c: 3 }).unwrap(), { c: 3 });
@@ -32,6 +34,7 @@ test('wrapper pipelines transform intermediate results', () => {
 test('wrapper mutations keep current input and expose operation result', () => {
   const input = { a: 1 };
   const wrapper = O(input).set('a', 2);
+
   assert.equal(wrapper.result(), 1);
   assert.equal(wrapper.unwrap(), input);
   assert.equal(wrapper.get('a').result(), 2);
@@ -47,6 +50,7 @@ test('wrapper nesting does not corrupt the outer chain', () => {
 test('property enumeration is own-only with strings and symbols', () => {
   const s = Symbol('key'),
     input = Object.assign(Object.create({ inherited: 9 }), { a: 1, [s]: 2 });
+
   Object.defineProperty(input, 'hidden', { value: 3 });
   assert.deepEqual(O.keys(input), ['a', s]);
   assert.deepEqual(O.values(input), [1, 2]);
@@ -63,6 +67,7 @@ test('property enumeration is own-only with strings and symbols', () => {
 });
 test('null-prototype, cross-realm and shadowed-method objects work', () => {
   const dict = Object.assign(Object.create(null), { a: 1, hasOwnProperty: 0 });
+
   assert.equal(O.hasProp(dict, 'a'), true);
   assert.deepEqual(O.keys(dict), ['a', 'hasOwnProperty']);
   assert.deepEqual(O.keys(vm.runInNewContext('({a:1})')), ['a']);
@@ -82,10 +87,12 @@ test('forEach and map use a consistent callback signature and read getters once'
   const input = {
     get a() {
       reads++;
+
       return 3;
     }
   };
   const seen = [];
+
   assert.equal(
     O.forEach(input, function (v, k, o) {
       seen.push([v, k, this === o, o === input]);
@@ -112,6 +119,7 @@ test('mapKeys renames keys instead of mapping values', () => {
 });
 test('search operations support predicates and SameValueZero values', () => {
   const input = { a: 2, b: 3, c: 2, d: NaN };
+
   assert.equal(
     O.find(input, (v) => v > 2),
     3
@@ -128,6 +136,7 @@ test('search operations support predicates and SameValueZero values', () => {
   assert.equal(O.count(input, 8), 0);
   assert.deepEqual(O.findAll(input, 8), []);
   const f = () => 0;
+
   assert.equal(
     O.find({ f }, (v) => v === f),
     f
@@ -135,6 +144,7 @@ test('search operations support predicates and SameValueZero values', () => {
 });
 test('reduce and reduceRight use the correct order and accumulator', () => {
   const input = { a: 1, b: 2, c: 3 };
+
   assert.equal(
     O.reduce(input, (a, v) => a + v, 0),
     6
@@ -155,6 +165,7 @@ test('reduce and reduceRight use the correct order and accumulator', () => {
 });
 test('pick, omit, merge, intersect and except construct independent records', () => {
   const input = { a: 1, b: 2, c: NaN };
+
   assert.deepEqual(O.pick(input, ['b', 'missing']), { b: 2 });
   assert.deepEqual(O.omit(input, ['b', 'c']), { a: 1 });
   assert.deepEqual(O.merge(input, { a: 5 }), { a: 5, b: 2, c: NaN });
@@ -166,14 +177,17 @@ test('pick, omit, merge, intersect and except construct independent records', ()
 });
 test('array mapping preserves holes while filtering compacts matched indices', () => {
   const input = [];
+
   input[2] = 3;
   input[4] = 5;
   input.extra = 9;
   const mapped = O.map(input, (v) => v * 2);
+
   assert.equal(mapped.length, 5);
   assert.equal(0 in mapped, false);
   assert.equal(mapped[2], 6);
   const filtered = O.filter(input, (v) => v > 3);
+
   assert.equal(filtered.length, 1);
   assert.equal(filtered[0], 5);
   assert.equal(filtered.extra, 9);
@@ -182,8 +196,10 @@ for (const name of ['remove', 'removeLast', 'removeAll', 'replace', 'replaceLast
   test(name + ' mutates matches and returns old values', () => {
     const input = { a: 1, b: 2, c: 1 };
     const result = O[name](input, 1, 9);
+
     assert.deepEqual(result, name.endsWith('All') ? [1, 1] : 1);
     const affected = name.endsWith('All') ? ['a', 'c'] : [name.endsWith('Last') ? 'c' : 'a'];
+
     for (const key of affected) {
       if (name.startsWith('remove')) assert.equal(Object.hasOwn(input, key), false);
       else assert.equal(input[key], 9);
@@ -191,6 +207,7 @@ for (const name of ['remove', 'removeLast', 'removeAll', 'replace', 'replaceLast
   });
 test('replacement callbacks receive old values', () => {
   const input = { a: 1, b: 2 };
+
   assert.deepEqual(
     O.replaceAll(
       input,
@@ -203,6 +220,7 @@ test('replacement callbacks receive old values', () => {
 });
 test('unsafe-looking keys remain ordinary own data in transformations', () => {
   const input = JSON.parse('{"__proto__":{"polluted":true},"constructor":1,"a":2}');
+
   for (const result of [
     O.map(input, (v) => v),
     O.filter(input, () => true),
@@ -213,10 +231,12 @@ test('unsafe-looking keys remain ordinary own data in transformations', () => {
     assert.equal(Object.getPrototypeOf(result), Object.prototype);
     assert.equal(Object.hasOwn(result, '__proto__'), true);
   }
+
   assert.equal({}.polluted, undefined);
 });
 test('callback errors and invalid configuration are not swallowed', () => {
   const err = new Error('callback');
+
   assert.throws(
     () =>
       O.map({ a: 1 }, () => {

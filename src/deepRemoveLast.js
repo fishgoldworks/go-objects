@@ -27,6 +27,6 @@
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepRemoveLast(input, v => typeof v === 'number');   // => 2
  * input;                                                       // => { a: { n: 1 } }
- * @see https://github.com/koyote130708/go-objects/blob/main/docs/API.md#deepremovelastobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepremovelastobject-valueorpredicate-options
  */
 module.exports = require('./internal/deep').deepRemoveLast;

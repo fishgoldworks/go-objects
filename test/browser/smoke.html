@@ -516,6 +516,16 @@
             if (method === 'updateImmutable') assert(!called);
           });
         }
+        check(label + ': boxed primitive prototypes', () => {
+          for (const Native of [Boolean, Number, String]) {
+            for (const method of ['clone', 'deepClone']) {
+              const copy = O[method](Native.prototype);
+
+              assert(copy !== Native.prototype);
+              equal(Native.prototype.valueOf.call(copy), Native.prototype.valueOf.call(Native.prototype));
+            }
+          }
+        });
         for (const name of Object.keys(O))
           check(label + ': ' + name, () => {
             assert(typeof checks[name] === 'function', 'Missing browser check for ' + name);

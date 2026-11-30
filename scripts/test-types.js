@@ -1,4 +1,5 @@
 'use strict';
+
 // Validate declarations as an actual consumer: no source aliases or skipLibCheck.
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
@@ -8,18 +9,23 @@ const { spawnSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const { assertCompleted } = require('./consumer-tools');
 let compiler;
+
 try {
   compiler = require.resolve('typescript/bin/tsc');
 } catch {
   console.error('TypeScript is a development dependency. Run npm ci before npm run test:types.');
   process.exit(1);
 }
+
 function run(args, cwd) {
   const result = spawnSync(process.execPath, args, { cwd, encoding: 'utf8', timeout: 60000 });
+
   if (result.status !== 0)
     throw new Error(result.error?.message || result.stdout || result.stderr || 'Command failed.');
+
   return result.stdout;
 }
+
 function npm(args, cwd) {
   const bin = path.dirname(process.execPath);
   const cli = [
@@ -27,35 +33,46 @@ function npm(args, cwd) {
     path.resolve(bin, '../lib/node_modules/npm/bin/npm-cli.js'),
     path.resolve(bin, 'node_modules/npm/bin/npm-cli.js')
   ].find((file) => file && fs.existsSync(file));
+
   if (!cli) throw new Error('Cannot locate npm CLI; run this check through npm run test:types.');
+
   return run([cli, ...args], cwd);
 }
+
 const args = process.argv.slice(2);
 let packageDirectory;
+
 for (let index = 0; index < args.length;) {
   if (!['--compiler', '--package'].includes(args[index])) {
     index++;
     continue;
   }
+
   const flag = args[index],
     value = args[index + 1];
+
   if (!value || value.startsWith('--')) throw Error(flag + ' requires a path');
   if (flag === '--compiler') compiler = path.resolve(value);
   else packageDirectory = path.resolve(value);
   args.splice(index, 2);
 }
+
 const compilerVersion = run([compiler, '--version'], root).trim();
 const [major, minor] = compilerVersion.replace('Version ', '').split('.').map(Number);
 const inferredGuards = major > 5 || (major === 5 && minor >= 5);
+
 console.log(compilerVersion);
 const options = require('./consumer-tools').parseConsumerArgs(args, true);
+
 if (packageDirectory && options.tarball) throw Error('Use --package or --tarball, not both.');
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'go-objects-types-'));
 const reports = [];
+
 try {
   const tarball = packageDirectory ? null : options.tarball || require('./pack-package')(temp);
   const archive = { filename: tarball ? path.basename(tarball) : null };
   const consumer = path.join(temp, 'consumer');
+
   fs.mkdirSync(consumer);
   fs.writeFileSync(path.join(consumer, 'package.json'), '{"name":"go-objects-types-consumer","private":true}');
   if (packageDirectory)
@@ -70,10 +87,13 @@ try {
       .readFileSync(path.join(consumer, 'node_modules/go-objects', file), 'utf8')
       .matchAll(/\x60\x60\x60typescript\r?\n([\s\S]*?)\r?\n\x60\x60\x60/g)
   ]);
+
   assert.ok(snippets.length > 0, 'Published TypeScript examples must remain covered');
   const snippetFiles = snippets.map((match, index) => {
     const name = 'test/types/readme-' + index + '.mts';
+
     fs.writeFileSync(path.join(consumer, name), match[1]);
+
     return name;
   });
   const subpaths = [
@@ -81,10 +101,13 @@ try {
     'type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;',
     'type Assert<T extends true> = T;'
   ];
+
   for (const name of Object.keys(require(path.join(consumer, 'node_modules/go-objects')))) {
     const paths = [name, 'src/' + name, 'src/' + name + '.js', 'esm/' + name + '.mjs'];
+
     for (const [index, suffix] of paths.entries()) {
       const id = name + '_' + index;
+
       subpaths.push(
         `import default_${id}, { ${name} as named_${id} } from 'go-objects/${suffix}';`,
         `type Named_${id} = Assert<Equal<typeof named_${id}, typeof API.${name}>>;`,
@@ -92,6 +115,7 @@ try {
       );
     }
   }
+
   fs.writeFileSync(path.join(consumer, 'test/types/subpath-exports.mts'), subpaths.join('\n'));
   const base = {
     target: 'ES2022',
@@ -147,7 +171,17 @@ try {
       ]
     ]
   ];
+
   for (const [name, options, files] of cases) {
+    if (name.startsWith('Node') || name.startsWith('ES2017'))
+      files.push(
+        'test/types/immutable-creation.cts',
+        'test/types/immutable-creation.mts',
+        'test/types/key-spelling.cts',
+        'test/types/key-spelling.mts'
+      );
+    if (name.startsWith('Bundler')) files.push('test/types/immutable-creation.mts', 'test/types/key-spelling.mts');
+    if (name.startsWith('Legacy')) files.push('test/types/immutable-creation.cts', 'test/types/key-spelling.cts');
     if (files.some((file) => file.endsWith('.mts'))) files.push('test/types/subpath-exports.mts');
     if (inferredGuards && name.startsWith('Node')) files.push('test/types/inferred-guards.cts');
     if (name.startsWith('Node')) files.push('test/types/mutation-contracts.cts', 'test/types/mutation-contracts.mts');
@@ -195,6 +229,7 @@ try {
     reports.push({ name, passed: true, files: files.length });
     console.log('PASS ' + name);
   }
+
   fs.writeFileSync(
     path.join(consumer, 'tsconfig.runtime.json'),
     JSON.stringify(
@@ -229,11 +264,14 @@ try {
     documentationExamples: snippets.length,
     cases: reports
   };
+
   if (options.output) {
     const output = options.output;
+
     fs.mkdirSync(path.dirname(output), { recursive: true });
     fs.writeFileSync(output, JSON.stringify(report, null, 2) + '\n');
   }
+
   console.log('All ' + reports.length + ' strict consumer configurations passed.');
 } finally {
   fs.rmSync(temp, { recursive: true, force: true });

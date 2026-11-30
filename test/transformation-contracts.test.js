@@ -1,24 +1,41 @@
 'use strict';
+
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const O = require('..');
 
 const names = ['deepMap', 'deepMapKeys', 'deepFilter'];
 const outputKey = (name, key) => (name === 'deepMapKeys' && typeof key === 'string' ? key.toUpperCase() : key);
+
 function mapResult(name, value, key) {
-  if (name === 'deepMapKeys') return outputKey(name, key);
-  if (name === 'deepFilter') return typeof value !== 'number' || value > 1;
+  if (name === 'deepMapKeys') {
+    return outputKey(name, key);
+  }
+
+  if (name === 'deepFilter') {
+    return typeof value !== 'number' || value > 1;
+  }
+
   return typeof value === 'number' ? value * 10 : value;
 }
+
 function expected(name) {
-  if (name === 'deepMapKeys') return { BRANCH: { KEEP: 2, DROP: 1 }, TAIL: 3 };
-  if (name === 'deepFilter') return { branch: { keep: 2 }, tail: 3 };
+  if (name === 'deepMapKeys') {
+    return { BRANCH: { KEEP: 2, DROP: 1 }, TAIL: 3 };
+  }
+
+  if (name === 'deepFilter') {
+    return { branch: { keep: 2 }, tail: 3 };
+  }
+
   return { branch: { keep: 20, drop: 10 }, tail: 30 };
 }
+
 const altered = {
   'null-prototype callable': (fn) => Object.setPrototypeOf(fn, null),
   'substituted call method': (fn) => {
     fn.call = () => 'wrong';
+
     return fn;
   },
   'throwing call getter': (fn) => {
@@ -27,6 +44,7 @@ const altered = {
         throw new Error('Callback metadata must not be read');
       }
     });
+
     return fn;
   },
   'callable Proxy with forbidden property reads': (fn) =>
@@ -49,9 +67,11 @@ for (const name of names) {
         assert.equal(value, parent[key]);
         seen.push(path.slice());
         path.push('caller-owned');
+
         return mapResult(name, value, key);
       });
       let result;
+
       assert.doesNotThrow(() => {
         result = O[name](input, callback);
       });
@@ -66,12 +86,15 @@ for (const name of names) {
     const input = { branch: { keep: 2, drop: 1 }, tail: 3 };
     const receiver = {};
     let calls = 0;
+
     function callback(value, key, parent) {
       assert.equal(this, receiver);
       assert.equal(parent, key === 'keep' || key === 'drop' ? input.branch : input);
       calls++;
+
       return mapResult(name, value, key);
     }
+
     assert.deepEqual(O[name](input, callback.bind(receiver)), expected(name));
     assert.equal(calls, 4);
   });
@@ -82,6 +105,7 @@ for (const name of names) {
     const input = {
       get first() {
         reads++;
+
         return 2;
       },
       get later() {
@@ -93,6 +117,7 @@ for (const name of names) {
         throw error;
       }
     });
+
     assert.throws(
       () => O[name](input, callback),
       (actual) => actual === error
@@ -109,6 +134,7 @@ for (const name of names) {
       (value, key, parent, path) => {
         callbackPaths.push(path);
         Object.freeze(path);
+
         return mapResult(name, value, key);
       },
       {
@@ -119,10 +145,12 @@ for (const name of names) {
           assert.equal(key, 'branch');
           descentPaths.push(path);
           path.push('descent-owned');
+
           return true;
         }
       }
     );
+
     assert.deepEqual(callbackPaths, [['branch'], ['branch', 'keep'], ['tail']]);
     assert.equal(new Set(callbackPaths).size, 3);
     assert.notEqual(callbackPaths[0], descentPaths[0]);
@@ -137,6 +165,7 @@ for (const name of names) {
       maxDepth: 2,
       shouldDescend: () => {
         descents++;
+
         return true;
       }
     };
@@ -147,11 +176,13 @@ for (const name of names) {
         options.shouldDescend = () => {
           throw new Error('Changed options must not be used');
         };
+
         return mapResult(name, value, key);
       },
       options
     );
     const a = result[outputKey(name, 'a')];
+
     assert.notEqual(a, input.a);
     assert.equal(a[outputKey(name, 'b')], input.a.b);
     assert.equal(descents, 1);
@@ -166,15 +197,18 @@ for (const name of names) {
       input,
       (value, key, parent, path) => {
         seen.push(path);
+
         return mapResult(name, value, key);
       },
       {
         shouldDescend(value, key, parent, path) {
           decisions.push(path);
+
           return key !== 'blocked';
         }
       }
     );
+
     assert.equal(result[outputKey(name, 'blocked')], child);
     assert.notEqual(result[outputKey(name, 'first')], child);
     assert.equal(result[outputKey(name, 'repeat')], result[outputKey(name, 'first')]);
@@ -189,6 +223,7 @@ for (const name of names) {
     const result = O[name](input, (value, key) => mapResult(name, value, key), { maxDepth: 2 });
     const deep = result[outputKey(name, 'deep')];
     const shallow = result[outputKey(name, 'shallow')];
+
     assert.equal(deep[outputKey(name, 'shared')], shared);
     assert.notEqual(shallow, shared);
     assert.equal(shallow[outputKey(name, 'n')], name === 'deepMap' ? 20 : 2);
@@ -197,16 +232,19 @@ for (const name of names) {
 
   test(name + ' does not inspect a thenable returned by its callback', () => {
     const sentinel = {};
+
     Object.defineProperty(sentinel, 'then', {
       get() {
         throw new Error('then must not be read');
       }
     });
     const input = { value: 2 };
+
     if (name === 'deepMapKeys') {
       assert.throws(() => O[name](input, () => sentinel), TypeError);
     } else {
       const result = O[name](input, () => sentinel);
+
       assert.equal(result.value, name === 'deepMap' ? sentinel : 2);
     }
   });
@@ -215,18 +253,22 @@ for (const name of names) {
     let reads = 0;
     const observed = { n: 2 };
     const input = {};
+
     Object.defineProperty(input, 'value', {
       enumerable: true,
       configurable: true,
       get() {
         reads++;
+
         return observed;
       }
     });
     const result = O[name](input, (value, key, parent) => {
       if (parent === input) Object.defineProperty(input, 'value', { value: { other: 9 }, enumerable: true });
+
       return mapResult(name, value, key);
     });
+
     assert.equal(reads, 1);
     assert.equal(result[outputKey(name, 'value')][outputKey(name, 'n')], name === 'deepMap' ? 20 : 2);
     assert.deepEqual(input.value, { other: 9 });
@@ -240,9 +282,13 @@ test('deepMap treats a replacement pointing to another input branch as an explic
   const seen = [];
   const result = O.deepMap(input, (value, key, parent, path) => {
     seen.push(path);
-    if (key === 'replace') return shared;
+    if (key === 'replace') {
+      return shared;
+    }
+
     return typeof value === 'number' ? value * 10 : value;
   });
+
   assert.equal(result.replace, shared);
   assert.notEqual(result.visit, shared);
   assert.deepEqual(result.visit, { n: 20 });
@@ -256,8 +302,10 @@ test('deepFilter can expand a later accepted alias after pruning the first incom
   const seen = [];
   const result = O.deepFilter(input, (value, key, parent, path) => {
     seen.push(path);
+
     return key !== 'rejected' && key !== 'secret';
   });
+
   assert.deepEqual(result, { accepted: { visible: 3 } });
   assert.deepEqual(seen, [['rejected'], ['accepted'], ['accepted', 'secret'], ['accepted', 'visible']]);
   assert.deepEqual(shared, { secret: 2, visible: 3 });
@@ -266,15 +314,18 @@ test('deepFilter can expand a later accepted alias after pruning the first incom
 test('deepMapKeys skips preserved indices but directly invokes the mapper for their children and array extras', () => {
   const symbol = Symbol('extra');
   const input = new Array(4);
+
   input[2] = { first_name: 'Michael' };
   input.extra_name = 7;
   input[symbol] = 8;
   const seen = [];
   const mapper = Object.setPrototypeOf((value, key, parent, path) => {
     seen.push(path);
+
     return typeof key === 'string' ? key.replace('_', '') : key;
   }, null);
   let result;
+
   assert.doesNotThrow(() => {
     result = O.deepMapKeys(input, mapper, { arrays: 'preserve', onCollision: 'throw' });
   });
@@ -289,6 +340,7 @@ test('deepMapKeys skips preserved indices but directly invokes the mapper for th
 
 test('deepMapKeys does not inspect descendants or invoke descent after an invalid mapped key', () => {
   const child = {};
+
   Object.defineProperty(child, 'unvisited', {
     enumerable: true,
     get() {
@@ -296,16 +348,20 @@ test('deepMapKeys does not inspect descendants or invoke descent after an invali
     }
   });
   const invalid = {};
+
   invalid[Symbol.toPrimitive] = () => {
     throw new Error('No mapped-key coercion');
   };
+
   let calls = 0;
+
   assert.throws(
     () =>
       O.deepMapKeys(
         { child },
         () => {
           calls++;
+
           return invalid;
         },
         {
@@ -322,8 +378,10 @@ test('deepMapKeys does not inspect descendants or invoke descent after an invali
 test('deepMapKeys validates preserved-array extra-key conflicts before expanding a returned branch', () => {
   for (const onCollision of ['overwrite', 'throw']) {
     const input = [];
+
     input.extra = { hidden: 1 };
     let descents = 0;
+
     assert.throws(
       () =>
         O.deepMapKeys(input, () => '0', {
@@ -331,6 +389,7 @@ test('deepMapKeys validates preserved-array extra-key conflicts before expanding
           onCollision,
           shouldDescend() {
             descents++;
+
             return true;
           }
         }),
@@ -347,6 +406,7 @@ test('deepMapKeys keeps a copied alias reachable even when a later colliding roo
   const second = { n: 3 };
   const input = { first, second, alias: first };
   const result = O.deepMapKeys(input, (_value, key) => (key === 'first' || key === 'second' ? 'entry' : key));
+
   assert.deepEqual(result, { entry: { n: 3 }, alias: { n: 2 } });
   assert.notEqual(result.alias, first);
   assert.notEqual(result.entry, second);

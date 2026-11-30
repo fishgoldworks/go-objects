@@ -1,4 +1,5 @@
 'use strict';
+
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
@@ -11,8 +12,10 @@ for (const name of ['has', 'update', 'some', 'every', 'findEntry']) {
     assert.equal(typeof O({})[name], 'function');
   });
 }
+
 test('has distinguishes present undefined, null, missing and inherited values', () => {
   const value = Object.assign(Object.create({ inherited: { x: 1 } }), { x: { u: undefined, n: null } });
+
   assert.equal(O.has(value, 'x.u'), true);
   assert.equal(O.has(value, 'x.n'), true);
   assert.equal(O.has(value, 'x.missing'), false);
@@ -24,6 +27,7 @@ test('has supports exact keys, escaped keys, symbol segments, non-enumerables an
   const s = Symbol('value');
   // eslint-disable-next-line no-sparse-arrays -- Missing array slots are the behavior under test.
   const value = { 'a.b': { [s]: undefined }, rows: [, undefined] };
+
   Object.defineProperty(value, 'hidden', { value: 3 });
   assert.equal(O.has(value, ['a.b', s]), true);
   assert.equal(O.has(value, '["a.b"]'), true);
@@ -39,6 +43,7 @@ test('has does not evaluate terminal getters and evaluates intermediate getters 
   const obj = {
     get first() {
       reads++;
+
       return {
         get last() {
           throw new Error('terminal');
@@ -46,6 +51,7 @@ test('has does not evaluate terminal getters and evaluates intermediate getters 
       };
     }
   };
+
   assert.equal(O.has(obj, 'first.last'), true);
   assert.equal(reads, 1);
   assert.equal(O.has(obj, 'first'), true);
@@ -62,6 +68,7 @@ test('has supports root paths, functions and null-prototype/cross-realm objects'
 test('has rejects malformed paths and propagates intermediate accessor errors', () => {
   for (const path of ['a[', 'a..b', null, {}, [{}]]) assert.throws(() => O.has({}, path));
   const error = new Error('read');
+
   assert.throws(
     () =>
       O.has(
@@ -79,9 +86,11 @@ test('has rejects malformed paths and propagates intermediate accessor errors', 
 test('update computes once, returns observed previous value and keeps wrapper root', () => {
   const value = { retry: { attempts: 2 } };
   let calls = 0;
+
   assert.equal(
     O.update(value, 'retry.attempts', (old) => {
       calls++;
+
       return old + 1;
     }),
     2
@@ -89,6 +98,7 @@ test('update computes once, returns observed previous value and keeps wrapper ro
   assert.equal(value.retry.attempts, 3);
   assert.equal(calls, 1);
   const chain = O(value).update('retry.attempts', (old) => old + 1);
+
   assert.equal(chain.result(), 3);
   assert.equal(chain.unwrap(), value);
   assert.equal(value.retry.attempts, 4);
@@ -96,6 +106,7 @@ test('update computes once, returns observed previous value and keeps wrapper ro
 test('update creates missing and undefined paths with arrays and symbol keys', () => {
   const obj = { items: undefined };
   const s = Symbol('x');
+
   assert.equal(
     O.update(obj, 'items[0].attempts', (v) => (v ?? 0) + 1),
     undefined
@@ -107,6 +118,7 @@ test('update creates missing and undefined paths with arrays and symbol keys', (
 test('update does not attach intermediates when its updater throws', () => {
   const obj = {};
   const error = new Error('updater');
+
   assert.throws(
     () =>
       O.update(obj, 'a[0].b', () => {
@@ -116,6 +128,7 @@ test('update does not attach intermediates when its updater throws', () => {
   );
   assert.deepEqual(obj, {});
   const second = { a: undefined };
+
   assert.throws(() =>
     O.update(second, 'a.b', () => {
       throw error;
@@ -126,14 +139,17 @@ test('update does not attach intermediates when its updater throws', () => {
 test('update rejects unsafe paths and invalid callbacks before invoking user code', () => {
   let calls = 0;
   const obj = {};
+
   for (const path of ['__proto__.polluted', 'constructor.prototype.x', ['safe', 'prototype', 'x'], 'a[', []]) {
     assert.throws(() =>
       O.update(obj, path, () => {
         calls++;
+
         return true;
       })
     );
   }
+
   assert.throws(() => O.update(obj, 'a.b', null), TypeError);
   assert.equal(calls, 0);
   assert.deepEqual(obj, {});
@@ -144,14 +160,17 @@ test('update rejects accessors without evaluating getters or invoking updater', 
   const obj = {
     get a() {
       calls++;
+
       return {};
     }
   };
+
   for (const path of ['a', 'a.b'])
     assert.throws(
       () =>
         O.update(obj, path, () => {
           calls++;
+
           return 1;
         }),
       TypeError
@@ -162,8 +181,10 @@ test('update checks readonly, non-extensible and scalar destinations before upda
   let calls = 0;
   const callback = () => {
     calls++;
+
     return 2;
   };
+
   for (const [obj, path] of [
     [Object.freeze({ a: 1 }), 'a'],
     [Object.preventExtensions({}), 'a'],
@@ -175,19 +196,24 @@ test('update checks readonly, non-extensible and scalar destinations before upda
   ]) {
     assert.throws(() => O.update(obj, path, callback), TypeError);
   }
+
   const missing = {};
+
   Object.defineProperty(missing, 'a', { value: undefined, writable: false });
   assert.throws(() => O.update(missing, 'a.b', callback), TypeError);
   assert.equal(calls, 0);
 });
 test('update respects readonly array length before calling updater', () => {
   const array = [1];
+
   Object.defineProperty(array, 'length', { writable: false });
   let calls = 0;
+
   assert.throws(
     () =>
       O.update(array, [1], () => {
         calls++;
+
         return 2;
       }),
     TypeError
@@ -196,6 +222,7 @@ test('update respects readonly array length before calling updater', () => {
     () =>
       O.update(array, [2, 'a'], () => {
         calls++;
+
         return 2;
       }),
     TypeError
@@ -211,6 +238,7 @@ test('update does not follow inherited containers and preserves literal set func
   const proto = { branch: { x: 10 } },
     obj = Object.create(proto);
   const fn = () => 1;
+
   O.update(obj, 'branch.x', (v) => (v ?? 0) + 1);
   assert.equal(obj.branch.x, 1);
   assert.equal(proto.branch.x, 10);
@@ -221,19 +249,23 @@ test('update does not follow inherited containers and preserves literal set func
 });
 test('update rechecks write restrictions after callback side effects', () => {
   const obj = { a: 1 };
+
   assert.throws(
     () =>
       O.update(obj, 'a', () => {
         Object.freeze(obj);
+
         return 2;
       }),
     TypeError
   );
   assert.equal(obj.a, 1);
   const other = { a: 1 };
+
   assert.equal(
     O.update(other, 'a', (old) => {
       other.a = 100;
+
       return old + 1;
     }),
     1
@@ -246,12 +278,14 @@ for (const name of ['some', 'every', 'findEntry']) {
     assert.throws(() => O({})[name](), TypeError);
     assert.throws(() => O[name](null, undefined), TypeError);
     const actual = O[name]({ x: undefined }, undefined);
+
     assert.deepEqual(actual, name === 'findEntry' ? ['x', undefined] : true);
   });
   test(name + ' supports symbols, SameValueZero and function identity predicates', () => {
     const s = Symbol();
     const obj = { [s]: NaN };
     const fn = () => {};
+
     assert.deepEqual(O[name](obj, NaN), name === 'findEntry' ? [s, NaN] : true);
     assert.deepEqual(O[name]({ x: -0 }, 0), name === 'findEntry' ? ['x', -0] : true);
     assert.deepEqual(
@@ -262,6 +296,7 @@ for (const name of ['some', 'every', 'findEntry']) {
   test(name + ' uses callback context and own enumerable snapshot', () => {
     const obj = Object.assign(Object.create({ inherited: 1 }), { a: 1, b: 2 });
     const visited = [];
+
     Object.defineProperty(obj, 'hidden', { value: 10 });
     const predicate = function (value, key, parent) {
       assert.equal(this, obj);
@@ -269,13 +304,16 @@ for (const name of ['some', 'every', 'findEntry']) {
       visited.push([key, value]);
       delete obj.b;
       obj.c = 3;
+
       return name === 'every';
     };
+
     O[name](obj, predicate);
     assert.deepEqual(visited, [['a', 1]]);
   });
   test(name + ' propagates callback errors', () => {
     const err = new Error('callback');
+
     assert.throws(
       () =>
         O[name]({ a: 1 }, () => {
@@ -285,6 +323,7 @@ for (const name of ['some', 'every', 'findEntry']) {
     );
   });
 }
+
 test('some and every have empty quantifier identities', () => {
   assert.equal(
     O.some({}, () => true),
@@ -309,6 +348,7 @@ test('boolean queries and findEntry do not read values after short-circuiting', 
       throw new Error('must not read');
     }
   };
+
   assert.equal(O.some(obj, 1), true);
   assert.equal(O.every(obj, 0), false);
   assert.deepEqual(O.findEntry(obj, 1), ['first', 1]);
@@ -320,15 +360,18 @@ test('findEntry returns observed value even when predicate rewrites its property
       return ++reads;
     }
   };
+
   assert.deepEqual(
     O.findEntry(obj, () => true),
     ['value', 1]
   );
   assert.equal(reads, 1);
   const data = { x: 1 };
+
   assert.deepEqual(
     O.findEntry(data, (v) => {
       data.x = 10;
+
       return v === 1;
     }),
     ['x', 1]
@@ -356,6 +399,7 @@ test('count without matcher counts keys without reading values', () => {
       throw new Error('getter');
     }
   };
+
   Object.defineProperty(obj, 'hidden', { value: 1 });
   assert.equal(O.count(obj), 3);
   assert.equal(O(obj).count().unwrap(), 3);
@@ -376,6 +420,7 @@ test('omit never reads excluded getters and reads retained getters once', () => 
     },
     get visible() {
       retained++;
+
       return 1;
     },
     get [s]() {
@@ -383,6 +428,7 @@ test('omit never reads excluded getters and reads retained getters once', () => 
       throw new Error('symbol');
     }
   };
+
   assert.deepEqual(O.omit(obj, ['secret', s]), { visible: 1 });
   assert.equal(excluded, 0);
   assert.equal(retained, 1);
@@ -390,12 +436,14 @@ test('omit never reads excluded getters and reads retained getters once', () => 
 });
 test('omit skips properties deleted by earlier getters without inherited fallthrough', () => {
   const obj = Object.create({ later: 9 });
+
   Object.defineProperties(obj, {
     first: {
       enumerable: true,
       get() {
         delete obj.later;
         obj.added = 1;
+
         return 2;
       }
     },
@@ -407,6 +455,7 @@ for (const name of ['mapKeys', 'deepMapKeys']) {
   test(name + ' keeps overwrite default and optionally rejects normalised collisions', () => {
     const obj = { UserID: 10, userid: 20 };
     const fn = (v, k) => k.toLowerCase();
+
     assert.deepEqual(O[name](obj, fn), { userid: 20 });
     assert.deepEqual(O[name](obj, fn, { onCollision: 'overwrite' }), { userid: 20 });
     assert.throws(() => O[name](obj, fn, { onCollision: 'throw' }), /collision/i);
@@ -419,18 +468,21 @@ for (const name of ['mapKeys', 'deepMapKeys']) {
   test(name + ' handles symbol identity and unsafe-looking output keys safely', () => {
     const one = Symbol('same'),
       two = Symbol('same');
+
     assert.equal(
       Reflect.ownKeys(O[name]({ a: 1, b: 2 }, (v, k) => (k === 'a' ? one : two), { onCollision: 'throw' })).length,
       2
     );
     assert.throws(() => O[name]({ a: 1, b: 2 }, () => one, { onCollision: 'throw' }), /collision/i);
     const value = O[name]({ a: 1 }, () => '__proto__', { onCollision: 'throw' });
+
     assert.equal(Object.getPrototypeOf(value), Object.prototype);
     assert.equal(Object.hasOwn(value, '__proto__'), true);
     assert.throws(() => O[name]({ a: 1, b: 2 }, () => '__proto__', { onCollision: 'throw' }), /collision/i);
   });
   test(name + ' rejects invalid options before callbacks', () => {
     let calls = 0;
+
     for (const options of [
       null,
       1,
@@ -447,6 +499,7 @@ for (const name of ['mapKeys', 'deepMapKeys']) {
             { a: 1 },
             () => {
               calls++;
+
               return 'a';
             },
             options
@@ -454,6 +507,7 @@ for (const name of ['mapKeys', 'deepMapKeys']) {
         TypeError
       );
     }
+
     assert.equal(calls, 0);
     assert.deepEqual(
       O[name]({ a: 1 }, (v, k) => k, {}),
@@ -461,16 +515,20 @@ for (const name of ['mapKeys', 'deepMapKeys']) {
     );
   });
 }
+
 test('deepMapKeys checks collisions per output container and composes traversal options', () => {
   const obj = { left: { A: 1, a: 2 }, right: { a: 3 } };
+
   assert.throws(() => O.deepMapKeys(obj, (v, k) => k.toLowerCase(), { onCollision: 'throw' }), /collision/i);
   const shallow = O.deepMapKeys(obj, (v, k) => k.toLowerCase(), { onCollision: 'throw', maxDepth: 1 });
+
   assert.equal(shallow.left, obj.left);
   assert.deepEqual(
     O.deepMapKeys({ left: { A: 1 }, right: { A: 2 } }, (v, k) => k.toLowerCase(), { onCollision: 'throw' }),
     { left: { a: 1 }, right: { a: 2 } }
   );
   const skipped = O.deepMapKeys(obj, (v, k) => k, { onCollision: 'throw', shouldDescend: () => false });
+
   assert.equal(skipped.left, obj.left);
   assert.deepEqual(
     O.deepMapKeys(obj, (v, k) => k, { onCollision: 'throw', maxDepth: 0 }),
@@ -482,8 +540,10 @@ test('deepMapKeys checks collisions per output container and composes traversal 
 test('strict deepMapKeys retains cycle and alias identity without false collisions', () => {
   const child = { x: 1 };
   const obj = { left: child, right: child };
+
   obj.self = obj;
   const result = O.deepMapKeys(obj, (v, k) => k.toUpperCase(), { onCollision: 'throw' });
+
   assert.equal(result.SELF, result);
   assert.equal(result.LEFT, result.RIGHT);
   assert.deepEqual(result.LEFT, { X: 1 });
@@ -491,15 +551,18 @@ test('strict deepMapKeys retains cycle and alias identity without false collisio
 
 test('update supports sealed existing slots, null-prototype roots and sparse arrays', () => {
   const sealed = Object.seal({ a: undefined });
+
   assert.equal(
     O.update(sealed, 'a.x', () => 3),
     undefined
   );
   assert.equal(sealed.a.x, 3);
   const dict = Object.create(null);
+
   O.update(dict, 'x.y', () => 4);
   assert.equal(dict.x.y, 4);
   const array = new Array(3);
+
   Object.defineProperty(array, 'length', { writable: false });
   O.update(array, [1], () => 5);
   assert.equal(array.length, 3);
@@ -510,6 +573,7 @@ test('update can store promises and functions literally without awaiting callbac
   const promise = Promise.resolve(1),
     fn = () => 2,
     obj = {};
+
   O.update(obj, 'promise', () => promise);
   O.update(obj, 'fn', () => fn);
   assert.equal(obj.promise, promise);
@@ -556,27 +620,35 @@ test('strict key collisions compare canonical property names rather than numeric
 });
 test('seeded query/selection results agree with own-entry reference implementations', () => {
   let seed = 0x63abcd;
+
   function random() {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+
     return seed;
   }
+
   const values = [undefined, null, false, 0, -0, NaN, '', 1, 2, 'ready'];
   const same = (a, b) => a === b || (a !== a && b !== b);
+
   for (let iteration = 0; iteration < 500; iteration++) {
     const obj = Object.create({ inherited: 'ready' }),
       keys = [];
     const length = random() % 12;
+
     for (let i = 0; i < length; i++) {
       const key = i % 4 === 0 ? Symbol('s' + i) : 'key' + i;
+
       keys.push(key);
       obj[key] = values[random() % values.length];
     }
+
     Object.defineProperty(obj, 'hidden', { value: 0 });
     const entries = Reflect.ownKeys(obj)
       .filter((k) => Object.prototype.propertyIsEnumerable.call(obj, k))
       .map((k) => [k, obj[k]]);
     const target = values[random() % values.length],
       predicate = (v) => same(v, target);
+
     assert.equal(O.count(obj), entries.length);
 
     assert.equal(O.count(obj, target), entries.filter(([, v]) => predicate(v)).length);
@@ -597,15 +669,18 @@ test('seeded query/selection results agree with own-entry reference implementati
     );
     const excluded = keys.filter((_, i) => i % 2 === 0),
       expected = Object.fromEntries(entries.filter(([k]) => !excluded.includes(k)));
+
     assert.deepEqual(O.omit(obj, excluded), expected);
   }
 });
 test('seeded dynamic updates match direct own-array updates and return observed values', () => {
   const obj = { rows: [] };
+
   for (let i = 0; i < 200; i++) {
     const index = (i * 17) % 23,
       path = ['rows', index, 'attempts'];
     const previous = obj.rows[index]?.attempts;
+
     assert.equal(O.has(obj, path), previous !== undefined);
     assert.equal(
       O.update(obj, path, (n) => (n ?? 0) + 1),
@@ -621,6 +696,7 @@ test('type declaration entrypoints cover every runtime utility and wrapper', () 
     root = path.resolve(__dirname, '..');
   const declarations = fs.readFileSync(path.join(root, 'types/api.d.ts'), 'utf8');
   const esm = fs.readFileSync(path.join(root, 'index.d.mts'), 'utf8');
+
   for (const name of Object.keys(O)) {
     assert.ok(fs.existsSync(path.join(root, 'package/src', name + '.d.ts')), name);
     assert.ok(declarations.includes('export function ' + name), name);

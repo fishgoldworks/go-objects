@@ -1,4 +1,5 @@
 'use strict';
+
 // CommonJS remains the canonical implementation. Parse it, rather than using
 // regex replacements, to generate a static ESM graph and standalone bundles.
 const fs = require('node:fs');
@@ -9,13 +10,16 @@ const { assertCompleted } = require('./consumer-tools');
 const root = path.resolve(__dirname, '..');
 const pkg = require('../package.json');
 const sourceRoot = path.join(root, 'src');
+
 function compatible(source, filename) {
   const result = ts.transpileModule(source, {
     fileName: filename,
     compilerOptions: { target: ts.ScriptTarget.ES2017, module: ts.ModuleKind.ESNext, removeComments: false }
   });
+
   return result.outputText;
 }
+
 function generate(outputRoot) {
   const esmRoot = path.join(outputRoot, 'esm');
   const banner = '/*! go-objects v' + pkg.version + ' | ' + pkg.license + ' | See LICENSE.md */\n';
@@ -26,21 +30,27 @@ function generate(outputRoot) {
     ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'require';
   const isModuleExports = (node) =>
     ts.isPropertyAccessExpression(node) && node.expression.getText() === 'module' && node.name.text === 'exports';
+
   function editsOf(source, edits) {
     let text = source;
+
     for (const { start, end, text: replacement } of edits.sort((a, b) => b.start - a.start))
       text = text.slice(0, start) + replacement + text.slice(end);
+
     return text;
   }
+
   function write(file, value) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, /\.(?:js|mjs)$/.test(file) ? compatible(value, file) : value);
   }
+
   function convert(file) {
     const publicName = publicFiles.has(file) ? file.slice(0, -3) : undefined;
     const filename = path.join(sourceRoot, file),
       text = fs.readFileSync(filename, 'utf8');
     const ast = ts.createSourceFile(filename, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+
     if (ast.parseDiagnostics.length) throw new Error('Invalid source: ' + file);
     const output = relativeModule(file),
       edits = [],
@@ -53,14 +63,17 @@ function generate(outputRoot) {
         ts.isBinaryExpression(statement.expression) &&
         isModuleExports(statement.expression.left)
     );
+
     if (!exportStatement) throw new Error('Missing static export in ' + file);
     const rhs = exportStatement.expression.right;
     const addImport = (specifier, local, namespace) => {
       if (!specifier.startsWith('.')) throw new Error('External runtime dependency: ' + specifier);
       const dep = path.posix.normalize(path.posix.join(path.posix.dirname(slash(output)), relativeModule(specifier)));
+
       if (dep.startsWith('../')) throw new Error('Runtime import escapes the source tree.');
       imports.push({ dep, local, namespace, specifier: relativeModule(specifier) });
     };
+
     if (ts.isPropertyAccessExpression(rhs) && isRequire(rhs.expression)) {
       // This shortcut replaces the whole module. Never silently discard any
       // executable statement added to what used to be a one-line facade.
@@ -77,6 +90,7 @@ function generate(outputRoot) {
         throw new Error('Non-static require in ' + file);
       const specifier = rhs.expression.arguments[0].text,
         depName = rhs.name.text;
+
       addImport(specifier, 'value', false);
       const dep = imports[0].dep;
       const tooltip = (text.match(/\/\*\*[\s\S]*?\*\//g) || []).join('\n');
@@ -85,19 +99,23 @@ function generate(outputRoot) {
         tooltip +
         '\n' +
         `export { ${depName} as default${publicName ? ', ' + depName + ' as ' + publicName : ''} } from '${relativeModule(specifier)}';\n`;
+
       graph.set(slash(output), {
         imports: [{ dep, local: 'value', property: depName }],
         body: '',
         exports: [['default', 'value'], ...(publicName ? [[publicName, 'value']] : [])]
       });
       write(path.join(esmRoot, output), source);
+
       return;
     }
+
     function visit(node) {
       if (isRequire(node)) {
         if (node.arguments.length !== 1 || !ts.isStringLiteral(node.arguments[0]))
           throw new Error('Non-static require in ' + file);
         const specifier = node.arguments[0].text;
+
         if (
           ts.isVariableDeclaration(node.parent) &&
           ts.isIdentifier(node.parent.name) &&
@@ -105,22 +123,28 @@ function generate(outputRoot) {
         ) {
           const declaration = node.parent,
             statement = declaration.parent.parent;
+
           if (!ts.isVariableStatement(statement) || statement.declarationList.declarations.length !== 1)
             throw new Error('Unsupported declaration in ' + file);
           addImport(specifier, declaration.name.text, true);
           edits.push({ start: statement.getStart(ast), end: statement.end, text: '' });
         } else {
           const local = '__dependency' + counter++;
+
           addImport(specifier, local, false);
           edits.push({ start: node.getStart(ast), end: node.end, text: local });
         }
+
         return;
       }
+
       ts.forEachChild(node, visit);
     }
+
     visit(ast);
     let exportCode,
       declarationCode = '';
+
     if (ts.isIdentifier(rhs)) {
       exported.push(['default', rhs.text]);
       exportCode = 'export default ' + rhs.text + ';';
@@ -131,17 +155,20 @@ function generate(outputRoot) {
     } else if (ts.isObjectLiteralExpression(rhs)) {
       const declarations = [],
         names = [];
+
       for (const property of rhs.properties) {
         if (ts.isShorthandPropertyAssignment(property)) {
           names.push(property.name.text);
           exported.push([property.name.text, property.name.text]);
         } else if (ts.isPropertyAssignment(property) && ts.isIdentifier(property.name)) {
           const name = property.name.text;
+
           declarations.push('const ' + name + ' = ' + property.initializer.getText(ast) + ';');
           names.push(name);
           exported.push([name, name]);
         } else throw new Error('Unsupported module export in ' + file);
       }
+
       declarationCode = declarations.join('\n');
       exportCode = declarationCode + '\nexport { ' + names.join(', ') + ' };';
     } else throw new Error('Unsupported module export in ' + file);
@@ -157,14 +184,17 @@ function generate(outputRoot) {
       /^['"]use strict['"];\s*/,
       ''
     );
+
     graph.set(slash(output), { imports, body, exports: exported, converted });
   }
+
   const files = fs
     .readdirSync(sourceRoot, { recursive: true })
     .filter((file) => file.endsWith('.js') && !require('./package-layout').isTemporaryPath(file))
     .sort();
   const publicFiles = new Set(files.filter((file) => !file.includes(path.sep) && file !== 'ObjectWrapper.js'));
   const names = [...publicFiles].map((file) => file.slice(0, -3));
+
   for (const file of files) convert(file);
   // CommonJS require returns the exported value, regardless of whether it is
   // bound to a local name or used in an expression. Resolve its ESM binding
@@ -173,9 +203,11 @@ function generate(outputRoot) {
     if (mod.converted === undefined) continue; // Pure re-export written above.
     for (const item of mod.imports) {
       const dependency = graph.get(item.dep);
+
       if (!dependency) throw new Error('Missing generated module ' + item.dep);
       item.namespace = !dependency.exports.some(([key]) => key === 'default');
     }
+
     const importCode = mod.imports
       .map((item) =>
         item.namespace
@@ -183,13 +215,16 @@ function generate(outputRoot) {
           : `import ${item.local} from '${item.specifier}';`
       )
       .join('\n');
+
     write(path.join(esmRoot, output), banner + importCode + '\n' + mod.converted);
   }
+
   const rootEsm =
     banner +
     "export { default } from './esm/ObjectWrapper.mjs';\n" +
     names.map((name) => `export { default as ${name} } from './esm/${name}.mjs';`).join('\n') +
     '\n';
+
   write(path.join(outputRoot, 'index.mjs'), rootEsm);
   const declarations = ts.createSourceFile(
     'api.d.ts',
@@ -197,11 +232,13 @@ function generate(outputRoot) {
     ts.ScriptTarget.Latest,
     true
   );
+
   for (const name of names) {
     const declaration = declarations.statements.find(
       (node) => ts.isFunctionDeclaration(node) && node.name?.text === name
     );
     const tooltip = declaration?.jsDoc?.map((comment) => comment.getText(declarations)).join('\n') || '';
+
     write(
       path.join(esmRoot, name + '.d.mts'),
       `import type { ${name} } from '../types/api.js';
@@ -219,24 +256,32 @@ export = utility;
 `
     );
   }
+
   const ids = new Map(),
     visiting = new Set(),
     scopes = [];
+
   function emit(name) {
-    if (ids.has(name)) return ids.get(name);
+    if (ids.has(name)) {
+      return ids.get(name);
+    }
+
     if (visiting.has(name)) throw new Error('A runtime dependency cycle must be handled explicitly: ' + name);
     visiting.add(name);
     const mod = graph.get(name);
+
     if (!mod) throw new Error('Missing generated module ' + name);
     const imports = mod.imports
       .map((item) => {
         const source = emit(item.dep);
+
         return (
           'const ' + item.local + ' = ' + source + (item.namespace ? '' : '.' + (item.property || 'default')) + ';'
         );
       })
       .join('\n');
     const id = '__module' + ids.size;
+
     ids.set(name, id);
     visiting.delete(name);
     scopes.push(
@@ -252,8 +297,10 @@ export = utility;
         mod.exports.map(([key, value]) => key + ':' + value).join(',') +
         '};\n})();\n'
     );
+
     return id;
   }
+
   const wrapper = emit('ObjectWrapper.mjs');
   const lexical = scopes.join('\n');
   const esmBundle =
@@ -277,6 +324,7 @@ export = utility;
     '.default;\n});\n';
   // Lower syntax before generating maps; rewriting mapped output invalidates positions.
   const browserSource = compatible(umd, 'go-objects.source.js');
+
   fs.mkdirSync(path.join(outputRoot, 'dist'), { recursive: true });
   for (const [file, content] of Object.entries(require('./build-browser')(root, 'go-objects', browserSource)))
     fs.writeFileSync(path.join(outputRoot, 'dist', file), content);
@@ -291,6 +339,7 @@ export = utility;
   );
   const layout = require('./package-layout');
   const consumer = outputRoot;
+
   fs.cpSync(path.join(root, 'types'), path.join(consumer, 'types'), {
     recursive: true,
     filter: (file) => !layout.isTemporaryPath(path.relative(root, file))
@@ -302,6 +351,7 @@ export = utility;
   for (const name of names)
     write(path.join(consumer, name + '.js'), "'use strict';\nmodule.exports = require('./src/" + name + "');\n");
   write(path.join(consumer, 'package.json'), JSON.stringify(layout.consumerManifest(names), null, 2) + '\n');
+
   return names.length;
 }
 
@@ -311,6 +361,7 @@ function preserveExperiments(previous, replacement) {
   for (const entry of fs.readdirSync(previous, { withFileTypes: true })) {
     const from = path.join(previous, entry.name),
       to = path.join(replacement, entry.name);
+
     if ((entry.isDirectory() || entry.isSymbolicLink()) && ['temp', '.tmp'].includes(entry.name)) {
       fs.cpSync(from, to, {
         recursive: true,
@@ -318,21 +369,37 @@ function preserveExperiments(previous, replacement) {
         errorOnExist: true,
         verbatimSymlinks: true,
         filter: (source, destination) => {
-          if (process.platform !== 'win32' || !fs.lstatSync(source).isSymbolicLink()) return true;
+          if (process.platform !== 'win32' || !fs.lstatSync(source).isSymbolicLink()) {
+            return true;
+          }
+
           const target = fs.readlinkSync(source);
+
           // Windows junctions do not require symbolic-link privileges. Recreate
           // directory links as junctions instead of cp's untyped symlink call.
-          if (!path.isAbsolute(target)) return true;
+          if (!path.isAbsolute(target)) {
+            return true;
+          }
+
           let directory;
+
           try {
             directory = fs.statSync(source).isDirectory();
           } catch (error) {
-            if (error.code === 'ENOENT') return true;
+            if (error.code === 'ENOENT') {
+              return true;
+            }
+
             throw error;
           }
-          if (!directory) return true;
+
+          if (!directory) {
+            return true;
+          }
+
           fs.mkdirSync(path.dirname(destination), { recursive: true });
           fs.symlinkSync(target, destination, 'junction');
+
           return false;
         }
       });
@@ -343,13 +410,16 @@ function preserveExperiments(previous, replacement) {
 function replaceOutputs(staging) {
   const backup = staging + '-previous';
   const changes = [];
+
   try {
     for (const relative of ['package']) {
       const destination = path.join(root, relative),
         previous = path.join(backup, relative);
       const change = { destination, previous, saved: false, installed: false };
+
       changes.push(change);
       const replacement = path.join(staging, relative);
+
       if (fs.existsSync(destination)) {
         // Classify links while their original targets still exist. Copy failure
         // leaves the previous tree untouched and staging is discarded.
@@ -358,6 +428,7 @@ function replaceOutputs(staging) {
         fs.renameSync(destination, previous);
         change.saved = true;
       }
+
       if (fs.existsSync(replacement)) {
         fs.renameSync(replacement, destination);
         change.installed = true;
@@ -365,6 +436,7 @@ function replaceOutputs(staging) {
     }
   } catch (error) {
     const failures = [];
+
     for (const change of changes.reverse()) {
       try {
         if (change.installed) fs.rmSync(change.destination, { recursive: true, force: true });
@@ -373,6 +445,7 @@ function replaceOutputs(staging) {
         failures.push(restoreError);
       }
     }
+
     if (failures.length)
       throw new AggregateError(
         [error, ...failures],
@@ -386,8 +459,10 @@ function replaceOutputs(staging) {
         cause: cleanupError
       });
     }
+
     throw error;
   }
+
   try {
     fs.rmSync(backup, { recursive: true, force: true });
   } catch (error) {
@@ -401,6 +476,7 @@ function main() {
   const staging = fs.mkdtempSync(path.join(root, '.go-objects-build-'));
   let failed = false;
   let failure;
+
   try {
     const consumer = path.join(staging, 'package');
     const count = generate(consumer);
@@ -408,6 +484,7 @@ function main() {
       encoding: 'utf8',
       timeout: 30000
     });
+
     if (check.error || check.status !== 0)
       throw new Error(check.error?.message || check.stderr || check.stdout || 'Generated format checks failed.');
     assertCompleted(check.stdout, 'go-objects generated format checks completed', 'Generated format checks');
@@ -417,6 +494,7 @@ function main() {
     failed = true;
     failure = error;
   }
+
   try {
     fs.rmSync(staging, { recursive: true, force: true });
   } catch (cleanupError) {
@@ -426,6 +504,8 @@ function main() {
       });
     throw cleanupError;
   }
+
   if (failed) throw failure;
 }
+
 main();

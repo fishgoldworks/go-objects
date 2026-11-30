@@ -1,4 +1,5 @@
 'use strict';
+
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
@@ -28,6 +29,7 @@ for (const [name, write] of Object.entries(writers)) {
       }
     });
     const object = Object.create(prototype);
+
     write(object, 'child.n', 7);
     write(object, 'selected', 9);
     assert.equal(calls, 0);
@@ -43,6 +45,7 @@ for (const [name, write] of Object.entries(writers)) {
 
   test(name + ' preserves the descriptor of an undefined parent when creating its child', () => {
     const object = {};
+
     Object.defineProperty(object, 'child', { value: undefined, writable: true });
     Object.preventExtensions(object);
     write(object, 'child.n', 3);
@@ -58,6 +61,7 @@ for (const [name, write] of Object.entries(writers)) {
   test(name + ' follows finite own paths through cycles without changing alias identity', () => {
     const child = { n: 1 };
     const object = { child, alias: child };
+
     child.parent = object;
     write(object, ['child', 'parent', 'alias', 'n'], 8);
     assert.equal(object.child, child);
@@ -76,6 +80,7 @@ for (const [name, write] of Object.entries(writers)) {
         throw new Error('unexpected assignment');
       }
     });
+
     write(object, 'n', 4);
     assert.equal(target.n, 4);
     write(object, ['child', 'n'], 6);
@@ -108,12 +113,14 @@ for (const name of ['set', 'update', 'setEach', 'unset']) {
       }
     );
     const path = 'safe["\\u0063onstructor"].n';
+
     if (name === 'unset') assert.throws(() => O.unset(object, path), TypeError);
     else if (name === 'update') {
       assert.throws(
         () =>
           O.update(object, path, () => {
             traps++;
+
             return 1;
           }),
         TypeError
@@ -157,12 +164,14 @@ for (const [label, change] of [
     const oldChild = { n: 1 };
     const object = { child: oldChild };
     let calls = 0;
+
     assert.throws(
       () =>
         O.update(object, 'child.n', (previous) => {
           calls++;
           assert.equal(previous, 1);
           change(object);
+
           return 2;
         }),
       TypeError
@@ -176,9 +185,11 @@ test('update returns the pre-callback observation while writing to a replacement
   const oldChild = { n: 1 };
   const object = { child: oldChild };
   const newChild = { n: 50 };
+
   assert.equal(
     O.update(object, 'child.n', (n) => {
       object.child = newChild;
+
       return n + 1;
     }),
     1
@@ -190,10 +201,12 @@ test('update returns the pre-callback observation while writing to a replacement
 
 test('update rechecks descriptor flags changed by its updater without undoing callback effects', () => {
   const object = { n: 1 };
+
   assert.equal(
     O.update(object, 'n', (n) => {
       Object.defineProperty(object, 'n', { value: 40, enumerable: false, configurable: false });
       Object.preventExtensions(object);
+
       return n + 1;
     }),
     1
@@ -210,12 +223,14 @@ test('update rechecks descriptor flags changed by its updater without undoing ca
 test('update cannot attach a missing parent when its updater prevents extensions', () => {
   const object = {};
   let calls = 0;
+
   assert.throws(
     () =>
       O.update(object, 'child.n', (previous) => {
         calls++;
         assert.equal(previous, undefined);
         Object.preventExtensions(object);
+
         return 1;
       }),
     TypeError
@@ -234,9 +249,11 @@ test('update passes exactly the observed value and stores a returned thenable wi
   });
   const object = { n: 1 };
   const calls = [];
+
   assert.equal(
     O.update(object, 'n', function () {
       calls.push(Array.from(arguments));
+
       return value;
     }),
     1
@@ -256,9 +273,11 @@ test('setEach snapshots every path before a write trap can change pending path a
         paths[1] = 'wrong';
         paths.push('constructor');
       }
+
       return Reflect.defineProperty(value, key, descriptor);
     }
   });
+
   assert.deepEqual(O.setEach(object, paths, 8), [1, 2]);
   assert.deepEqual(target, { a: 8, b: 8, wrong: 3 });
 });
@@ -267,6 +286,7 @@ test('setEach preserves shared replacement identity and sequential values across
   const child = { n: 1 };
   const object = { left: child, right: child };
   const replacement = { data: true };
+
   assert.deepEqual(O.setEach(object, ['left.n', 'right.n', 'other'], replacement), [1, replacement, undefined]);
   assert.equal(object.left.n, replacement);
   assert.equal(object.right.n, replacement);
@@ -276,6 +296,7 @@ test('setEach preserves shared replacement identity and sequential values across
 test('setEach exhausts custom list iterators before inspecting or mutating the target', () => {
   const events = [];
   const paths = [];
+
   paths[Symbol.iterator] = function* () {
     events.push('first');
     yield 'a';
@@ -283,13 +304,16 @@ test('setEach exhausts custom list iterators before inspecting or mutating the t
     yield ['b'];
     events.push('done');
   };
+
   const target = {};
   const object = new Proxy(target, {
     defineProperty(value, key, descriptor) {
       events.push(key);
+
       return Reflect.defineProperty(value, key, descriptor);
     }
   });
+
   assert.deepEqual(O.setEach(object, paths, 7), [undefined, undefined]);
   assert.deepEqual(events, ['first', 'second', 'done', 'a', 'b']);
   assert.deepEqual(target, { a: 7, b: 7 });
@@ -299,6 +323,7 @@ test('setEach closes its custom iterator after invalid paths and does not start 
   const error = new Error('iterator cleanup');
   let closed = 0;
   const paths = [];
+
   paths[Symbol.iterator] = function* () {
     try {
       yield 'a';
@@ -309,7 +334,9 @@ test('setEach closes its custom iterator after invalid paths and does not start 
       throw error;
     }
   };
+
   const object = {};
+
   assert.throws(() => O.setEach(object, paths, 1), TypeError);
   assert.equal(closed, 1);
   assert.deepEqual(object, {});
@@ -317,6 +344,7 @@ test('setEach closes its custom iterator after invalid paths and does not start 
 
 test('setEach preserves earlier writes on a later scalar-branch error but skips following paths', () => {
   const object = { a: 1, b: null, c: 3 };
+
   assert.throws(() => O.setEach(object, ['a', 'b.n', 'c'], 9), TypeError);
   assert.deepEqual(object, { a: 9, b: null, c: 3 });
 });
@@ -324,6 +352,7 @@ test('setEach preserves earlier writes on a later scalar-branch error but skips 
 test('unset skips inherited branches and deletes a cyclic own path without reading values', () => {
   const inherited = { n: 1 };
   const object = Object.create({ child: inherited });
+
   assert.equal(O.unset(object, 'child.n'), true);
   assert.equal(inherited.n, 1);
   object.self = object;
@@ -342,6 +371,7 @@ test('mutable paths preserve existing cross-realm and null-prototype containers'
   const object = vm.runInNewContext('({ rows: [Object.create(null)] })');
   const prototypes = [Object.getPrototypeOf(object), Object.getPrototypeOf(object.rows)];
   const row = object.rows[0];
+
   O.set(object, ['rows', 0, 'n'], 1);
   assert.equal(
     O.update(object, ['rows', 0, 'n'], (n) => n + 1),
@@ -369,6 +399,7 @@ for (const [name, run, trap] of [
         throw error;
       }
     });
+
     assert.throws(
       () => run(object),
       (actual) => actual === error
@@ -379,6 +410,7 @@ for (const [name, run, trap] of [
 
 test('mutable array length writes follow native grow and shrink rules', () => {
   const array = [1, 2, 3];
+
   assert.equal(O.set(array, 'length', 5), 3);
   assert.equal(array.length, 5);
   assert.equal(Object.hasOwn(array, 4), false);
@@ -394,10 +426,12 @@ test('mutable array length writes follow native grow and shrink rules', () => {
 test('array length validation can fail after an updater without promising transactionality', () => {
   const array = [1, 2];
   let calls = 0;
+
   assert.throws(
     () =>
       O.update(array, 'length', () => {
         calls++;
+
         return -1;
       }),
     RangeError
@@ -405,6 +439,7 @@ test('array length validation can fail after an updater without promising transa
   assert.equal(calls, 1);
   assert.deepEqual(array, [1, 2]);
   const blocked = [0, 1, 2, 3];
+
   Object.defineProperty(blocked, 1, { configurable: false });
   assert.throws(() => O.set(blocked, 'length', 0), TypeError);
   assert.equal(blocked.length, 2);
@@ -413,6 +448,7 @@ test('array length validation can fail after an updater without promising transa
 
 test('typed-array writes preserve native value coercion and old-value returns', () => {
   const view = new Uint8Array([250]);
+
   assert.equal(O.set(view, 0, 260), 250);
   assert.equal(view[0], 4);
   assert.equal(
@@ -426,11 +462,13 @@ test('typed-array writes preserve native value coercion and old-value returns', 
 test('typed-array index restrictions can reject a write after the updater has run', () => {
   const view = new Uint8Array([1]);
   let calls = 0;
+
   assert.throws(
     () =>
       O.update(view, [2], (previous) => {
         calls++;
         assert.equal(previous, undefined);
+
         return 9;
       }),
     TypeError
@@ -443,6 +481,7 @@ test('typed-array index restrictions can reject a write after the updater has ru
 test('ordinary string keys on native views are not confused with reserved integer indexes', () => {
   const view = new Uint8Array([1]);
   const symbol = Symbol('value');
+
   O.set(view, '01', 9);
   O.set(view, symbol, 4);
   assert.equal(
@@ -459,10 +498,12 @@ test('ordinary string keys on native views are not confused with reserved intege
 test('readonly boxed string data is rejected before an updater while ordinary properties remain writable', () => {
   const boxed = Object('a');
   let calls = 0;
+
   assert.throws(
     () =>
       O.update(boxed, 0, () => {
         calls++;
+
         return 'b';
       }),
     TypeError
@@ -479,11 +520,13 @@ test('readonly boxed string data is rejected before an updater while ordinary pr
 test('native module namespaces can reject replacement after descriptor preflight', async () => {
   const namespace = await import('data:text/javascript,export const a04Value = 1');
   let calls = 0;
+
   assert.throws(
     () =>
       O.update(namespace, 'a04Value', (previous) => {
         calls++;
         assert.equal(previous, 1);
+
         return 2;
       }),
     TypeError

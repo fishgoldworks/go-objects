@@ -1,4 +1,5 @@
 'use strict';
+
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const O = require('..');
@@ -50,14 +51,17 @@ function exercisePredicate(name, decorate) {
     assert.equal(arguments.length, 3);
     assert.equal(value, key === 'b' ? 2 : 1);
     visited.push(key);
+
     return value === 1;
   });
   const result = replacementNames.includes(name) ? O[name](input, predicate, 7) : O[name](input, predicate);
   const [expectedResult, expectedKeys, expectedInput] = expectations[name];
+
   assert.deepEqual(result, expectedResult);
   assert.deepEqual(visited, expectedKeys);
   assert.deepEqual(input, expectedInput);
 }
+
 function exerciseReplacement(name, decorate) {
   const input = { a: 1, b: 2, c: 1 };
   const visited = [];
@@ -67,9 +71,11 @@ function exerciseReplacement(name, decorate) {
     assert.equal(arguments.length, 3);
     assert.equal(value, 1);
     visited.push(key);
+
     return value + 6;
   });
   const [expectedResult, , expectedInput] = expectations[name];
+
   assert.deepEqual(O[name](input, 1, replacement), expectedResult);
   assert.deepEqual(visited, name === 'replaceAll' ? ['a', 'c'] : [name === 'replaceLast' ? 'c' : 'a']);
   assert.deepEqual(input, expectedInput);
@@ -83,6 +89,7 @@ for (const name of Object.keys(expectations)) {
     test(`${name}: predicate invokes the ${label} itself`, () => exercisePredicate(name, decorate));
   }
 }
+
 for (const name of replacementNames) {
   test(`${name}: ordinary replacement receiver, arguments and observed previous values`, () => {
     exerciseReplacement(name, (callback) => callback);
@@ -101,6 +108,7 @@ test('bound matcher and replacement retain their bound receivers and leading arg
     assert.equal(parent, input);
     assert.equal(arguments.length, 4);
     assert.equal(input[key], value);
+
     return value >= this.threshold;
   }.bind(context, 'match');
   const replacement = function (prefix, value, key, parent) {
@@ -109,8 +117,10 @@ test('bound matcher and replacement retain their bound receivers and leading arg
     assert.equal(parent, input);
     assert.equal(arguments.length, 4);
     assert.equal(input[key], value);
+
     return value + this.delta;
   }.bind(context, 'write');
+
   assert.deepEqual(O.replaceAll(input, predicate, replacement), [2, 3]);
   assert.deepEqual(input, { a: 1, b: 12, c: 13 });
 });
@@ -123,6 +133,7 @@ for (const name of ['findAll', 'every', 'removeAll', 'replaceAll']) {
       a: 1,
       get b() {
         laterReads++;
+
         return 2;
       }
     };
@@ -131,6 +142,7 @@ for (const name of ['findAll', 'every', 'removeAll', 'replaceAll']) {
         throw error;
       }
     });
+
     assert.throws(
       () => (name === 'replaceAll' ? O[name](input, predicate, 7) : O[name](input, predicate)),
       (actual) => actual === error
@@ -149,6 +161,7 @@ test('matcher and replacement thenables remain synchronous results and stored re
     }
   };
   const input = { a: 0, b: false };
+
   assert.equal(
     O.count(input, () => token),
     2
@@ -182,20 +195,24 @@ test('search captures one getter value even when the predicate deletes and repla
   let reads = 0;
   const input = {};
   const observed = { state: 'original' };
+
   Object.defineProperty(input, 'a', {
     enumerable: true,
     configurable: true,
     get() {
       reads++;
+
       return observed;
     }
   });
   const predicate = Object.setPrototypeOf((value) => {
     delete input.a;
     input.a = { state: 'changed' };
+
     return value === observed;
   }, null);
   const entry = O.findEntry(input, predicate);
+
   assert.equal(entry[1], observed);
   assert.equal(entry[0], 'a');
   assert.equal(reads, 1);
@@ -216,9 +233,11 @@ test('reverse first-match mutations stop at the last symbol before reading earli
     const seen = [];
     const predicate = Object.setPrototypeOf((value, key) => {
       seen.push(key);
+
       return value === 4;
     }, null);
     const result = name === 'replaceLast' ? O[name](input, predicate, 9) : O[name](input, predicate);
+
     assert.equal(result, 4);
     assert.deepEqual(seen, [last]);
     assert.equal(input[first], 3);
@@ -239,8 +258,10 @@ test('replacement rechecks a descriptor changed by its callback without invoking
           setters++;
         }
       });
+
     return value + 10;
   }, null);
+
   assert.throws(() => O.replaceAll(input, () => true, replacement), TypeError);
   assert.equal(input.a, 11);
   assert.equal(typeof Object.getOwnPropertyDescriptor(input, 'b').set, 'function');
@@ -254,10 +275,12 @@ test('replacement callback deletion creates own data rather than invoking an inh
       setters++;
     }
   });
+
   Object.defineProperty(input, 'a', { value: 1, writable: true, enumerable: true, configurable: true });
   assert.equal(
     O.replace(input, 1, () => {
       delete input.a;
+
       return 9;
     }),
     1
@@ -273,6 +296,7 @@ test('replacement callback deletion creates own data rather than invoking an inh
 
 test('partial deletion and replacement errors retain completed earlier mutations', () => {
   const removal = { a: 1 };
+
   Object.defineProperty(removal, 'b', { value: 2, enumerable: true, configurable: false });
   assert.throws(
     () =>
@@ -287,6 +311,7 @@ test('partial deletion and replacement errors retain completed earlier mutations
   const replacement = { a: 1, b: 2, c: 3 };
   const error = new Error('replacement fails');
   let calls = 0;
+
   assert.throws(
     () =>
       O.replaceAll(
@@ -295,6 +320,7 @@ test('partial deletion and replacement errors retain completed earlier mutations
         Object.setPrototypeOf((value) => {
           calls++;
           if (value === 2) throw error;
+
           return value + 10;
         }, null)
       ),
@@ -326,8 +352,10 @@ test('empty collections do not consult unreachable callback metadata', () => {
     replaceLast: undefined,
     replaceAll: []
   };
+
   for (const [name, value] of Object.entries(expected)) {
     const result = replacementNames.includes(name) ? O[name]({}, predicate, predicate) : O[name]({}, predicate);
+
     assert.deepEqual(result, value);
   }
 });

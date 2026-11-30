@@ -1,4 +1,5 @@
 'use strict';
+
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const O = require('..');
@@ -6,6 +7,7 @@ const O = require('..');
 test('immutable path copies preserve null-prototype arrays at every copied level', () => {
   const root = Object.setPrototypeOf([1, { n: 2 }], null);
   const changedRoot = O.setImmutable(root, [0], 7);
+
   assert.ok(Array.isArray(changedRoot));
   assert.equal(Object.getPrototypeOf(changedRoot), null);
   assert.equal(changedRoot[0], 7);
@@ -14,6 +16,7 @@ test('immutable path copies preserve null-prototype arrays at every copied level
   const nestedArray = Object.setPrototypeOf([{ n: 1 }, { n: 2 }], null);
   const source = { nested: nestedArray };
   const updated = O.updateImmutable(source, ['nested', 1, 'n'], (value) => value + 1);
+
   assert.notEqual(updated, source);
   assert.notEqual(updated.nested, nestedArray);
   assert.equal(Object.getPrototypeOf(updated.nested), null);
@@ -21,6 +24,7 @@ test('immutable path copies preserve null-prototype arrays at every copied level
   assert.equal(nestedArray[1].n, 2);
 
   const removed = O.unsetImmutable(source, ['nested', 0]);
+
   assert.equal(Object.getPrototypeOf(removed.nested), null);
   assert.equal(0 in removed.nested, false);
   assert.equal(removed.nested.length, 2);
@@ -44,6 +48,7 @@ for (const method of ['clone', 'deepClone']) {
   test(`${method} applies the unsupported policy to prototype-spoofed built-ins`, () => {
     for (const [name, make] of prototypeSpoofs) {
       const value = make();
+
       assert.equal(O[method](value), value, `${name} should remain an opaque reference`);
       assert.throws(() => O[method](value, { unsupported: 'throw' }), TypeError, `${name} strict mode`);
     }
@@ -63,9 +68,11 @@ for (const method of ['clone', 'deepClone']) {
       new DataView(new ArrayBuffer(4)),
       new Uint8Array(4)
     ];
+
     if (typeof Buffer !== 'undefined') values.push(Buffer.from([1, 2]));
     for (const value of values) {
       const proxy = new Proxy(value, {});
+
       assert.equal(O[method](proxy), proxy, `${Object.prototype.toString.call(value)} proxy should remain opaque`);
       assert.throws(() => O[method](proxy, { unsupported: 'throw' }), TypeError);
     }

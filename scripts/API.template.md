@@ -10,7 +10,7 @@ Full API documentation for [go-objects {{VERSION}}](../CHANGELOG.md).
 
 CommonJS consumers require Node.js 8.0.0 or later; native ESM requires Node.js 13.7.0 or later, or 12.17.0+ within 12.x. Optional host types are cloned only when their native constructors exist. See the [runtime requirements](../README.md#runtime-support).
 
-The callable `Objects` namespace exposes **{{API_COUNT}} utilities**. Each is also a named/direct import and a wrapper method. The tables retain declaration return types: `T` is the input, `Value<T>` its possible property values, `OwnKey<T>` its string/symbol key domain, and `Entry<T>` a key/value pair. `P` describes a path, `D` a default and `R` an accumulator or mapped result. `K` denotes a mapped key, `V` a replacement value and `Rest` the other input objects. Conditional record/path types are explained under [TypeScript](#typescript).
+The callable [`Objects`](#objectsvalue) namespace exposes **{{API_COUNT}} utilities**. Each is also a named/direct import and a wrapper method. The tables retain declaration return types: `T` is the input, `Value<T>` its possible property values, `OwnKey<T>` its string/symbol key domain, and `Entry<T>` a key/value pair. `P` describes a path, `D` a default and `R` an accumulator or mapped result. `K` denotes a mapped key, `V` a replacement value and `Rest` the other input objects. Conditional record/path types are explained under [TypeScript](#typescript).
 
 ## Contents
 
@@ -49,7 +49,7 @@ Objects.keys(input);           // => ['a', 'b', 'c']
 
 String keys follow `Object.keys` order, followed by symbols. Does not read property values.
 
-`wrapper.keys()` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.keys()`](#keysobject) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -84,7 +84,7 @@ Objects.values(input);         // => [1, 2, 1]
 
 Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.values()` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.values()`](#valuesobject) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -119,7 +119,7 @@ Objects.entries(input);        // => [['a', 1], ['b', 2], ['c', 1]]
 
 Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.entries()` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.entries()`](#entriesobject) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -155,7 +155,7 @@ Objects.hasKey(input, 'a');    // => true
 
 Invalid key kinds and primitive inputs return `false` without coercion hooks. Does not evaluate the property getter.
 
-`wrapper.hasKey(key)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.hasKey(key)`](#haskeyobject-key) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -191,7 +191,7 @@ Objects.hasProp(input, 'hidden');  // => true
 
 Inherited properties, invalid key kinds and primitive inputs return `false`. Does not evaluate the property getter.
 
-`wrapper.hasProp(key)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.hasProp(key)`](#haspropobject-key) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -227,7 +227,7 @@ Objects.hasValue(input, 2);    // => true
 
 `NaN` matches itself, signed zeros match and objects/functions compare by identity. Primitive inputs return `false`. Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.hasValue(value)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.hasValue(value)`](#hasvalueobject-value) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ## Reading and writing paths
 
@@ -267,7 +267,7 @@ Objects.has({}, 'a');                // => false
 
 Includes non-enumerable properties. The terminal getter is not evaluated; intermediate getters can run. `[]` identifies an object/function root; holes and inherited properties are absent.
 
-`wrapper.has(path)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.has(path)`](#hasobject-path) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -309,7 +309,7 @@ Objects.get({}, 'items[');                   // => throws SyntaxError
 
 Preserves `null`. Reads each own path step once; does not traverse primitive properties. The empty string names the empty-string property.
 
-`wrapper.get(path, defaultValue?)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.get(path, defaultValue?)`](#getobject-path-defaultvalue) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -347,7 +347,7 @@ Objects.getEach(input, ['a.n', 'b', 'absent'], 9);   // => [1, 2, 9]
 
 Validates the complete path list before reading values. Paths can repeat. Defaults replace missing/`undefined` values, not `null`.
 
-`wrapper.getEach(paths, defaultValue?)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.getEach(paths, defaultValue?)`](#geteachobject-paths-defaultvalue) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -390,7 +390,7 @@ Objects.set({}, '__proto__.enabled', true);  // => throws TypeError
 
 Mutates the input. Stores functions and other supplied values as data. Creates missing/`undefined` intermediates, but does not replace `null` or primitive intermediates.
 
-`wrapper.set(path, value)` returns a new wrapper. Its current value remains the mutated object; `result()` exposes the standalone return described above.
+[`wrapper.set(path, value)`](#setobject-path-value) returns a new wrapper. Its current value remains the mutated object; [`result()`](#wrapperresult) exposes the standalone return described above.
 
 ---
 
@@ -400,11 +400,11 @@ Updates an own-property path by calling an updater once with its previous value.
 
 **Parameters**
 
-| Parameter | Type       | Description                                                                                                                 |
-| --------- | ---------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `object`  | `object`   | The input object to update in place.                                                                                        |
-| `path`    | `Path`     | A string, symbol, safe integer or array of those keys. String paths support dot and quoted/numeric bracket syntax.          |
-| `updater` | `Function` | Called once with the previous value; returns the replacement without awaiting it. Avoid mutating the input in the callback. |
+| Parameter | Type       | Description                                                                                                                                     |
+| --------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `object`  | `object`   | The input object to update in place.                                                                                                            |
+| `path`    | `Path`     | A string, symbol, safe integer or array of those keys. String paths support dot and quoted/numeric bracket syntax.                              |
+| `updater` | `Function` | Called once without a receiver, with the previous value; returns the replacement without awaiting it. Avoid mutating the input in the callback. |
 
 **Returns:** `GetResult<T, P>` — The value observed before invoking the updater, or `undefined` when the property was absent.
 
@@ -431,7 +431,7 @@ input;                                     // => { a: { n: 2 }, b: 2 }
 
 Mutates the input. Checks the path, existing data descriptors, ordinary writability/extensibility and array-growth restrictions before calling `updater(previousValue)`. Missing parents are attached only after it returns. Native value validation and exotic-object write restrictions may still fail afterward. Rechecks write restrictions after callback side effects. Returned functions or promises are stored, not invoked or awaited.
 
-`wrapper.update(path, updater)` returns a new wrapper. Its current value remains the mutated object; `result()` exposes the standalone return described above.
+[`wrapper.update(path, updater)`](#updateobject-path-updater) returns a new wrapper. Its current value remains the mutated object; [`result()`](#wrapperresult) exposes the standalone return described above.
 
 ---
 
@@ -472,7 +472,7 @@ input;                                     // => { a: { n: 7 }, b: 7 }
 
 Mutates the input and stores one shared value/reference. Validates all paths before the first write, but a later runtime failure does not roll back earlier writes.
 
-`wrapper.setEach(paths, value)` returns a new wrapper. Its current value remains the mutated object; `result()` exposes the standalone return described above.
+[`wrapper.setEach(paths, value)`](#seteachobject-paths-value) returns a new wrapper. Its current value remains the mutated object; [`result()`](#wrapperresult) exposes the standalone return described above.
 
 ---
 
@@ -520,7 +520,7 @@ Objects.hasProp(accessor, 'a');  // => false
 
 Mutates the input. Missing, `null` or scalar intermediate branches count as absent. Array index deletion leaves a hole and retains length. Does not create containers. A configurable terminal accessor can be deleted without evaluating its getter; intermediate accessors remain forbidden.
 
-`wrapper.unset(path)` returns a new wrapper. Its current value remains the mutated object; `result()` exposes the standalone return described above.
+[`wrapper.unset(path)`](#unsetobject-path) returns a new wrapper. Its current value remains the mutated object; [`result()`](#wrapperresult) exposes the standalone return described above.
 
 ## Immutable path updates
 
@@ -563,7 +563,7 @@ Objects.setImmutable(input, [], 2);                    // => throws RangeError
 
 Copies only containers along the path; untouched branches retain identity. Supports frozen ordinary records and arrays. Off-path aliases and cycles still refer to the original graph. Stores the supplied value by reference, including functions. Missing/undefined containers can be created for setting; accessors, array length edits, custom instances and unsupported array prototypes are rejected.
 
-`wrapper.setImmutable(path, value)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.setImmutable(path, value)`](#setimmutableobject-path-value) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -573,11 +573,11 @@ Creates an updated root by computing a path value without writing to the input.
 
 **Parameters**
 
-| Parameter | Type       | Description                                                                                                                 |
-| --------- | ---------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `object`  | `object`   | The input object or value.                                                                                                  |
-| `path`    | `Path`     | A string, symbol, safe integer or array of those keys. String paths support dot and quoted/numeric bracket syntax.          |
-| `updater` | `Function` | Called once with the previous value; returns the replacement without awaiting it. Avoid mutating the input in the callback. |
+| Parameter | Type       | Description                                                                                                                                     |
+| --------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `object`  | `object`   | The input object or value.                                                                                                                      |
+| `path`    | `Path`     | A string, symbol, safe integer or array of those keys. String paths support dot and quoted/numeric bracket syntax.                              |
+| `updater` | `Function` | Called once without a receiver, with the previous value; returns the replacement without awaiting it. Avoid mutating the input in the callback. |
 
 **Returns:** `ImmutableSet<T, P, V>` — The updated root, or the original root for an existing value unchanged by `Object.is`.
 
@@ -603,7 +603,7 @@ Objects.updateImmutable(input, ['a', 'n'], n => n + 1);  // => { a: { n: 2 }, b:
 
 Copies only containers along the path; untouched branches retain identity. Supports frozen ordinary records and arrays. Off-path aliases and cycles still refer to the original graph. Calls the updater once and stores its result without awaiting it. Callback/proxy side effects are not rolled back. Missing/undefined containers can be created for setting; accessors, array length edits, custom instances and unsupported array prototypes are rejected.
 
-`wrapper.updateImmutable(path, updater)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.updateImmutable(path, updater)`](#updateimmutableobject-path-updater) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -640,9 +640,9 @@ Objects.unsetImmutable(input, ['a', 'n']);   // => { a: {}, b: 2 }
 
 **Notes**
 
-Copies only containers along the path; untouched branches retain identity. Supports frozen ordinary records and arrays. Off-path aliases and cycles still refer to the original graph. Array index deletion leaves a hole. Existing `null` or scalar intermediates throw, unlike mutating `unset`. Missing/undefined containers can be created for setting; accessors, array length edits, custom instances and unsupported array prototypes are rejected.
+Copies only containers along the path; untouched branches retain identity. Supports frozen ordinary records and arrays. Off-path aliases and cycles still refer to the original graph. Array index deletion leaves a hole. Existing `null` or scalar intermediates throw, unlike mutating [`unset`](#unsetobject-path). Missing/undefined containers can be created for setting; accessors, array length edits, custom instances and unsupported array prototypes are rejected.
 
-`wrapper.unsetImmutable(path)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.unsetImmutable(path)`](#unsetimmutableobject-path) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ## Iteration and transformation
 
@@ -679,7 +679,7 @@ Objects.forEach(input, () => undefined);   // => { a: 1, b: 2, c: 1 }
 
 Does not itself write to the input; callbacks may do so. Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.forEach(callback)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.forEach(callback)`](#foreachobject-callback) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -716,7 +716,7 @@ Objects.map(input, n => n * 2);  // => { a: 2, b: 4, c: 2 }
 
 Arrays retain length and holes. Values returned by callbacks are stored without awaiting them. Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.map(callback)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.map(callback)`](#mapobject-callback) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -755,7 +755,7 @@ Objects.mapKeys(input, (_, k) => k.toUpperCase());   // => { A: 1, B: 2, C: 1 }
 
 Arrays become records. The last colliding key wins by default; `onCollision: 'throw'` rejects collisions. Numeric results normalise to strings before collision checks. Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.mapKeys(callback, options?)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.mapKeys(callback, options?)`](#mapkeysobject-callback-options) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -792,7 +792,7 @@ Objects.filter(input, n => n > 1);   // => { b: 2 }
 
 Retained array indexes compact; retained extra enumerable string/symbol properties remain. Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.filter(predicate)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.filter(predicate)`](#filterobject-predicate) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -833,7 +833,7 @@ Objects.reduce({}, (a, b) => a + b);               // => throws TypeError
 
 Without an initial argument, the first visited value seeds the accumulator. Explicit `undefined` is a supplied initial value. An empty input without an initial value throws. Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.reduce(reducer, initialValue?)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.reduce(reducer, initialValue?)`](#reduceobject-reducer-initialvalue) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -872,7 +872,7 @@ Objects.reduceRight(input, (text, n) => text + n, '');   // => '321'
 
 Without an initial argument, the first visited value seeds the accumulator. Explicit `undefined` is a supplied initial value. An empty input without an initial value throws. The complete own-enumerable key list is visited in reverse, so symbols precede strings. Inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.reduceRight(reducer, initialValue?)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.reduceRight(reducer, initialValue?)`](#reducerightobject-reducer-initialvalue) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ## Searching and counting
 
@@ -911,7 +911,7 @@ Objects.some({}, () => true);  // => false
 
 Stops callbacks and value reads after the first match; keys are snapshotted before searching. Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.some(valueOrPredicate)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.some(valueOrPredicate)`](#someobject-valueorpredicate) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -950,7 +950,7 @@ Objects.every({}, () => false);    // => true
 
 Stops callbacks and value reads at the first failure; keys are snapshotted before searching. Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.every(valueOrPredicate)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.every(valueOrPredicate)`](#everyobject-valueorpredicate) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -990,7 +990,7 @@ Objects.findEntry({}, undefined);                // => undefined
 
 Captures the value during matching without rereading its getter. A pair with `undefined` distinguishes a found value from no match. Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.findEntry(valueOrPredicate)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.findEntry(valueOrPredicate)`](#findentryobject-valueorpredicate) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -1025,9 +1025,9 @@ Objects.find(input, n => n > 1);   // => 2
 
 **Notes**
 
-Use `findEntry` to distinguish a found `undefined` from no match. Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
+Use [`findEntry`](#findentryobject-valueorpredicate) to distinguish a found `undefined` from no match. Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.find(valueOrPredicate)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.find(valueOrPredicate)`](#findobject-valueorpredicate) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -1062,9 +1062,9 @@ Objects.findLast(input, n => n < 2);   // => 1
 
 **Notes**
 
-Visits keys in reverse order. Use `findEntry` to distinguish a found `undefined` from no match. The complete own-enumerable key list is visited in reverse, so symbols precede strings. Inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
+Visits keys in reverse order. Use [`findEntry`](#findentryobject-valueorpredicate) to distinguish a found `undefined` from no match. The complete own-enumerable key list is visited in reverse, so symbols precede strings. Inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.findLast(valueOrPredicate)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.findLast(valueOrPredicate)`](#findlastobject-valueorpredicate) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -1101,7 +1101,7 @@ Objects.findAll(input, 1);     // => [1, 1]
 
 Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.findAll(valueOrPredicate)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.findAll(valueOrPredicate)`](#findallobject-valueorpredicate) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -1138,7 +1138,7 @@ Objects.findKey(input, 2);     // => 'b'
 
 Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.findKey(valueOrPredicate)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.findKey(valueOrPredicate)`](#findkeyobject-valueorpredicate) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -1177,7 +1177,7 @@ Objects.findPath(input, 1);    // => ['a', 'n']
 
 Shared/circular containers expand once; the root is excluded. Traversal boundaries retain their property-edge semantics. Traversal is pre-order depth-first, visits own enumerable string/symbol properties and expands only arrays/plain records below the root. See [deep traversal rules](#deep-traversal-mapping-filtering-and-queries-1).
 
-`wrapper.findPath(valueOrPredicate, options?)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.findPath(valueOrPredicate, options?)`](#findpathobject-valueorpredicate-options) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -1216,7 +1216,7 @@ Objects.count({ a: undefined, b: 1 }, undefined);  // => 1
 
 Omitting the matcher does not read property values. Explicit `undefined` matches undefined values and therefore reads values. Own enumerable strings are visited before symbols; inherited properties are excluded. With a matcher, snapshot keys are fixed, deleted properties are skipped and values are read when visited. Without a matcher, only keys are counted; getters are not evaluated.
 
-`wrapper.count(valueOrPredicate?)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.count(valueOrPredicate?)`](#countobject-valueorpredicate) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ## Selection, merging, and entry comparisons
 
@@ -1254,7 +1254,7 @@ Objects.pick(input, ['b']);    // => { b: 2 }
 
 The key list contains literal keys, not paths. Duplicate keys do not create duplicate result properties. Requested keys are processed in list order, including duplicates. Each requested property is checked when reached; properties added by earlier getters can therefore be selected.
 
-`wrapper.pick(keys)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.pick(keys)`](#pickobject-keys) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -1292,7 +1292,7 @@ Objects.omit(input, ['b']);    // => { a: 1, c: 1 }
 
 Excluded getters are not evaluated. Retained getters are read once; reflection can still trigger proxy traps. Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.omit(keys)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.omit(keys)`](#omitobject-keys) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -1329,7 +1329,7 @@ Objects.merge(input, { a: 9, d: 4 });  // => { a: 9, b: 2, c: 1, d: 4 }
 
 Does not recursively merge nested values or mutate sources. Nested values remain references. Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.merge(...others)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.merge(...others)`](#mergeobject-others) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -1366,7 +1366,7 @@ Objects.intersect(input, { b: 2 });  // => { b: 2 }
 
 Compares values by SameValueZero. With no additional objects, still returns a new record. Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.intersect(...others)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.intersect(...others)`](#intersectobject-others) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -1403,7 +1403,7 @@ Objects.except(input, { b: 2 });   // => { a: 1, c: 1 }
 
 Compares values by SameValueZero. With no additional objects, still returns a new record. Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.except(...others)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.except(...others)`](#exceptobject-others) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ## Removing and replacing matches
 
@@ -1442,7 +1442,7 @@ input;                         // => { b: 2, c: 1 }
 
 Deletion uses configurability, not writability, and leaves array holes. Visits keys in forward order. Earlier writes and user side effects are not rolled back after errors. Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.remove(valueOrPredicate)` returns a new wrapper. Its current value remains the mutated object; `result()` exposes the standalone return described above.
+[`wrapper.remove(valueOrPredicate)`](#removeobject-valueorpredicate) returns a new wrapper. Its current value remains the mutated object; [`result()`](#wrapperresult) exposes the standalone return described above.
 
 ---
 
@@ -1481,7 +1481,7 @@ input;                         // => { a: 1, b: 2 }
 
 Deletion uses configurability, not writability, and leaves array holes. Visits keys in reverse order. Earlier writes and user side effects are not rolled back after errors. The complete own-enumerable key list is visited in reverse, so symbols precede strings. Inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.removeLast(valueOrPredicate)` returns a new wrapper. Its current value remains the mutated object; `result()` exposes the standalone return described above.
+[`wrapper.removeLast(valueOrPredicate)`](#removelastobject-valueorpredicate) returns a new wrapper. Its current value remains the mutated object; [`result()`](#wrapperresult) exposes the standalone return described above.
 
 ---
 
@@ -1520,7 +1520,7 @@ input;                         // => { b: 2 }
 
 Deletion uses configurability, not writability, and leaves array holes. Visits keys in forward order. Earlier writes and user side effects are not rolled back after errors. Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.removeAll(valueOrPredicate)` returns a new wrapper. Its current value remains the mutated object; `result()` exposes the standalone return described above.
+[`wrapper.removeAll(valueOrPredicate)`](#removeallobject-valueorpredicate) returns a new wrapper. Its current value remains the mutated object; [`result()`](#wrapperresult) exposes the standalone return described above.
 
 ---
 
@@ -1560,7 +1560,7 @@ input;                         // => { a: 7, b: 2, c: 1 }
 
 A replacement function is called with the normal callback arguments; return a function from it to store function data. Accessor replacement is rejected. Visits keys in forward order. Earlier writes and user side effects are not rolled back after errors. Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.replace(valueOrPredicate, replacement)` returns a new wrapper. Its current value remains the mutated object; `result()` exposes the standalone return described above.
+[`wrapper.replace(valueOrPredicate, replacement)`](#replaceobject-valueorpredicate-replacement) returns a new wrapper. Its current value remains the mutated object; [`result()`](#wrapperresult) exposes the standalone return described above.
 
 ---
 
@@ -1600,7 +1600,7 @@ input;                             // => { a: 1, b: 2, c: 7 }
 
 A replacement function is called with the normal callback arguments; return a function from it to store function data. Accessor replacement is rejected. Visits keys in reverse order. Earlier writes and user side effects are not rolled back after errors. The complete own-enumerable key list is visited in reverse, so symbols precede strings. Inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.replaceLast(valueOrPredicate, replacement)` returns a new wrapper. Its current value remains the mutated object; `result()` exposes the standalone return described above.
+[`wrapper.replaceLast(valueOrPredicate, replacement)`](#replacelastobject-valueorpredicate-replacement) returns a new wrapper. Its current value remains the mutated object; [`result()`](#wrapperresult) exposes the standalone return described above.
 
 ---
 
@@ -1640,7 +1640,7 @@ input;                             // => { a: 7, b: 2, c: 7 }
 
 A replacement function is called with the normal callback arguments; return a function from it to store function data. Accessor replacement is rejected. Visits keys in forward order. Earlier writes and user side effects are not rolled back after errors. Own enumerable strings are visited before symbols; inherited properties are excluded. Snapshot keys are fixed, deleted properties are skipped and values are read when visited.
 
-`wrapper.replaceAll(valueOrPredicate, replacement)` returns a new wrapper. Its current value remains the mutated object; `result()` exposes the standalone return described above.
+[`wrapper.replaceAll(valueOrPredicate, replacement)`](#replaceallobject-valueorpredicate-replacement) returns a new wrapper. Its current value remains the mutated object; [`result()`](#wrapperresult) exposes the standalone return described above.
 
 ## Deep traversal, mapping, filtering, and queries
 
@@ -1681,7 +1681,7 @@ Objects.deepForEach(input, () => {}, { maxDepth: -1 });  // => throws TypeError
 
 Excludes the root itself. Shared/circular containers expand once, but each encountered property edge is visited. Traversal is pre-order depth-first, visits own enumerable string/symbol properties and expands only arrays/plain records below the root. See [deep traversal rules](#deep-traversal-mapping-filtering-and-queries-1).
 
-`wrapper.deepForEach(callback, options?)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.deepForEach(callback, options?)`](#deepforeachobject-callback-options) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -1720,7 +1720,7 @@ Objects.deepMap(input, v => typeof v === 'number' ? v * 2 : v);  // => { a: { n:
 
 Returning the original container requests recursive transformation; returning a different value replaces the branch without traversing that replacement. Unexpanded branches and opaque leaves can still reference the input. Traversal is pre-order depth-first, visits own enumerable string/symbol properties and expands only arrays/plain records below the root. See [deep traversal rules](#deep-traversal-mapping-filtering-and-queries-1).
 
-`wrapper.deepMap(callback, options?)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.deepMap(callback, options?)`](#deepmapobject-callback-options) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -1759,7 +1759,7 @@ Objects.deepMapKeys(input, (_, k) => k.toUpperCase());   // => { A: { N: 1 }, B:
 
 With preserved arrays, structural indexes bypass the key mapper while child records are traversed. Extra properties cannot be renamed to `length` or canonical indexes. Collisions default to overwrite and can throw per output container. Unexpanded branches remain references. Traversal is pre-order depth-first, visits own enumerable string/symbol properties and expands only arrays/plain records below the root. See [deep traversal rules](#deep-traversal-mapping-filtering-and-queries-1).
 
-`wrapper.deepMapKeys(callback, options?)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.deepMapKeys(callback, options?)`](#deepmapkeysobject-callback-options) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -1798,7 +1798,7 @@ Objects.deepFilter(input, v => typeof v !== 'number' || v > 1);  // => { a: {}, 
 
 Rejecting a container excludes its descendants. Unexpanded branches and shared aliases may retain data: this is not an authorisation or complete redaction boundary. Traversal is pre-order depth-first, visits own enumerable string/symbol properties and expands only arrays/plain records below the root. See [deep traversal rules](#deep-traversal-mapping-filtering-and-queries-1).
 
-`wrapper.deepFilter(predicate, options?)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.deepFilter(predicate, options?)`](#deepfilterobject-predicate-options) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -1837,7 +1837,7 @@ Objects.deepFind(input, 1);    // => 1
 
 Shared/circular containers expand once; the root is excluded. Traversal boundaries retain their property-edge semantics. Traversal is pre-order depth-first, visits own enumerable string/symbol properties and expands only arrays/plain records below the root. See [deep traversal rules](#deep-traversal-mapping-filtering-and-queries-1).
 
-`wrapper.deepFind(valueOrPredicate, options?)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.deepFind(valueOrPredicate, options?)`](#deepfindobject-valueorpredicate-options) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -1876,7 +1876,7 @@ Objects.deepFindLast(input, v => typeof v === 'number');   // => 2
 
 Runs callbacks in forward pre-order and retains the last match. Shared/circular containers expand once; the root is excluded. Traversal boundaries retain their property-edge semantics. Traversal is pre-order depth-first, visits own enumerable string/symbol properties and expands only arrays/plain records below the root. See [deep traversal rules](#deep-traversal-mapping-filtering-and-queries-1).
 
-`wrapper.deepFindLast(valueOrPredicate, options?)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.deepFindLast(valueOrPredicate, options?)`](#deepfindlastobject-valueorpredicate-options) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -1915,7 +1915,7 @@ Objects.deepFindAll(input, v => typeof v === 'number');  // => [1, 2]
 
 Shared/circular containers expand once; the root is excluded. Traversal boundaries retain their property-edge semantics. Traversal is pre-order depth-first, visits own enumerable string/symbol properties and expands only arrays/plain records below the root. See [deep traversal rules](#deep-traversal-mapping-filtering-and-queries-1).
 
-`wrapper.deepFindAll(valueOrPredicate, options?)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.deepFindAll(valueOrPredicate, options?)`](#deepfindallobject-valueorpredicate-options) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -1954,7 +1954,7 @@ Objects.deepFindKey(input, 1);   // => 'n'
 
 Shared/circular containers expand once; the root is excluded. Traversal boundaries retain their property-edge semantics. Traversal is pre-order depth-first, visits own enumerable string/symbol properties and expands only arrays/plain records below the root. See [deep traversal rules](#deep-traversal-mapping-filtering-and-queries-1).
 
-`wrapper.deepFindKey(valueOrPredicate, options?)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.deepFindKey(valueOrPredicate, options?)`](#deepfindkeyobject-valueorpredicate-options) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -1993,7 +1993,7 @@ Objects.deepCount(input, () => true);  // => 3
 
 Shared/circular containers expand once; the root is excluded. Traversal boundaries retain their property-edge semantics. Traversal is pre-order depth-first, visits own enumerable string/symbol properties and expands only arrays/plain records below the root. See [deep traversal rules](#deep-traversal-mapping-filtering-and-queries-1).
 
-`wrapper.deepCount(valueOrPredicate, options?)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.deepCount(valueOrPredicate, options?)`](#deepcountobject-valueorpredicate-options) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ## Deep removal and replacement
 
@@ -2034,7 +2034,7 @@ input;                         // => { a: {}, b: 2 }
 
 Deletion uses configurability, not writability, and leaves array holes. Stops at the first match. Replacement objects are not traversed. Earlier writes and user side effects are not rolled back after errors. Traversal is pre-order depth-first, visits own enumerable string/symbol properties and expands only arrays/plain records below the root. See [deep traversal rules](#deep-traversal-mapping-filtering-and-queries-1).
 
-`wrapper.deepRemove(valueOrPredicate, options?)` returns a new wrapper. Its current value remains the mutated object; `result()` exposes the standalone return described above.
+[`wrapper.deepRemove(valueOrPredicate, options?)`](#deepremoveobject-valueorpredicate-options) returns a new wrapper. Its current value remains the mutated object; [`result()`](#wrapperresult) exposes the standalone return described above.
 
 ---
 
@@ -2075,7 +2075,7 @@ input;                                                       // => { a: { n: 1 }
 
 Deletion uses configurability, not writability, and leaves array holes. Inspects the full forward depth-first traversal before applying the final match. Replacement objects are not traversed. Earlier writes and user side effects are not rolled back after errors. Traversal is pre-order depth-first, visits own enumerable string/symbol properties and expands only arrays/plain records below the root. See [deep traversal rules](#deep-traversal-mapping-filtering-and-queries-1).
 
-`wrapper.deepRemoveLast(valueOrPredicate, options?)` returns a new wrapper. Its current value remains the mutated object; `result()` exposes the standalone return described above.
+[`wrapper.deepRemoveLast(valueOrPredicate, options?)`](#deepremovelastobject-valueorpredicate-options) returns a new wrapper. Its current value remains the mutated object; [`result()`](#wrapperresult) exposes the standalone return described above.
 
 ---
 
@@ -2116,7 +2116,7 @@ input;                                                     // => { a: {} }
 
 Deletion uses configurability, not writability, and leaves array holes. Matched branches are pruned: detached descendants are not subsequently changed. Replacement objects are not traversed. Earlier writes and user side effects are not rolled back after errors. Traversal is pre-order depth-first, visits own enumerable string/symbol properties and expands only arrays/plain records below the root. See [deep traversal rules](#deep-traversal-mapping-filtering-and-queries-1).
 
-`wrapper.deepRemoveAll(valueOrPredicate, options?)` returns a new wrapper. Its current value remains the mutated object; `result()` exposes the standalone return described above.
+[`wrapper.deepRemoveAll(valueOrPredicate, options?)`](#deepremoveallobject-valueorpredicate-options) returns a new wrapper. Its current value remains the mutated object; [`result()`](#wrapperresult) exposes the standalone return described above.
 
 ---
 
@@ -2158,7 +2158,7 @@ input;                             // => { a: { n: 7 }, b: 2 }
 
 A replacement function is called with the normal callback arguments; return a function from it to store function data. Accessor replacement is rejected. Stops at the first match. Replacement objects are not traversed. Earlier writes and user side effects are not rolled back after errors. Traversal is pre-order depth-first, visits own enumerable string/symbol properties and expands only arrays/plain records below the root. See [deep traversal rules](#deep-traversal-mapping-filtering-and-queries-1).
 
-`wrapper.deepReplace(valueOrPredicate, replacement, options?)` returns a new wrapper. Its current value remains the mutated object; `result()` exposes the standalone return described above.
+[`wrapper.deepReplace(valueOrPredicate, replacement, options?)`](#deepreplaceobject-valueorpredicate-replacement-options) returns a new wrapper. Its current value remains the mutated object; [`result()`](#wrapperresult) exposes the standalone return described above.
 
 ---
 
@@ -2200,7 +2200,7 @@ input;                                                           // => { a: { n:
 
 A replacement function is called with the normal callback arguments; return a function from it to store function data. Accessor replacement is rejected. Inspects the full forward depth-first traversal before applying the final match. Replacement objects are not traversed. Earlier writes and user side effects are not rolled back after errors. Traversal is pre-order depth-first, visits own enumerable string/symbol properties and expands only arrays/plain records below the root. See [deep traversal rules](#deep-traversal-mapping-filtering-and-queries-1).
 
-`wrapper.deepReplaceLast(valueOrPredicate, replacement, options?)` returns a new wrapper. Its current value remains the mutated object; `result()` exposes the standalone return described above.
+[`wrapper.deepReplaceLast(valueOrPredicate, replacement, options?)`](#deepreplacelastobject-valueorpredicate-replacement-options) returns a new wrapper. Its current value remains the mutated object; [`result()`](#wrapperresult) exposes the standalone return described above.
 
 ---
 
@@ -2242,7 +2242,7 @@ input;                                                         // => { a: { n: 7
 
 A replacement function is called with the normal callback arguments; return a function from it to store function data. Accessor replacement is rejected. Matched branches are pruned: detached descendants are not subsequently changed. Replacement objects are not traversed. Earlier writes and user side effects are not rolled back after errors. Traversal is pre-order depth-first, visits own enumerable string/symbol properties and expands only arrays/plain records below the root. See [deep traversal rules](#deep-traversal-mapping-filtering-and-queries-1).
 
-`wrapper.deepReplaceAll(valueOrPredicate, replacement, options?)` returns a new wrapper. Its current value remains the mutated object; `result()` exposes the standalone return described above.
+[`wrapper.deepReplaceAll(valueOrPredicate, replacement, options?)`](#deepreplaceallobject-valueorpredicate-replacement-options) returns a new wrapper. Its current value remains the mutated object; [`result()`](#wrapperresult) exposes the standalone return described above.
 
 ## Shallow and deep cloning
 
@@ -2281,7 +2281,7 @@ Objects.clone(input).a === input.a;  // => true
 
 Retains child references, accessors and ordinary-record prototypes. Supported built-ins have valid copied native state but may use local-realm prototypes. Unsupported values remain references by default or throw in strict mode.
 
-`wrapper.clone(options?)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.clone(options?)`](#clonevalue-options) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ---
 
@@ -2323,7 +2323,7 @@ Objects.deepClone(opaque, { unsupported: 'throw' });   // => throws TypeError
 
 Copies supported Map/Set contents and backing-buffer relationships. Unsupported values remain references by default and their children are not visited. User getters are retained without invocation; native Error stack materialisation can invoke `Error.prepareStackTrace`.
 
-`wrapper.deepClone(options?)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.deepClone(options?)`](#deepclonevalue-options) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ## Deep entry search
 
@@ -2365,7 +2365,7 @@ Objects.deepFindEntry({}, undefined);                        // => undefined
 
 Captures the independent path and value at the match without rereading the getter. Shared/circular containers expand once; the root is excluded. Traversal boundaries retain their property-edge semantics. Traversal is pre-order depth-first, visits own enumerable string/symbol properties and expands only arrays/plain records below the root. See [deep traversal rules](#deep-traversal-mapping-filtering-and-queries-1).
 
-`wrapper.deepFindEntry(valueOrPredicate, options?)` returns a new wrapper. Its current value and last result both become the standalone return described above.
+[`wrapper.deepFindEntry(valueOrPredicate, options?)`](#deepfindentryobject-valueorpredicate-options) returns a new wrapper. Its current value and last result both become the standalone return described above.
 
 ## Wrappers
 
@@ -2409,7 +2409,7 @@ Creates a fresh wrapper for a value using constructor syntax.
 | --------- | ---- | -------------------------------------------------------- |
 | `value`   | `T`  | The initial pipeline value; it is retained by reference. |
 
-**Returns:** `Wrapper<T, T>` — A new wrapper with the same behaviour as `Objects(value)`.
+**Returns:** `Wrapper<T, T>` — A new wrapper with the same behaviour as [`Objects(value)`](#objectsvalue).
 
 **Examples**
 
@@ -2480,9 +2480,9 @@ Every utility method creates a new wrapper. Earlier wrapper bookkeeping stays un
 
 ## Behaviour
 
-**Property domain.** Collection functions use a snapshot of own enumerable string keys in `Object.keys` order, followed by own enumerable symbols. Inherited and non-enumerable properties are excluded. `hasProp`, path access, and cloning are the documented exceptions. Properties deleted before their turn are skipped; properties added after the key snapshot are not visited. Callbacks see values at visitation time, not an immutable snapshot.
+**Property domain.** Collection functions use a snapshot of own enumerable string keys in `Object.keys` order, followed by own enumerable symbols. Inherited and non-enumerable properties are excluded. [`hasProp`](#haspropobject-key), path access, and cloning are the documented exceptions. Properties deleted before their turn are skipped; properties added after the key snapshot are not visited. Callbacks see values at visitation time, not an immutable snapshot.
 
-**Objects.** Arrays, null-prototype dictionaries, cross-realm objects, and objects shadowing `hasOwnProperty` are handled deliberately. `keys`, `values`, and `entries` return `[]` for primitives; `hasKey`, `hasProp`, and `hasValue` return `false`. Operations that require a collection or callback throw `TypeError` for invalid arguments. Functions may be used as shallow collections of their own properties.
+**Objects.** Arrays, null-prototype dictionaries, cross-realm objects, and objects shadowing `hasOwnProperty` are handled deliberately. [`keys`](#keysobject), [`values`](#valuesobject), and [`entries`](#entriesobject) return `[]` for primitives; [`hasKey`](#haskeyobject-key), [`hasProp`](#haspropobject-key), and [`hasValue`](#hasvalueobject-value) return `false`. Operations that require a collection or callback throw `TypeError` for invalid arguments. Functions may be used as shallow collections of their own properties.
 
 Browser host objects such as `document.all` remain objects even when `typeof` reports `"undefined"`. Own-property inspection and root collection operations still apply. Callable host collections are accepted as callbacks, predicates and replacement functions; falsy callables are still invoked for `shouldDescend`. To match or store the callable itself, use an explicit predicate or returning callback. Cloning keeps unsupported host objects by reference or rejects them in strict mode.
 
@@ -2494,7 +2494,7 @@ Browser host objects such as `document.all` remain objects even when `typeof` re
 
 **Plain records.** Record-only checks accept a null prototype or the actual native `Object.prototype` of the input's realm. A custom prototype is not accepted merely because its `constructor` property refers to native `Object`. This applies to immutable path containers, option objects and nested deep expansion; custom records follow cloning's unsupported-value policy. Ordinary property inspection and shallow collection operations still accept other objects/functions. Own `constructor` data does not classify the input, and constructor getters are not invoked.
 
-**Arrays.** `map` preserves length and holes. `filter` compacts retained numeric indices and preserves retained extra enumerable string/symbol properties. Key-based selectors and renamers return records. Deletion utilities delete array properties without shifting other indices. Use native array methods when index shifting is desired.
+**Arrays.** [`map`](#mapobject-callback) preserves length and holes. [`filter`](#filterobject-predicate) compacts retained numeric indices and preserves retained extra enumerable string/symbol properties. Key-based selectors and renamers return records. Deletion utilities delete array properties without shifting other indices. Use native array methods when index shifting is desired.
 
 **Results and mutation.** Unless explicitly marked mutating below, collection utilities construct new output containers or return a query result. Shallow outputs retain their values by reference. Output properties are ordinary writable, enumerable, configurable data properties. Record outputs preserve a null prototype when the input has one; otherwise they use `Object.prototype`. Cloning, unlike collection transformation, preserves descriptors. Immutable path helpers use a separate path-local copy contract described below.
 
@@ -2565,7 +2565,7 @@ Objects.unset(settings, 'users[0].name');                                       
 Objects.unset(settings, 'missing.branch');                                       // => true
 ```
 
-`has` distinguishes existence from value: `has({x: undefined}, 'x')` is true while `has({}, 'x')` is false. Inherited properties and array holes do not exist under this policy. Its terminal getter is not evaluated; intermediate getters may run once per step. `has(object, [])` is true for object/function roots and false for other roots. Malformed paths and intermediate accessor errors still throw.
+[`has`](#hasobject-path) distinguishes existence from value: `has({x: undefined}, 'x')` is true while `has({}, 'x')` is false. Inherited properties and array holes do not exist under this policy. Its terminal getter is not evaluated; intermediate getters may run once per step. `has(object, [])` is true for object/function roots and false for other roots. Malformed paths and intermediate accessor errors still throw.
 
 <!-- prettier-ignore -->
 ```javascript
@@ -2588,7 +2588,7 @@ job.retry.attempts;                                                             
 Objects.update(job, 'settings.enabled', n => !n);                                // => undefined
 ```
 
-`update` validates the callback and mutation path, rejects invalid existing containers and accessors, and checks ordinary destination writability/extensibility plus array-growth restrictions before invoking the updater once. Missing/undefined containers are attached only after the updater returns, so a throwing updater does not create them. The callback receives just the previously observed value, is not awaited, and must return the replacement; a returned function is stored as data. Existing `set` still stores function arguments literally. A Promise returned by an updater is likewise stored, not awaited; use a synchronous updater for ordinary data updates.
+[`update`](#updateobject-path-updater) validates the callback and mutation path, rejects invalid existing containers and accessors, and checks ordinary destination writability/extensibility plus array-growth restrictions before invoking the updater once. Missing/undefined containers are attached only after the updater returns, so a throwing updater does not create them. The callback is called without a receiver, receives just the previously observed value, is not awaited, and must return the replacement; a returned function is stored as data. Existing [`set`](#setobject-path-value) still stores function arguments literally. A Promise returned by an updater is likewise stored, not awaited; use a synchronous updater for ordinary data updates.
 
 **Preflight is not a guarantee that the write will succeed.** Mutable helpers accept object containers, including native objects with special property rules. The final write uses native property definition, so typed-array index restrictions, value coercion, array-length validation and other native restrictions can still reject it after an updater has run. A failed array-length shrink can also remove higher indexes before reaching a non-configurable element; earlier changes are not rolled back. Use ordinary data records/arrays for predictable field updates, and keep updaters free of external side effects.
 
@@ -2607,13 +2607,13 @@ Readonly and destination restrictions are rechecked after the updater returns be
 
 Reads only follow own properties and read each step once. They do not traverse properties of primitives. An own getter may execute during a read; its exception is not swallowed.
 
-`getEach` compiles the complete list before reading source values, preserves the request order, and reads repeated paths independently. Segment arrays are copied while compiling each path. Custom array iterators and element getters remain observable; their errors propagate before source lookup. These snapshots do not undo side effects performed by user code. The bounded private string cache retains syntax only, never roots, defaults, property values or getter results.
+[`getEach`](#geteachobject-paths-defaultvalue) compiles the complete list before reading source values, preserves the request order, and reads repeated paths independently. Segment arrays are copied while compiling each path. Custom array iterators and element getters remain observable; their errors propagate before source lookup. These snapshots do not undo side effects performed by user code. The bounded private string cache retains syntax only, never roots, defaults, property values or getter results.
 
-Writes create missing/undefined intermediates, using arrays for canonical non-negative array-index keys and objects otherwise. An existing primitive or `null` intermediate is not silently overwritten by `set`. Mutations never follow inherited intermediates, never traverse functions, and do not traverse or replace accessor properties. Invalid writes to readonly/non-extensible destinations and deletions of non-configurable properties throw. A configurable final accessor can be deleted by `unset` without evaluating its getter. `unset` treats absent, null, or scalar intermediate branches as already absent.
+Writes create missing/undefined intermediates, using arrays for canonical non-negative array-index keys and objects otherwise. An existing primitive or `null` intermediate is not silently overwritten by [`set`](#setobject-path-value). Mutations never follow inherited intermediates, never traverse functions, and do not traverse or replace accessor properties. Invalid writes to readonly/non-extensible destinations and deletions of non-configurable properties throw. A configurable final accessor can be deleted by [`unset`](#unsetobject-path) without evaluating its getter. [`unset`](#unsetobject-path) treats absent, null, or scalar intermediate branches as already absent.
 
 **Security policy:** mutation paths containing `__proto__`, `constructor`, or `prototype` anywhere are rejected before writing, including segment arrays and escaped string paths. This is deliberately conservative: legitimate data using those names must be handled as explicit own properties rather than through these mutating path helpers. Transformation and cloning utilities can safely preserve those keys as ordinary own data.
 
-`setEach` validates all paths before the first write. It is **not transactional**: a later runtime failure, such as a readonly target, can leave earlier writes in place. The same general rule applies to multi-property mutation utilities. These protections are for ordinary data objects, not a sandbox for hostile Proxy traps or user callbacks.
+[`setEach`](#seteachobject-paths-value) validates all paths before the first write. It is **not transactional**: a later runtime failure, such as a readonly target, can leave earlier writes in place. The same general rule applies to multi-property mutation utilities. These protections are for ordinary data objects, not a sandbox for hostile Proxy traps or user callbacks.
 
 ### Immutable path updates
 
@@ -2640,7 +2640,7 @@ Objects.has(cleared, ['profile', 'name']);         // => false
 
 An existing value unchanged by `Object.is` returns the original root, including `NaN`. Missing deletion also returns the original root. Adding an absent property containing `undefined` **is** a change. `-0` and `0` are different for no-op detection.
 
-Missing/undefined intermediate containers are created for setting/updating. Existing null/scalar/custom-instance intermediates throw rather than being replaced. Unlike mutating `unset`, immutable deletion also rejects an existing scalar/null intermediate. Accessor properties anywhere on the addressed path, array subclasses or arrays with arbitrary non-native prototypes, empty segment arrays, array `length` writes/deletions and prototype-sensitive path segments are rejected. Genuine cross-realm Array prototypes and null-prototype arrays remain supported. Array index deletion leaves a hole and retains length; use an array-specific operation to shift indices.
+Missing/undefined intermediate containers are created for setting/updating. Existing null/scalar/custom-instance intermediates throw rather than being replaced. Unlike mutating [`unset`](#unsetobject-path), immutable deletion also rejects an existing scalar/null intermediate. Accessor properties anywhere on the addressed path, array subclasses or arrays with arbitrary non-native prototypes, empty segment arrays, array `length` writes/deletions and prototype-sensitive path segments are rejected. Genuine cross-realm Array prototypes and null-prototype arrays remain supported. Array index deletion leaves a hole and retains length; use an array-specific operation to shift indices.
 
 <!-- prettier-ignore -->
 ```javascript
@@ -2657,7 +2657,7 @@ Objects.setImmutable(source, [1], 2) === source;   // => true
 
 ### Iteration and transformation
 
-`forEach`, `map`, `mapKeys`, `filter`, `reduce`, and `reduceRight` invoke the supplied callable itself, without reading its `call` property. Callable functions with a null prototype or a shadowed `call` member remain usable. Bound functions and arrow functions retain their native receiver semantics; genuine callback errors still propagate. This does not provide a sandbox for callbacks or protect modified global built-ins.
+[`forEach`](#foreachobject-callback), [`map`](#mapobject-callback), [`mapKeys`](#mapkeysobject-callback-options), [`filter`](#filterobject-predicate), [`reduce`](#reduceobject-reducer-initialvalue), and [`reduceRight`](#reducerightobject-reducer-initialvalue) invoke the supplied callable itself, without reading its `call` property. Callable functions with a null prototype or a shadowed `call` member remain usable. Bound functions and arrow functions retain their native receiver semantics; genuine callback errors still propagate. This does not provide a sandbox for callbacks or protect modified global built-ins.
 
 <!-- prettier-ignore -->
 ```javascript
@@ -2666,7 +2666,7 @@ const double = Object.setPrototypeOf(value => value * 2, null);
 Objects.map({ count: 3 }, double); // => { count: 6 }
 ```
 
-`mapKeys` requires a string, symbol, or safe integer result. Duplicate mapped keys use the last encountered value by default. Pass `{ onCollision: 'throw' }` to reject duplicate output keys rather than discard data; `{ onCollision: 'overwrite' }` explicitly selects the default. Numeric results are converted to strings before collision checking (`1` and `'1'` collide); symbols compare by identity. `mapKeys` returns a record even for an array input; `deepMapKeys` does so by default and also supports explicit array preservation. Unknown options and invalid policies throw before mapping callbacks run.
+[`mapKeys`](#mapkeysobject-callback-options) requires a string, symbol, or safe integer result. Duplicate mapped keys use the last encountered value by default. Pass `{ onCollision: 'throw' }` to reject duplicate output keys rather than discard data; `{ onCollision: 'overwrite' }` explicitly selects the default. Numeric results are converted to strings before collision checking (`1` and `'1'` collide); symbols compare by identity. [`mapKeys`](#mapkeysobject-callback-options) returns a record even for an array input; [`deepMapKeys`](#deepmapkeysobject-callback-options) does so by default and also supports explicit array preservation. Unknown options and invalid policies throw before mapping callbacks run.
 
 <!-- prettier-ignore -->
 ```javascript
@@ -2684,7 +2684,7 @@ try {
 }
 ```
 
-Without an initial value, a reducer uses the first visited value (last for `reduceRight`). An empty collection without an initial value throws. An explicitly supplied `undefined` is a valid initial value.
+Without an initial value, a reducer uses the first visited value (last for [`reduceRight`](#reducerightobject-reducer-initialvalue)). An empty collection without an initial value throws. An explicitly supplied `undefined` is a valid initial value.
 
 <!-- prettier-ignore -->
 ```javascript
@@ -2702,11 +2702,11 @@ Objects.reduceRight({ a: 'A', b: 'B' }, (text, value) => text + value, '');     
 
 ### Searching and counting
 
-A found `undefined` value and no match both return `undefined` from value-only searches. Use `findEntry`, `findKey`, `findPath`, or a matching count when that distinction matters. `findEntry` returns the value observed during predicate evaluation, without reading the property again.
+A found `undefined` value and no match both return `undefined` from value-only searches. Use [`findEntry`](#findentryobject-valueorpredicate), [`findKey`](#findkeyobject-valueorpredicate), [`findPath`](#findpathobject-valueorpredicate-options), or a matching count when that distinction matters. [`findEntry`](#findentryobject-valueorpredicate) returns the value observed during predicate evaluation, without reading the property again.
 
-`some`, `every`, and `findEntry` require a matcher argument: explicitly passing `undefined` matches undefined values, but omitting it throws. All use the existing SameValueZero/predicate conventions, callback context, symbol handling, and property snapshot rules. `some({ }, predicate)` is false and `every({ }, predicate)` is true. Short-circuiting stops both callback evaluation and later property-value reads (key enumeration itself still occurs up front).
+[`some`](#someobject-valueorpredicate), [`every`](#everyobject-valueorpredicate), and [`findEntry`](#findentryobject-valueorpredicate) require a matcher argument: explicitly passing `undefined` matches undefined values, but omitting it throws. All use the existing SameValueZero/predicate conventions, callback context, symbol handling, and property snapshot rules. `some({ }, predicate)` is false and `every({ }, predicate)` is true. Short-circuiting stops both callback evaluation and later property-value reads (key enumeration itself still occurs up front).
 
-`count(object)` counts keys without evaluating getters. `count(object, undefined)` still counts values equal to undefined and therefore does read values. The wrapper and standalone imports preserve that distinction. `deepCount` retains its required matcher; use an always-true predicate to count visited property edges, including containers but excluding the root.
+`count(object)` counts keys without evaluating getters. `count(object, undefined)` still counts values equal to undefined and therefore does read values. The wrapper and standalone imports preserve that distinction. [`deepCount`](#deepcountobject-valueorpredicate-options) retains its required matcher; use an always-true predicate to count visited property edges, including containers but excluding the root.
 
 <!-- prettier-ignore -->
 ```javascript
@@ -2738,7 +2738,7 @@ Objects.findPath({ account: { profile: { active: true } } }, true);  // => ['acc
 
 ### Selection, merging, and entry comparisons
 
-`keys` must be an array of literal property keys, not paths. `omit` checks exclusions before reading values: excluded getters are never evaluated, retained getters are read once, and their errors propagate. Reflection can still trigger Proxy traps; omission is not a security sandbox. Merge does not recursively merge nested objects or mutate any source. Entry comparison uses own enumerable properties and SameValueZero, not deep equality. With no additional objects, `intersect` and `except` still return new records.
+`keys` must be an array of literal property keys, not paths. [`omit`](#omitobject-keys) checks exclusions before reading values: excluded getters are never evaluated, retained getters are read once, and their errors propagate. Reflection can still trigger Proxy traps; omission is not a security sandbox. Merge does not recursively merge nested objects or mutate any source. Entry comparison uses own enumerable properties and SameValueZero, not deep equality. With no additional objects, [`intersect`](#intersectobject-others) and [`except`](#exceptobject-others) still return new records.
 
 <!-- prettier-ignore -->
 ```javascript
@@ -2753,7 +2753,7 @@ Objects.except({ a: 1, b: 2 }, { b: 2, c: 3 });                      // => { a: 
 
 ### Removing and replacing matches
 
-Shallow match queries (`count` with a matcher, `some`, `every`, `find`, `findLast`, `findAll`, `findKey`, and `findEntry`) and the shallow `remove`/`replace` families invoke the supplied predicate or replacement callable itself, without reading its `call` property. Null-prototype functions and callbacks with a shadowed `call` member work normally. Callback receivers, arguments, synchronous truthiness, and error propagation follow the existing shallow callback contract. This does not sandbox user code or modified global built-ins.
+Shallow match queries ([`count`](#countobject-valueorpredicate) with a matcher, [`some`](#someobject-valueorpredicate), [`every`](#everyobject-valueorpredicate), [`find`](#findobject-valueorpredicate), [`findLast`](#findlastobject-valueorpredicate), [`findAll`](#findallobject-valueorpredicate), [`findKey`](#findkeyobject-valueorpredicate), and [`findEntry`](#findentryobject-valueorpredicate)) and the shallow [`remove`](#removeobject-valueorpredicate)/[`replace`](#replaceobject-valueorpredicate-replacement) families invoke the supplied predicate or replacement callable itself, without reading its `call` property. Null-prototype functions and callbacks with a shadowed `call` member work normally. Callback receivers, arguments, synchronous truthiness, and error propagation follow the existing shallow callback contract. This does not sandbox user code or modified global built-ins.
 
 <!-- prettier-ignore -->
 ```javascript
@@ -2793,7 +2793,7 @@ values;                                                                  // => {
 
 The order is **pre-order depth-first**: visit a property's value, then its children. The root itself is not passed to the callback. Only arrays and plain records are recursively expanded; Map/Set contents, dates, functions, and custom instances are leaves. At the root, any object can be treated as a collection of its own properties.
 
-Deep query predicates, transformation callbacks and `deepForEach` visitors are invoked as the callable itself, not through its `call` property. They receive `(value, key, parent, path)` with `this` set to the parent; a bound callback retains its bound receiver. Each supplied path is an independent array. Callback results are consumed synchronously, not awaited; a visitor return value does not stop traversal.
+Deep query predicates, transformation callbacks and [`deepForEach`](#deepforeachobject-callback-options) visitors are invoked as the callable itself, not through its `call` property. They receive `(value, key, parent, path)` with `this` set to the parent; a bound callback retains its bound receiver. Each supplied path is an independent array. Callback results are consumed synchronously, not awaited; a visitor return value does not stop traversal.
 
 <!-- prettier-ignore -->
 ```javascript
@@ -2804,7 +2804,7 @@ const shouldDescend = Object.setPrototypeOf(() => true, null);
 Objects.deepCount({ group: { n: 1 } }, matches, { shouldDescend }); // => 1
 ```
 
-Each container is expanded at most once. Shared/circular references are still reported as property edges, but their children are not expanded repeatedly. A shared child's leaf therefore is counted once, not once for each alias. Paths represent the first expansion route. `deepFindLast` inspects this forward traversal and returns its last match; it does not run callbacks in reverse order.
+Each container is expanded at most once. Shared/circular references are still reported as property edges, but their children are not expanded repeatedly. A shared child's leaf therefore is counted once, not once for each alias. Paths represent the first expansion route. [`deepFindLast`](#deepfindlastobject-valueorpredicate-options) inspects this forward traversal and returns its last match; it does not run callbacks in reverse order.
 
 <!-- prettier-ignore -->
 ```javascript
@@ -2835,7 +2835,7 @@ multiply.call = () => 'not the mapper';
 Objects.deepMap({ group: { n: 2 } }, multiply); // => { group: { n: 20 } }
 ```
 
-**Transformation semantics:** `deepMap` calls the mapper before descending. Returning the original container tells the utility to recursively transform that container into a new one. Returning any different value replaces the branch without recursively visiting the replacement. Explicit replacements and non-record leaves are retained as returned. `deepMapKeys` defaults to `{ arrays: 'record' }`: every visited key is mapped, and arrays become records. With `{ arrays: 'preserve' }`, array length, holes and indices are preserved. Structural indices are not passed to the key mapper; their child records are still traversed. Extra enumerable string/symbol properties are mapped, but cannot be renamed to `length` or canonical array indices. These structural conflicts throw even with `onCollision: 'overwrite'`. Key collisions are last-write-wins unless `{ onCollision: 'throw' }` is supplied. This option is accepted only by `mapKeys` and `deepMapKeys`, not other traversal APIs. Deep collisions are checked separately for each output container, after key normalisation. The same key in unrelated child containers is not a collision; shared/cyclic containers are not remapped repeatedly. Collisions on unvisited branches are not inspected. Neither mode mutates the input, but callback side effects are not undone when a collision throws.
+**Transformation semantics:** [`deepMap`](#deepmapobject-callback-options) calls the mapper before descending. Returning the original container tells the utility to recursively transform that container into a new one. Returning any different value replaces the branch without recursively visiting the replacement. Explicit replacements and non-record leaves are retained as returned. [`deepMapKeys`](#deepmapkeysobject-callback-options) defaults to `{ arrays: 'record' }`: every visited key is mapped, and arrays become records. With `{ arrays: 'preserve' }`, array length, holes and indices are preserved. Structural indices are not passed to the key mapper; their child records are still traversed. Extra enumerable string/symbol properties are mapped, but cannot be renamed to `length` or canonical array indices. These structural conflicts throw even with `onCollision: 'overwrite'`. Key collisions are last-write-wins unless `{ onCollision: 'throw' }` is supplied. This option is accepted only by [`mapKeys`](#mapkeysobject-callback-options) and [`deepMapKeys`](#deepmapkeysobject-callback-options), not other traversal APIs. Deep collisions are checked separately for each output container, after key normalisation. The same key in unrelated child containers is not a collision; shared/cyclic containers are not remapped repeatedly. Collisions on unvisited branches are not inspected. Neither mode mutates the input, but callback side effects are not undone when a collision throws.
 
 <!-- prettier-ignore -->
 ```javascript
@@ -2856,20 +2856,20 @@ Objects.deepMapKeys(
 );                                                                               // => { users: [{ firstName: 'Michael' }] }
 ```
 
-`deepFilter` is a **branch-pruning filter**: rejecting a container excludes it and its descendants. To filter leaves while retaining structure, accept containers in the predicate, as above. Retained arrays compact their indices. These operations preserve aliases/cycles among copied containers, but they are not a substitute for `deepClone`: unvisited branches and opaque leaves may still reference the input. With alias-sensitive predicates, the first expansion decides that shared container's contents. **Do not use `deepFilter` as an authorisation or complete redaction boundary**: secrets in an unvisited branch are retained, and an alias accepted in one context may remain accessible through another reference to the same copied container.
+[`deepFilter`](#deepfilterobject-predicate-options) is a **branch-pruning filter**: rejecting a container excludes it and its descendants. To filter leaves while retaining structure, accept containers in the predicate, as above. Retained arrays compact their indices. These operations preserve aliases/cycles among copied containers, but they are not a substitute for [`deepClone`](#deepclonevalue-options): unvisited branches and opaque leaves may still reference the input. With alias-sensitive predicates, the first expansion decides that shared container's contents. **Do not use [`deepFilter`](#deepfilterobject-predicate-options) as an authorisation or complete redaction boundary**: secrets in an unvisited branch are retained, and an alias accepted in one context may remain accessible through another reference to the same copied container.
 
 #### Traversal options
 
-All deep traversal/query/transformation/mutation functions, including `findPath`, accept a final options object:
+All deep traversal/query/transformation/mutation functions, including [`findPath`](#findpathobject-valueorpredicate-options), accept a final options object:
 
 | Option                                    | Default      | Meaning                                                                                    |
 | ----------------------------------------- | ------------ | ------------------------------------------------------------------------------------------ |
 | `maxDepth`                                | `Infinity`   | Maximum visited path length. Root properties have depth 1; 0 visits no properties.         |
 | `shouldDescend(value, key, parent, path)` | Not supplied | Return a falsy value to stop expansion of a container after its property has been visited. |
 
-`deepMapKeys` additionally accepts `onCollision` and `arrays` as described above. Unknown options, invalid depths, and non-function descent callbacks throw. The callback is only evaluated for eligible traversable containers below the depth limit; it does not hide the parent edge. `shouldDescend` also invokes the callable itself without reading its `call` property, with the parent receiver and an independent path array. Its result is tested immediately for truthiness, not awaited. A container not expanded at one path can still be expanded through a later alias. Already-expanded containers are never expanded again.
+[`deepMapKeys`](#deepmapkeysobject-callback-options) additionally accepts `onCollision` and `arrays` as described above. Unknown options, invalid depths, and non-function descent callbacks throw. The callback is only evaluated for eligible traversable containers below the depth limit; it does not hide the parent edge. `shouldDescend` also invokes the callable itself without reading its `call` property, with the parent receiver and an independent path array. Its result is tested immediately for truthiness, not awaited. A container not expanded at one path can still be expanded through a later alias. Already-expanded containers are never expanded again.
 
-At a transformation boundary, an unexpanded container is retained by reference. At `maxDepth: 0`, output records have no properties and mapped arrays preserve their original length/holes. Use `deepClone` when a full supported-data copy is required.
+At a transformation boundary, an unexpanded container is retained by reference. At `maxDepth: 0`, output records have no properties and mapped arrays preserve their original length/holes. Use [`deepClone`](#deepclonevalue-options) when a full supported-data copy is required.
 
 <!-- prettier-ignore -->
 ```javascript
@@ -2923,7 +2923,7 @@ Recognised unsupported objects are not imitated with a fabricated prototype shel
 
 **Error constructor validation:** the exact constructor selected for allocation is checked again immediately before invocation. Changing reflective metadata cannot promote an unverified function or a different native constructor into an Error constructor. An inconsistent classification follows the unsupported policy; reflection errors still propagate. This does not turn cloning into a sandbox for hostile Proxy traps.
 
-**Classification boundary:** inputs must be genuine ordinary records or supported built-ins with intact native prototype chains, except for explicitly supported null-prototype arrays. Slot-backed built-ins are brand-checked before their native state is read: merely inheriting a built-in prototype, or wrapping a supported built-in in a Proxy, does not make the value cloneable and follows the unsupported-value policy. Error-family objects use the portable intrinsic object tag as their brand check; because `Symbol.toStringTag` can spoof that tag, Errors with a custom tag anywhere on their prototype chain are conservatively treated as unsupported rather than guessed to be genuine. Tag descriptors are inspected without invoking their getters. Arbitrarily replacing a non-array built-in's prototype with something that makes it look like a plain record remains outside this contract; for example, turning a Map's prototype into `null` can make it look like a record and lose its Map entries when copied. Cloning is not a validator for deliberately re-prototyped objects.
+**Classification boundary:** inputs must be genuine ordinary records or supported built-ins with intact native prototype chains, except for explicitly supported null-prototype arrays. Slot-backed built-ins are brand-checked before their native state is read: merely inheriting a built-in prototype, or wrapping a slot-backed built-in in a Proxy, does not make the value cloneable and follows the unsupported-value policy. Arrays use `Array.isArray`, which also recognises proxies of arrays; their property/prototype traps remain observable. Proxies around `Boolean.prototype`, `Number.prototype` or `String.prototype` appear as plain records and follow record copying rather than boxed-value cloning. Error-family objects use the portable intrinsic object tag as their brand check; because `Symbol.toStringTag` can spoof that tag, Errors with a custom tag anywhere on their prototype chain are conservatively treated as unsupported rather than guessed to be genuine. Tag descriptors are inspected without invoking their getters. Arbitrarily replacing a non-array built-in's prototype with something that makes it look like a plain record remains outside this contract; for example, turning a Map's prototype into `null` can make it look like a record and lose its Map entries when copied. Cloning is not a validator for deliberately re-prototyped objects. Native-state copying also requires the relevant native constructors and prototype accessors to remain intact. Removing an optional feature does not prevent unrelated operations from loading, but deleting a native accessor while retaining values that depend on it can make those values impossible to identify or copy faithfully.
 
 The optional setting is `{ unsupported: 'reference' | 'throw' }`; `'reference'` is the default. Unknown options or policy values throw. Strict shallow cloning checks the object being cloned, not every deliberately shared child. Strict deep cloning checks all traversed descriptor values and Map/Set entries. Accessor functions and prototypes are still references by definition.
 
@@ -2971,7 +2971,7 @@ copied.set.has(copied.key);                                  // => true
 
 ### Deep entry search
 
-`deepFindEntry(object, valueOrPredicate, options?)` returns `[pathSegments, observedValue]` or `undefined`. It uses the same depth-first, root-excluding, own-property traversal, `maxDepth` and `shouldDescend` options as `deepFind`. Path segments are strings/symbols. The returned path is independent of callback path arrays.
+[`deepFindEntry(object, valueOrPredicate, options?)`](#deepfindentryobject-valueorpredicate-options) returns `[pathSegments, observedValue]` or `undefined`. It uses the same depth-first, root-excluding, own-property traversal, `maxDepth` and `shouldDescend` options as [`deepFind`](#deepfindobject-valueorpredicate-options). Path segments are strings/symbols. The returned path is independent of callback path arrays.
 
 <!-- prettier-ignore -->
 ```javascript
@@ -2980,18 +2980,18 @@ const errors = { account: { email: 'Email is required' } };
 Objects.deepFindEntry(errors, value => typeof value === 'string');   // => [['account', 'email'], 'Email is required']
 ```
 
-Both the path and value are captured at the match; a getter is not read again. A matched undefined value returns `[path, undefined]`, distinct from no match. Traversal stops immediately, without reading later properties. Prefer this to `findPath` followed by `get` when values may change between reads.
+Both the path and value are captured at the match; a getter is not read again. A matched undefined value returns `[path, undefined]`, distinct from no match. Traversal stops immediately, without reading later properties. Prefer this to [`findPath`](#findpathobject-valueorpredicate-options) followed by [`get`](#getobject-path-defaultvalue) when values may change between reads.
 
 ## Wrapper behaviour
 
-`Objects(value)` and `new Objects(value)` create fresh independent wrappers. Ordinary factory calls ignore a supplied receiver, including an existing wrapper; they never reinitialise that receiver. Constructor calls retain the requested construction prototype. All 60 utilities are available as chain methods.
+[`Objects(value)`](#objectsvalue) and [`new Objects(value)`](#new-objectsvalue) create fresh independent wrappers. Ordinary factory calls ignore a supplied receiver, including an existing wrapper; they never reinitialise that receiver. Constructor calls retain the requested construction prototype. All 60 utilities are available as chain methods.
 
-Every fluent operation returns a **new wrapper**. Transformations and queries consume the current value, then advance the new wrapper to their result. The earlier wrapper's bookkeeping remains unchanged. Mutation methods keep the object as the current chain value, allowing further operations on it. They still expose their standalone return through `result()`.
+Every fluent operation returns a **new wrapper**. Transformations and queries consume the current value, then advance the new wrapper to their result. The earlier wrapper's bookkeeping remains unchanged. Mutation methods keep the object as the current chain value, allowing further operations on it. They still expose their standalone return through [`result()`](#wrapperresult).
 
-- `unwrap()` returns the **current pipeline value**.
-- `result()` returns the **last operation's return value**, which can be an old value or array of removed values after a mutation.
+- [`unwrap()`](#wrapperunwrap) returns the **current pipeline value**.
+- [`result()`](#wrapperresult) returns the **last operation's return value**, which can be an old value or array of removed values after a mutation.
 
-On a new root wrapper, both methods return the initial input. `forEach` and `deepForEach` return their input and therefore preserve the pipeline. There is no global/shared wrapper instance. Persistent wrappers do not clone their underlying data: explicit mutators can still change objects shared by earlier wrappers.
+On a new root wrapper, both methods return the initial input. [`forEach`](#foreachobject-callback) and [`deepForEach`](#deepforeachobject-callback-options) return their input and therefore preserve the pipeline. There is no global/shared wrapper instance. Persistent wrappers do not clone their underlying data: explicit mutators can still change objects shared by earlier wrappers.
 
 <!-- prettier-ignore -->
 ```javascript
@@ -3030,6 +3030,8 @@ const lengths = Objects({ first: 'abc', second: 'hello' })
 
 Known literal keys and readonly path tuples carry value types, including optional/null parents and symbol/numeric keys. Ordinary path reads include `undefined` unless a default excludes it. An empty tuple returns the original root type. Dynamic paths and dotted/bracket string paths deliberately return `unknown`; use a segment tuple for precise nested inference. This avoids pretending that a dynamic string is a validated object schema.
 
+Immutable writes through array or dictionary entries account for missing intermediate containers: a newly created child contains only the requested path, so other fields require narrowing before use. Guaranteed required record fields and tuple slots retain their known siblings. Named or symbol array-property edits can return `unknown`, because such keys can replace native methods or the iterator. Numeric index edits retain array element inference. Numeric key aliases require their canonical spelling: `'1'` can address numeric key `1`, while `'01'`, `'-0'` and `'1e0'` remain literal string keys. Updaters are called without a receiver; bind a function that requires `this` before passing it.
+
 ```typescript
 import Objects from 'go-objects';
 const settings: { profile?: { theme: string | null } } = {};
@@ -3044,15 +3046,15 @@ const previous: number | undefined = chain.result();
 const hasRetries: boolean = chain.has('retries').unwrap();
 ```
 
-`pick`/`omit` infer selected/excluded keys for ordinary records; dynamic key lists produce partial shapes. `filter` produces partial records (or arrays), not a false promise that every key remains. `map` preserves ordinary record keys while changing their value types. `reduce` infers its accumulator. Key renaming produces a partial output-key record because not every possible callback result must be used. Deep callbacks and transformations expose unknown values rather than claiming to preserve a graph's schema.
+[`pick`](#pickobject-keys)/[`omit`](#omitobject-keys) infer selected/excluded keys for ordinary records; dynamic key lists produce partial shapes. [`filter`](#filterobject-predicate) produces partial records (or arrays), not a false promise that every key remains. [`map`](#mapobject-callback) preserves ordinary record keys while changing their value types. [`reduce`](#reduceobject-reducer-initialvalue) infers its accumulator. Key renaming produces a partial output-key record because not every possible callback result must be used. Deep callbacks and transformations expose unknown values rather than claiming to preserve a graph's schema.
 
-Known-path writes must be type-compatible; a single `setEach` replacement must fit all statically known paths. Dynamic writes cannot establish a schema. Type declarations cannot prove ownership, enumerability, sparse-array population, or side effects from getters/callbacks. Precise collection inference is intended for ordinary data records, not custom prototypes, exotic array properties, or adversarial mutation. `hasKey`/`hasProp` accept unknown keys and return false for invalid key types as at runtime. Quantifiers do not act as object-shape type guards.
+Known-path writes must be type-compatible; a single [`setEach`](#seteachobject-paths-value) replacement must fit all statically known paths. Dynamic writes cannot establish a schema. Type declarations cannot prove ownership, enumerability, sparse-array population, or side effects from getters/callbacks. Precise collection inference is intended for ordinary data records, not custom prototypes, exotic array properties, or adversarial mutation. [`hasKey`](#haskeyobject-key)/[`hasProp`](#haspropobject-key) accept unknown keys and return false for invalid key types as at runtime. Quantifiers do not act as object-shape type guards.
 
 Fluent types track the current value and the last operation result separately. Query methods advance the chain to their query result: object-only transformations cannot follow a boolean query. Earlier wrappers retain their original value/result types because fluent calls return new wrappers. Safe operations on union-valued object collections are supported without requiring the wrapper to contain only one union alternative. This protects pipeline bookkeeping, not shared input data from explicit mutators.
 
 ### Safer inference and mutation boundaries
 
-Fixed key tuples give precise `pick`/`omit` results for declared properties; dynamic lists, union-valued tuple slots and optional slots describe possible rather than guaranteed keys. Selecting a known key does not establish that an indexed entry exists: `pick` keeps array elements and dictionary entries optional, including numeric, symbol and template-literal index signatures. Explicit required properties and required fixed-tuple positions retain their types. For example, `pick([] as number[], [0])` returns a record typed as `{ "0"?: number }`, not a guaranteed element. Optional or variable-length merge sources preserve possible earlier values. Predicates declared as type guards narrow `find`, `findLast`, `findAll`, `filter`, `findEntry`, deep search results and their wrapper forms. `hasProp`/`hasKey` return plain booleans. An own/enumerable-property failure cannot safely exclude a structural type: its property may be inherited or non-enumerable. After checking ownership, use an explicit object/key/value check when narrowing an unknown input; existing callers that relied on the old type predicates need this additional check.
+Fixed key tuples give precise [`pick`](#pickobject-keys)/[`omit`](#omitobject-keys) results for declared properties; dynamic lists, union-valued tuple slots and optional slots describe possible rather than guaranteed keys. Selecting a known key does not establish that an indexed entry exists: [`pick`](#pickobject-keys) keeps array elements and dictionary entries optional, including numeric, symbol and template-literal index signatures. Explicit required properties and required fixed-tuple positions retain their types. For example, `pick([] as number[], [0])` returns a record typed as `{ "0"?: number }`, not a guaranteed element. Optional or variable-length merge sources preserve possible earlier values. Predicates declared as type guards narrow [`find`](#findobject-valueorpredicate), [`findLast`](#findlastobject-valueorpredicate), [`findAll`](#findallobject-valueorpredicate), [`filter`](#filterobject-predicate), [`findEntry`](#findentryobject-valueorpredicate), deep search results and their wrapper forms. [`hasProp`](#haspropobject-key)/[`hasKey`](#haskeyobject-key) return plain booleans. An own/enumerable-property failure cannot safely exclude a structural type: its property may be inherited or non-enumerable. After checking ownership, use an explicit object/key/value check when narrowing an unknown input; existing callers that relied on the old type predicates need this additional check.
 
 ```typescript
 import Objects from 'go-objects';
@@ -3072,7 +3074,7 @@ const changedAge: string = next.age;
 const originalAge: number = profile.age;
 ```
 
-Mutable writes must fit every statically possible destination. For a known schema, use a literal key or a segment tuple for `set`/`update`; dynamic or parsed path strings do not bypass type checking. Broad match-based replacements must fit all potentially matched property types; type guards and literal matchers can narrow those destinations. Required schema properties cannot be deleted by typed mutable calls: a non-literal tuple segment is checked against every property it could address, including declared fields alongside index signatures. Safe deletion from optional fields and dictionaries remains available. Arbitrary deep mutation requires deliberately dynamic data. Prefer immutable helpers for schema changes. They infer literal keys and finite key unions, but conservatively return `unknown` at an open-ended segment (including template-literal key patterns) rather than claiming that all possible keys changed.
+Mutable writes must fit every statically possible destination. For a known schema, use a literal key or a segment tuple for [`set`](#setobject-path-value)/[`update`](#updateobject-path-updater); dynamic or parsed path strings do not bypass type checking. Broad match-based replacements must fit all potentially matched property types; type guards and literal matchers can narrow those destinations. Required schema properties cannot be deleted by typed mutable calls: a non-literal tuple segment is checked against every property it could address, including declared fields alongside index signatures. Safe deletion from optional fields and dictionaries remains available. Arbitrary deep mutation requires deliberately dynamic data. Prefer immutable helpers for schema changes. They infer literal keys and finite key unions, but conservatively return `unknown` at an open-ended segment (including template-literal key patterns) rather than claiming that all possible keys changed.
 
 Mutable optional-property writes follow the consumer's `exactOptionalPropertyTypes` setting: with it enabled, `{ count?: number }` does not permit a present `undefined`; `{ count?: number | undefined }` does. Write/replacement compatibility and required-property deletion checks account for every possible union branch, not just common keys.
 

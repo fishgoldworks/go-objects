@@ -1,10 +1,12 @@
 'use strict';
+
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const O = require('..');
 const readonly = () =>
   Object.defineProperty({}, 'x', { value: 1, writable: false, configurable: true, enumerable: true });
+
 for (const method of [
   'set',
   'replace',
@@ -16,19 +18,23 @@ for (const method of [
 ])
   test(method + ' respects non-writable but configurable properties', () => {
     const obj = readonly();
+
     assert.throws(() => O[method](obj, method === 'set' ? 'x' : 1, 2), TypeError);
     assert.equal(obj.x, 1);
   });
 test('set cannot create descendants through a non-writable undefined property', () => {
   const obj = Object.defineProperty({}, 'x', { value: undefined, writable: false, configurable: true });
+
   assert.throws(() => O.set(obj, 'x.y', 1), TypeError);
   assert.equal(obj.x, undefined);
 });
 for (const C of [Error, TypeError, RangeError, EvalError, ReferenceError, SyntaxError, URIError, AggregateError])
   test('clones have real ' + C.name + ' internal branding', () => {
     const error = C === AggregateError ? new C([new Error('cause')], 'many') : new C('message');
+
     for (const method of ['clone', 'deepClone']) {
       const copy = O[method](error);
+
       assert.equal(Object.prototype.toString.call(copy), '[object Error]');
       assert.equal(copy instanceof C, true);
       assert.equal(copy.message, error.message);
@@ -39,9 +45,11 @@ test('deep clones preserve identity through symbol and non-enumerable references
   const s = Symbol(),
     shared = {};
   const obj = { a: shared };
+
   Object.defineProperty(obj, 'hidden', { value: shared });
   obj[s] = obj;
   const copy = O.deepClone(obj);
+
   assert.equal(copy.a, copy.hidden);
   assert.equal(copy[s], copy);
 });
@@ -53,6 +61,7 @@ test('cloning ignores overridden builtin methods and getters', () => {
     regex: /test/gi,
     view: new Uint8Array([1, 2])
   };
+
   Object.defineProperty(obj.date, 'getTime', {
     get() {
       throw new Error('getter');
@@ -71,10 +80,13 @@ test('cloning ignores overridden builtin methods and getters', () => {
   obj.map[Symbol.iterator] = () => {
     throw new Error('iterator');
   };
+
   obj.set[Symbol.iterator] = () => {
     throw new Error('iterator');
   };
+
   const copy = O.deepClone(obj);
+
   assert.equal(Map.prototype.get.call(copy.map, 1).n, 2);
   assert.ok(Set.prototype.has.call(copy.set, 3));
   assert.equal(Date.prototype.getTime.call(copy.date), 8);
@@ -92,8 +104,10 @@ test('cross-realm built-ins are copied without relying on instanceof', () => {
   const values = vm.runInNewContext(
     '[new Set([1]),new Map([[1,2]]),new Date(3),/x/gi,new Number(4),new String("s"),new Boolean(true),Object(1n),Object(Symbol.for("s")),new DataView(new ArrayBuffer(4)),new TypeError("bad")]'
   );
+
   for (const v of values) {
     const copy = O.deepClone(v);
+
     assert.notEqual(copy, v);
     assert.equal(Object.prototype.toString.call(copy), Object.prototype.toString.call(v));
   }
@@ -101,6 +115,7 @@ test('cross-realm built-ins are copied without relying on instanceof', () => {
 test('ordinary objects can safely contain every prototype-sensitive key', () => {
   const data = JSON.parse('{"__proto__":{"n":1},"constructor":{"prototype":{"n":2}},"prototype":3}');
   const copy = O.deepClone(data);
+
   assert.equal(Object.hasOwn(copy, '__proto__'), true);
   assert.equal(Object.getPrototypeOf(copy), Object.prototype);
   assert.notEqual(copy.__proto__, data.__proto__);
@@ -112,6 +127,7 @@ test('ordinary objects can safely contain every prototype-sensitive key', () => 
 test('traversal uses own enumerable symbols and skips inherited/non-enumerable values', () => {
   const s = Symbol();
   const obj = Object.assign(Object.create({ inherited: 1 }), { [s]: { n: 1 } });
+
   Object.defineProperty(obj, 'hidden', { value: 1 });
   assert.equal(O.deepCount(obj, 1), 1);
   assert.deepEqual(O.findPath(obj, 1), [s, 'n']);
@@ -123,8 +139,10 @@ test('traversal uses own enumerable symbols and skips inherited/non-enumerable v
 test('transforms preserve null-prototype roots and nested dictionaries', () => {
   const dict = Object.assign(Object.create(null), { x: 1 }),
     root = Object.assign(Object.create(null), { dict });
+
   for (const fn of ['deepMap', 'deepMapKeys', 'deepFilter']) {
     const result = O[fn](root, fn === 'deepMapKeys' ? (v, k) => k : fn === 'deepFilter' ? () => true : (v) => v);
+
     assert.equal(Object.getPrototypeOf(result), null);
     assert.equal(Object.getPrototypeOf(result.dict), null);
   }
@@ -155,6 +173,7 @@ test('empty objects, undefined matches and NaN behave consistently', () => {
 test('deep last-match mutations select the final pre-order match including descendants', () => {
   const child = { x: 1 },
     obj = { a: child };
+
   assert.equal(
     O.deepRemoveLast(obj, () => true),
     1
@@ -164,9 +183,11 @@ test('deep last-match mutations select the final pre-order match including desce
 });
 test('deep shouldDescend paths and predicate paths are isolated', () => {
   const paths = [];
+
   O.deepForEach({ a: { b: 1 } }, (v, k, p, path) => path.push('changed'), {
     shouldDescend: (v, k, p, path) => {
       paths.push(path);
+
       return true;
     }
   });
@@ -175,6 +196,7 @@ test('deep shouldDescend paths and predicate paths are isolated', () => {
 test('deep boundary branches are retained by reference', () => {
   const child = { x: 1 };
   const copy = O.deepMap({ child }, (v) => v, { maxDepth: 1 });
+
   assert.equal(copy.child, child);
   assert.deepEqual(
     O.deepMapKeys({ child }, (v, k) => k, { maxDepth: 0 }),
@@ -190,15 +212,18 @@ test('iteration snapshots keys but does not read deleted properties from prototy
   const proto = {
     get b() {
       inheritedReads++;
+
       return 99;
     }
   };
   const obj = Object.create(proto);
+
   Object.defineProperties(obj, {
     a: { value: 1, enumerable: true, configurable: true },
     b: { value: 2, enumerable: true, configurable: true }
   });
   const seen = [];
+
   O.forEach(obj, (v, k) => {
     seen.push(k);
     delete obj.b;
@@ -213,15 +238,18 @@ test('key predicates tolerate invalid keys without invoking coercion hooks', () 
       throw new Error('coercion');
     }
   };
+
   assert.equal(O.hasKey({ a: 1 }, invalid), false);
   assert.equal(O.hasProp({ a: 1 }, invalid), false);
   assert.throws(() => O.pick({}, [invalid]), TypeError);
 });
 test('mutations do not change non-configurable properties and propagate callback errors', () => {
   const obj = Object.defineProperty({}, 'a', { value: 1, enumerable: true });
+
   for (const method of ['remove', 'removeLast', 'removeAll', 'deepRemove', 'deepRemoveLast', 'deepRemoveAll'])
     assert.throws(() => O[method](obj, 1), TypeError);
   const error = new Error('sentinel');
+
   for (const name of ['deepForEach', 'deepMap', 'deepMapKeys', 'deepFilter', 'deepFind', 'deepReplaceAll'])
     assert.throws(
       () =>
@@ -238,6 +266,7 @@ test('mutations do not change non-configurable properties and propagate callback
 test('native Error stacks retain the original call site', () => {
   for (const error of [new Error('source'), vm.runInNewContext('new TypeError("cross realm")')]) {
     const copy = O.deepClone(error);
+
     assert.equal(copy.stack, error.stack);
   }
 });
@@ -246,10 +275,13 @@ test('user-defined Error stack accessors are retained without invocation', () =>
   const error = new Error('source');
   const get = () => {
     calls++;
+
     return 'custom';
   };
+
   Object.defineProperty(error, 'stack', { get, configurable: true });
   const copy = O.deepClone(error);
+
   assert.equal(calls, 0);
   assert.equal(Object.getOwnPropertyDescriptor(copy, 'stack').get, get);
 });
@@ -259,13 +291,16 @@ for (const method of ['values', 'entries', 'hasValue'])
     const obj = Object.create({
       get b() {
         inheritedReads++;
+
         return 99;
       }
     });
+
     Object.defineProperties(obj, {
       a: {
         get() {
           delete obj.b;
+
           return 1;
         },
         enumerable: true
@@ -273,6 +308,7 @@ for (const method of ['values', 'entries', 'hasValue'])
       b: { value: 2, enumerable: true, configurable: true }
     });
     const result = O[method](obj, 99);
+
     assert.equal(inheritedReads, 0);
     if (method === 'values') assert.deepEqual(result, [1]);
     else if (method === 'entries') assert.deepEqual(result, [['a', 1]]);
@@ -282,6 +318,7 @@ test('cloned frozen Errors remain frozen after native stack materialization', ()
   for (const method of ['clone', 'deepClone']) {
     const input = Object.freeze(new Error('frozen')),
       copy = O[method](input);
+
     assert.equal(copy.stack, input.stack);
     assert.equal(Object.isFrozen(copy), true);
   }
@@ -289,11 +326,14 @@ test('cloned frozen Errors remain frozen after native stack materialization', ()
 test('custom Error stack formatting failures propagate unchanged', () => {
   const previous = Error.prepareStackTrace;
   const expected = new Error('formatter failed');
+
   try {
     const source = new Error('source');
+
     Error.prepareStackTrace = () => {
       throw expected;
     };
+
     assert.throws(
       () => O.deepClone(source),
       (error) => error === expected

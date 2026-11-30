@@ -1,12 +1,15 @@
 'use strict';
+
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const O = require('..');
 
 function withAlteredPrototype(value, nativePrototype, Native) {
   const prototype = Object.create(nativePrototype);
+
   Object.defineProperty(prototype, 'constructor', { value: Native, configurable: true, writable: true });
   Object.setPrototypeOf(value, prototype);
+
   return { value, prototype };
 }
 
@@ -25,6 +28,7 @@ const alteredBuiltins = [
   ['Uint8Array', () => withAlteredPrototype(new Uint8Array([1, 2]), Uint8Array.prototype, Uint8Array)],
   ['Error', () => withAlteredPrototype(new Error('x'), Error.prototype, Error)]
 ];
+
 if (typeof Buffer !== 'undefined')
   alteredBuiltins.push(['Buffer', () => withAlteredPrototype(Buffer.from([1, 2]), Buffer.prototype, Buffer)]);
 
@@ -33,6 +37,7 @@ for (const method of ['clone', 'deepClone']) {
     for (const [name, make] of alteredBuiltins) {
       const { value, prototype } = make();
       const result = O[method](value);
+
       assert.equal(result, value, `${name} should remain an opaque reference`);
       assert.equal(Object.getPrototypeOf(result), prototype, `${name} prototype should not be silently replaced`);
       assert.throws(() => O[method](value, { unsupported: 'throw' }), TypeError, `${name} strict policy`);
@@ -60,6 +65,7 @@ test('consumer self-reference does not expose implementation modules', () => {
     ],
     { cwd: path.resolve(__dirname, '../package'), encoding: 'utf8' }
   );
+
   assert.equal(result.status, 0, result.stderr);
 });
 
@@ -72,6 +78,7 @@ for (const method of ['clone', 'deepClone']) {
           return ++reads <= 3 ? Error.prototype : TypeError.prototype;
         }
       });
+
       if (policy === 'reference') assert.equal(O[method](source), source);
       else assert.throws(() => O[method](source, { unsupported: policy }), TypeError);
     }

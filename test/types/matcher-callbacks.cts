@@ -5,6 +5,7 @@ const objects: Record<string, object> = { a: { n: 1 } };
 const needle = { call: 1, apply: 'data', bind: true };
 const tooNarrow = (value: number) => value.toFixed();
 const replacement = (value: unknown) => String(value);
+
 // @ts-expect-error Functions are callbacks, never identity literals; number cannot handle unknown values.
 O.some(bag, tooNarrow);
 O.some(bag, needle);
@@ -248,16 +249,20 @@ O(bag).deepReplaceAll(needle, replacement);
 // @ts-expect-error Broad object-valued collections must not admit incompatible callbacks either.
 O.find(objects, tooNarrow);
 const objectLiteral: object = needle;
+
 O.deepFind(bag, objectLiteral);
 O.find(bag, objectLiteral);
 const mixed: string | typeof needle = Math.random() ? 'text' : needle;
+
 O.deepFind(bag, mixed);
 O.find(bag, mixed);
 const narrowed: string | undefined = O.deepFind(bag, (value): value is string => typeof value === 'string');
 const chainNarrowed: string | undefined = O(bag)
   .deepFind((value): value is string => typeof value === 'string')
   .unwrap();
+
 O.deepFind({ a: 'text' }, (value) => {
   const check: unknown = value;
+
   return check === 'text';
 });

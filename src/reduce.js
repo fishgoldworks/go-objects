@@ -23,6 +23,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.reduce(input, (text, n) => text + n, '');  // => '121'
- * @see https://github.com/koyote130708/go-objects/blob/main/docs/API.md#reduceobject-reducer-initialvalue
+ * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#reduceobject-reducer-initialvalue
  */
 module.exports = require('./internal/collection').reduce;

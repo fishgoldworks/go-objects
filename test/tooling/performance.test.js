@@ -1,15 +1,17 @@
 'use strict';
+
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const root = path.resolve(__dirname, '..');
-const script = path.join(__dirname, 'benchmark-compare.js');
+const root = path.resolve(__dirname, '../..');
+const script = path.join(__dirname, '../../scripts/benchmark-compare.js');
 
 function compare(filter, samples = '3', sampleMs = '1') {
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'go-objects-performance-test-'));
+
   try {
     const output = path.join(temporary, 'report.json');
     const child = spawnSync(process.execPath, [script, root, root, output], {
@@ -19,8 +21,10 @@ function compare(filter, samples = '3', sampleMs = '1') {
       timeout: 30000,
       maxBuffer: 1024 * 1024
     });
+
     assert.ifError(child.error);
     assert.equal(child.signal, null);
+
     return {
       status: child.status,
       stderr: child.stderr,
@@ -33,6 +37,7 @@ function compare(filter, samples = '3', sampleMs = '1') {
 
 test('benchmark comparison rejects a filter that selects no workloads', () => {
   const result = compare('^no-such-workload$');
+
   assert.notEqual(result.status, 0, 'An empty benchmark cannot report success');
   assert.match(result.stderr, /No benchmark workloads match/);
   assert.equal(result.report, undefined);
@@ -40,17 +45,21 @@ test('benchmark comparison rejects a filter that selects no workloads', () => {
 
 test('benchmark comparison reports every selected sample with positive calibrated iterations', () => {
   const result = compare('^get/simple-string$');
+
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.report.results.length, 1);
   const row = result.report.results[0];
+
   assert.equal(row.name, 'get/simple-string');
   for (const side of ['baseline', 'candidate']) {
     assert.ok(Number.isSafeInteger(row[side + 'Iterations']) && row[side + 'Iterations'] > 0);
     assert.equal(row[side + 'SamplesUs'].length, 3);
     assert.ok(row[side + 'SamplesUs'].every((sample) => Number.isFinite(sample) && sample > 0));
     const sorted = row[side + 'SamplesUs'].slice().sort((a, b) => a - b);
+
     assert.equal(row[side + 'Us'], sorted[1]);
   }
+
   assert.equal(row.speedup, row.baselineUs / row.candidateUs);
 });
 
@@ -63,6 +72,7 @@ for (const [label, filter, samples, duration] of [
 ]) {
   test('benchmark comparison rejects ' + label, () => {
     const result = compare(filter, samples, duration);
+
     assert.notEqual(result.status, 0);
     assert.equal(result.report, undefined);
   });
@@ -70,6 +80,7 @@ for (const [label, filter, samples, duration] of [
 
 test('benchmark comparison identifies the exact selected roots in its report', () => {
   const result = compare('^get/simple-string$');
+
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.report.baselineRoot, root);
   assert.equal(result.report.candidateRoot, root);
@@ -78,8 +89,10 @@ test('benchmark comparison identifies the exact selected roots in its report', (
 for (const extension of ['js', 'json'])
   test('benchmark roots resolve as directories even when adjacent ' + extension + ' files exist', () => {
     const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'go-objects-benchmark-roots-'));
+
     try {
       const roots = ['before', 'after'].map((name) => path.join(temporary, name));
+
       for (const directory of roots) {
         fs.mkdirSync(directory);
         fs.writeFileSync(
@@ -94,6 +107,7 @@ for (const extension of ['js', 'json'])
             : JSON.stringify({ wrongRoot: true })
         );
       }
+
       const output = path.join(temporary, 'report.json');
       const child = spawnSync(process.execPath, [script, ...roots, output], {
         env: { ...process.env, BENCH_FILTER: '^get/simple-string$', BENCH_SAMPLES: '3', BENCH_MS: '1' },
@@ -101,10 +115,12 @@ for (const extension of ['js', 'json'])
         timeout: 30000,
         maxBuffer: 1024 * 1024
       });
+
       assert.ifError(child.error);
       assert.equal(child.signal, null);
       assert.equal(child.status, 0, child.stderr);
       const result = JSON.parse(fs.readFileSync(output, 'utf8'));
+
       assert.equal(result.results.length, 1);
       assert.equal(result.baselineRoot, roots[0]);
       assert.equal(result.candidateRoot, roots[1]);

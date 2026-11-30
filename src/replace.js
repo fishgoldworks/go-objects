@@ -27,6 +27,6 @@
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.replace(input, 1, 7);  // => 1
  * input;                         // => { a: 7, b: 2, c: 1 }
- * @see https://github.com/koyote130708/go-objects/blob/main/docs/API.md#replaceobject-valueorpredicate-replacement
+ * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replaceobject-valueorpredicate-replacement
  */
 module.exports = require('./internal/collection').replace;

@@ -19,6 +19,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.forEach(input, () => undefined);   // => { a: 1, b: 2, c: 1 }
- * @see https://github.com/koyote130708/go-objects/blob/main/docs/API.md#foreachobject-callback
+ * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#foreachobject-callback
  */
 module.exports = require('./internal/collection').forEach;

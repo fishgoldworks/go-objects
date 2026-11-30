@@ -1,4 +1,5 @@
 'use strict';
+
 const api = {
   unsetImmutable: require('./unsetImmutable'),
   updateImmutable: require('./updateImmutable'),
@@ -86,14 +87,18 @@ const mutations = new Set([
  * mutators still share and change the underlying input data.
  * @param value The initial pipeline value, retained by reference.
  * @returns A fresh wrapper whose current value and last result equal the input.
- * @see https://github.com/koyote130708/go-objects/blob/main/docs/API.md#objectsvalue
+ * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#objectsvalue
  */
 function ObjectWrapper(value) {
   // Factory calls ignore their receiver; only actual construction initializes it.
-  if (!new.target) return new ObjectWrapper(value);
+  if (!new.target) {
+    return new ObjectWrapper(value);
+  }
+
   this._value = value;
   this._result = value;
 }
+
 Object.defineProperties(ObjectWrapper.prototype, {
   unwrap: {
     value: function () {
@@ -113,9 +118,12 @@ for (const [name, fn] of Object.entries(api)) {
       const result = fn(this._value, ...args);
       // Persist chain bookkeeping; explicit mutators still share the input data.
       const next = new ObjectWrapper(mutations.has(name) ? this._value : result);
+
       next._result = result;
+
       return next;
     }
   });
 }
+
 module.exports = ObjectWrapper;

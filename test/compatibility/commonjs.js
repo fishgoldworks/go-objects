@@ -1,6 +1,8 @@
 'use strict';
+
 const assert = require('assert');
 const O = require('go-objects');
+
 require('./contracts')(O);
 for (const name of Object.keys(O))
   for (const suffix of [name, 'src/' + name, 'src/' + name + '.js'])

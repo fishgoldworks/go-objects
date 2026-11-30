@@ -1,4 +1,5 @@
 'use strict';
+
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
@@ -26,6 +27,7 @@ for (const method of ['clone', 'deepClone']) {
         `,
           context
         );
+
         for (const input of inputs) {
           assert.equal(O[method](input), input);
           assert.throws(() => O[method](input, { unsupported: 'throw' }), TypeError);
@@ -34,9 +36,11 @@ for (const method of ['clone', 'deepClone']) {
       });
     }
   }
+
   test(method + ' still clones ordinary foreign native Error state', () => {
     const source = vm.runInNewContext('Object.freeze(new TypeError("source", { cause: { value: 1 } }))');
     const result = O[method](source, { unsupported: 'throw' });
+
     assert.notEqual(result, source);
     assert.equal(Object.prototype.toString.call(result), '[object Error]');
     assert.equal(result.message, 'source');
@@ -62,6 +66,7 @@ for (const method of ['clone', 'deepClone']) {
     // deliberate reflected cycles. Exercise the browser/optional-Buffer path.
     const filename = path.resolve(__dirname, '../src/internal/clone.js');
     const output = { exports: {} };
+
     vm.runInNewContext(
       fs.readFileSync(filename, 'utf8'),
       {

@@ -16,6 +16,6 @@
  * @example
  * const input = Object.defineProperty({}, 'hidden', { value: 1 });
  * Objects.hasProp(input, 'hidden');  // => true
- * @see https://github.com/koyote130708/go-objects/blob/main/docs/API.md#haspropobject-key
+ * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#haspropobject-key
  */
 module.exports = require('./internal/collection').hasProp;

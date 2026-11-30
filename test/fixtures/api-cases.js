@@ -1,4 +1,5 @@
 'use strict';
+
 // Handwritten contract examples. Expected results never call another go-objects utility.
 const shallow = () => ({ a: 1, b: 2, c: 1 });
 const nested = () => ({ a: { n: 1 }, b: 2 });
@@ -90,4 +91,5 @@ const cases = {
   deepReplaceLast: () => [nested(), [(v) => typeof v === 'number', 7], 2, { a: { n: 1 }, b: 7 }],
   deepReplaceAll: () => [nested(), [(v) => typeof v === 'number', 7], [1, 2], { a: { n: 7 }, b: 7 }]
 };
+
 module.exports = { cases, mutations };

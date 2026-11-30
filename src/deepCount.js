@@ -22,6 +22,6 @@
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepCount(input, () => true);  // => 3
- * @see https://github.com/koyote130708/go-objects/blob/main/docs/API.md#deepcountobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepcountobject-valueorpredicate-options
  */
 module.exports = require('./internal/deep').deepCount;
