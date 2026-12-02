@@ -8,6 +8,7 @@ function bundleNotice(root, metadata) {
   const notices = ['LICENSE.md', 'LICENSE', 'THIRD_PARTY_NOTICES']
     .filter((file) => fs.existsSync(path.join(root, file)))
     .map((file) => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n').trim());
+
   return `/*! ${metadata.name} v${metadata.version} | ${metadata.license}\n\n${notices.join('\n\n')}\n*/`;
 }
 
