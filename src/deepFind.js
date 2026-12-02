@@ -22,6 +22,6 @@
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFind(input, 1);    // => 1
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindobject-valueorpredicate-options
  */
 module.exports = require('./internal/deep').deepFind;

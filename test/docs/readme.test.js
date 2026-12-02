@@ -8,7 +8,7 @@ const assert = require('node:assert/strict'),
 const root = path.resolve(__dirname, '../..');
 const api = require('../..');
 
-for (const file of ['README.md', 'docs/API.md', 'docs/MIGRATION.md']) {
+for (const file of ['README.md', 'docs/API.md', 'docs/migration.md']) {
   const source = fs.readFileSync(path.join(root, file), 'utf8');
 
   for (const [index, match] of [...source.matchAll(/\x60\x60\x60javascript\n([\s\S]*?)\x60\x60\x60/g)].entries()) {

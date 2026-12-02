@@ -485,7 +485,7 @@ type CollectionThis<T, R> = [T] extends [object] ? Wrapper<T, R> : never;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.clone(input);          // => { a: { n: 1 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#clonevalue-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#clonevalue-options
  */
 export function clone<T>(value: T, options?: CloneOptions): T;
 
@@ -508,7 +508,7 @@ export function clone<T>(value: T, options?: CloneOptions): T;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepClone(input);      // => { a: { n: 1 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepclonevalue-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepclonevalue-options
  */
 export function deepClone<T>(value: T, options?: CloneOptions): T;
 
@@ -524,7 +524,7 @@ export function deepClone<T>(value: T, options?: CloneOptions): T;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.keys(input);           // => ['a', 'b', 'c']
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#keysobject
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#keysobject
  */
 export function keys<T>(object: T): OwnKey<T>[];
 
@@ -541,7 +541,7 @@ export function keys<T>(object: T): OwnKey<T>[];
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.values(input);         // => [1, 2, 1]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#valuesobject
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#valuesobject
  */
 export function values<T>(object: T): Value<T>[];
 
@@ -558,7 +558,7 @@ export function values<T>(object: T): Value<T>[];
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.entries(input);        // => [['a', 1], ['b', 2], ['c', 1]]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#entriesobject
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#entriesobject
  */
 export function entries<T>(object: T): Entry<T>[];
 
@@ -576,7 +576,7 @@ export function entries<T>(object: T): Entry<T>[];
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.hasKey(input, 'a');    // => true
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#haskeyobject-key
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#haskeyobject-key
  */
 export function hasKey<K extends Key>(object: unknown, key: K): boolean;
 
@@ -594,7 +594,7 @@ export function hasKey<K extends Key>(object: unknown, key: K): boolean;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.hasKey(input, 'a');    // => true
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#haskeyobject-key
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#haskeyobject-key
  */
 export function hasKey(object: unknown, key: unknown): boolean;
 
@@ -612,7 +612,7 @@ export function hasKey(object: unknown, key: unknown): boolean;
  * @example
  * const input = Object.defineProperty({}, 'hidden', { value: 1 });
  * Objects.hasProp(input, 'hidden');  // => true
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#haspropobject-key
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#haspropobject-key
  */
 export function hasProp<K extends Key>(object: unknown, key: K): boolean;
 
@@ -630,7 +630,7 @@ export function hasProp<K extends Key>(object: unknown, key: K): boolean;
  * @example
  * const input = Object.defineProperty({}, 'hidden', { value: 1 });
  * Objects.hasProp(input, 'hidden');  // => true
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#haspropobject-key
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#haspropobject-key
  */
 export function hasProp(object: unknown, key: unknown): boolean;
 
@@ -650,7 +650,7 @@ export function hasProp(object: unknown, key: unknown): boolean;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.hasValue(input, 2);    // => true
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#hasvalueobject-value
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#hasvalueobject-value
  */
 export function hasValue(object: unknown, value: unknown): boolean;
 
@@ -671,7 +671,7 @@ export function hasValue(object: unknown, value: unknown): boolean;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.has(input, 'a.n');     // => true
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#hasobject-path
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#hasobject-path
  */
 export function has(object: unknown, path: Path): boolean;
 
@@ -695,7 +695,7 @@ export function has(object: unknown, path: Path): boolean;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.get(input, 'a.n');     // => 1
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#getobject-path-defaultvalue
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#getobject-path-defaultvalue
  */
 export function get<T, const P extends Path>(object: T, path: P): GetResult<T, P>;
 
@@ -719,7 +719,7 @@ export function get<T, const P extends Path>(object: T, path: P): GetResult<T, P
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.get(input, 'a.n');     // => 1
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#getobject-path-defaultvalue
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#getobject-path-defaultvalue
  */
 export function get<T, const P extends Path, D>(object: T, path: P, defaultValue: D): GetResult<T, P, D>;
 
@@ -741,7 +741,7 @@ export function get<T, const P extends Path, D>(object: T, path: P, defaultValue
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.getEach(input, ['a.n', 'b', 'absent'], 9);   // => [1, 2, 9]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#geteachobject-paths-defaultvalue
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#geteachobject-paths-defaultvalue
  */
 export function getEach<T, const P extends readonly Path[]>(object: T, paths: P): PathResults<T, P>;
 
@@ -763,7 +763,7 @@ export function getEach<T, const P extends readonly Path[]>(object: T, paths: P)
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.getEach(input, ['a.n', 'b', 'absent'], 9);   // => [1, 2, 9]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#geteachobject-paths-defaultvalue
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#geteachobject-paths-defaultvalue
  */
 export function getEach<T, const P extends readonly Path[], D>(
   object: T,
@@ -794,7 +794,7 @@ export function getEach<T, const P extends readonly Path[], D>(
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.set(input, 'a.n', 7);  // => 1
  * input;                         // => { a: { n: 7 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#setobject-path-value
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#setobject-path-value
  */
 export function set<T extends object, const P extends Path>(
   object: T,
@@ -829,7 +829,7 @@ export function set<T extends object, const P extends Path>(
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.update(input, 'a.n', n => n + 1);  // => 1
  * input;                                     // => { a: { n: 2 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#updateobject-path-updater
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#updateobject-path-updater
  */
 export function update<T extends object, const P extends Path>(
   object: T,
@@ -860,7 +860,7 @@ export function update<T extends object, const P extends Path>(
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.setEach(input, ['a.n', 'b'], 7);   // => [1, 2]
  * input;                                     // => { a: { n: 7 }, b: 7 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#seteachobject-paths-value
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#seteachobject-paths-value
  */
 export function setEach<T extends object, const P extends readonly Path[]>(
   object: T,
@@ -892,7 +892,7 @@ export function setEach<T extends object, const P extends readonly Path[]>(
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.unset(input, 'a.n');   // => true
  * input;                         // => { a: {}, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#unsetobject-path
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#unsetobject-path
  */
 export function unset<T extends object, const P extends Path>(object: T, path: P & DeletePath<T, P>): true;
 
@@ -913,7 +913,7 @@ export function unset<T extends object, const P extends Path>(object: T, path: P
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.forEach(input, () => undefined);   // => { a: 1, b: 2, c: 1 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#foreachobject-callback
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#foreachobject-callback
  */
 export function forEach<T extends object>(object: T, callback: Callback<T, unknown>): T;
 
@@ -934,7 +934,7 @@ export function forEach<T extends object>(object: T, callback: Callback<T, unkno
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.map(input, n => n * 2);  // => { a: 2, b: 4, c: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#mapobject-callback
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#mapobject-callback
  */
 export function map<T extends object, R>(object: T, callback: Callback<T, R>): Mapped<T, R>;
 
@@ -959,7 +959,7 @@ export function map<T extends object, R>(object: T, callback: Callback<T, R>): M
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.mapKeys(input, (_, k) => k.toUpperCase());   // => { A: 1, B: 2, C: 1 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#mapkeysobject-callback-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#mapkeysobject-callback-options
  */
 export function mapKeys<T extends object, K extends Key>(
   object: T,
@@ -984,7 +984,7 @@ export function mapKeys<T extends object, K extends Key>(
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.filter(input, n => n > 1);   // => { b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#filterobject-predicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#filterobject-predicate
  */
 export function filter<T extends object, S extends Value<T>>(object: T, predicate: Guard<T, S>): Filtered<T, S>;
 
@@ -1005,7 +1005,7 @@ export function filter<T extends object, S extends Value<T>>(object: T, predicat
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.filter(input, n => n > 1);   // => { b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#filterobject-predicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#filterobject-predicate
  */
 export function filter<T extends object>(object: T, predicate: Predicate<T>): Filtered<T>;
 
@@ -1026,7 +1026,7 @@ export function filter<T extends object>(object: T, predicate: Predicate<T>): Fi
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.some(input, 2);        // => true
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#someobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#someobject-valueorpredicate
  */
 export function some<T extends object, const M = never>(object: T, valueOrPredicate: Matcher<T, M>): boolean;
 
@@ -1047,7 +1047,7 @@ export function some<T extends object, const M = never>(object: T, valueOrPredic
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.every(input, n => n > 0);  // => true
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#everyobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#everyobject-valueorpredicate
  */
 export function every<T extends object, const M = never>(object: T, valueOrPredicate: Matcher<T, M>): boolean;
 
@@ -1068,7 +1068,7 @@ export function every<T extends object, const M = never>(object: T, valueOrPredi
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.find(input, n => n > 1);   // => 2
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findobject-valueorpredicate
  */
 export function find<T extends object, S extends Value<T>>(object: T, predicate: Guard<T, S>): S | undefined;
 
@@ -1089,7 +1089,7 @@ export function find<T extends object, S extends Value<T>>(object: T, predicate:
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.find(input, n => n > 1);   // => 2
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findobject-valueorpredicate
  */
 export function find<T extends object, const M = never>(
   object: T,
@@ -1114,7 +1114,7 @@ export function find<T extends object, const M = never>(
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.findLast(input, n => n < 2);   // => 1
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findlastobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findlastobject-valueorpredicate
  */
 export function findLast<T extends object, S extends Value<T>>(object: T, predicate: Guard<T, S>): S | undefined;
 
@@ -1136,7 +1136,7 @@ export function findLast<T extends object, S extends Value<T>>(object: T, predic
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.findLast(input, n => n < 2);   // => 1
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findlastobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findlastobject-valueorpredicate
  */
 export function findLast<T extends object, const M = never>(
   object: T,
@@ -1159,7 +1159,7 @@ export function findLast<T extends object, const M = never>(
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.findAll(input, 1);     // => [1, 1]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findallobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findallobject-valueorpredicate
  */
 export function findAll<T extends object, S extends Value<T>>(object: T, predicate: Guard<T, S>): S[];
 
@@ -1179,7 +1179,7 @@ export function findAll<T extends object, S extends Value<T>>(object: T, predica
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.findAll(input, 1);     // => [1, 1]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findallobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findallobject-valueorpredicate
  */
 export function findAll<T extends object, const M = never>(object: T, valueOrPredicate: Matcher<T, M>): Value<T>[];
 
@@ -1199,7 +1199,7 @@ export function findAll<T extends object, const M = never>(object: T, valueOrPre
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.findKey(input, 2);     // => 'b'
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findkeyobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findkeyobject-valueorpredicate
  */
 export function findKey<T extends object, const M = never>(
   object: T,
@@ -1224,7 +1224,7 @@ export function findKey<T extends object, const M = never>(
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.findEntry(input, 2);   // => ['b', 2]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findentryobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findentryobject-valueorpredicate
  */
 export function findEntry<T extends object, S extends Value<T>>(
   object: T,
@@ -1249,7 +1249,7 @@ export function findEntry<T extends object, S extends Value<T>>(
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.findEntry(input, 2);   // => ['b', 2]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findentryobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findentryobject-valueorpredicate
  */
 export function findEntry<T extends object, const M = never>(
   object: T,
@@ -1276,7 +1276,7 @@ export function findEntry<T extends object, const M = never>(
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.count(input);          // => 3
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#countobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#countobject-valueorpredicate
  */
 export function count<T extends object>(object: T): number;
 
@@ -1300,7 +1300,7 @@ export function count<T extends object>(object: T): number;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.count(input);          // => 3
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#countobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#countobject-valueorpredicate
  */
 export function count<T extends object, const M = never>(object: T, valueOrPredicate: Matcher<T, M>): number;
 
@@ -1325,7 +1325,7 @@ export function count<T extends object, const M = never>(object: T, valueOrPredi
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.reduce(input, (text, n) => text + n, '');  // => '121'
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#reduceobject-reducer-initialvalue
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#reduceobject-reducer-initialvalue
  */
 export function reduce<T extends object>(
   object: T,
@@ -1353,7 +1353,7 @@ export function reduce<T extends object>(
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.reduce(input, (text, n) => text + n, '');  // => '121'
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#reduceobject-reducer-initialvalue
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#reduceobject-reducer-initialvalue
  */
 export function reduce<T extends object, R>(
   object: T,
@@ -1383,7 +1383,7 @@ export function reduce<T extends object, R>(
  * @example
  * const input = { a: 1, b: 2, c: 3 };
  * Objects.reduceRight(input, (text, n) => text + n, '');   // => '321'
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#reducerightobject-reducer-initialvalue
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#reducerightobject-reducer-initialvalue
  */
 export function reduceRight<T extends object>(
   object: T,
@@ -1412,7 +1412,7 @@ export function reduceRight<T extends object>(
  * @example
  * const input = { a: 1, b: 2, c: 3 };
  * Objects.reduceRight(input, (text, n) => text + n, '');   // => '321'
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#reducerightobject-reducer-initialvalue
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#reducerightobject-reducer-initialvalue
  */
 export function reduceRight<T extends object, R>(
   object: T,
@@ -1437,7 +1437,7 @@ export function reduceRight<T extends object, R>(
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.pick(input, ['b']);    // => { b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#pickobject-keys
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#pickobject-keys
  */
 export function pick<T extends object, const K extends KeyList>(object: T, keys: K & ValidKeyList<K>): Picked<T, K>;
 
@@ -1458,7 +1458,7 @@ export function pick<T extends object, const K extends KeyList>(object: T, keys:
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.omit(input, ['b']);    // => { a: 1, c: 1 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#omitobject-keys
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#omitobject-keys
  */
 export function omit<T extends object, const K extends KeyList>(object: T, keys: K & ValidKeyList<K>): Omitted<T, K>;
 
@@ -1478,7 +1478,7 @@ export function omit<T extends object, const K extends KeyList>(object: T, keys:
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.merge(input, { a: 9, d: 4 });  // => { a: 9, b: 2, c: 1, d: 4 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#mergeobject-others
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#mergeobject-others
  */
 export function merge<T extends object, const Rest extends readonly object[]>(
   object: T,
@@ -1501,7 +1501,7 @@ export function merge<T extends object, const Rest extends readonly object[]>(
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.intersect(input, { b: 2 });  // => { b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#intersectobject-others
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#intersectobject-others
  */
 export function intersect<T extends object>(object: T, ...others: object[]): Partial<RecordShape<T>>;
 
@@ -1521,7 +1521,7 @@ export function intersect<T extends object>(object: T, ...others: object[]): Par
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.except(input, { b: 2 });   // => { a: 1, c: 1 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#exceptobject-others
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#exceptobject-others
  */
 export function except<T extends object>(object: T, ...others: object[]): Partial<RecordShape<T>>;
 
@@ -1546,7 +1546,7 @@ export function except<T extends object>(object: T, ...others: object[]): Partia
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.remove(input, 1);      // => 1
  * input;                         // => { b: 2, c: 1 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#removeobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#removeobject-valueorpredicate
  */
 export function remove<T extends object, const M = never>(
   object: T & NoInfer<DeletableInput<T>>,
@@ -1575,7 +1575,7 @@ export function remove<T extends object, const M = never>(
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.removeLast(input, 1);  // => 1
  * input;                         // => { a: 1, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#removelastobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#removelastobject-valueorpredicate
  */
 export function removeLast<T extends object, const M = never>(
   object: T & NoInfer<DeletableInput<T>>,
@@ -1603,7 +1603,7 @@ export function removeLast<T extends object, const M = never>(
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.removeAll(input, 1);   // => [1, 1]
  * input;                         // => { b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#removeallobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#removeallobject-valueorpredicate
  */
 export function removeAll<T extends object, const M = never>(
   object: T & NoInfer<DeletableInput<T>>,
@@ -1635,7 +1635,7 @@ export function removeAll<T extends object, const M = never>(
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.replace(input, 1, 7);  // => 1
  * input;                         // => { a: 7, b: 2, c: 1 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replaceobject-valueorpredicate-replacement
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replaceobject-valueorpredicate-replacement
  */
 export function replace<T extends object, S extends Value<T>, const V = never>(
   object: T,
@@ -1668,7 +1668,7 @@ export function replace<T extends object, S extends Value<T>, const V = never>(
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.replace(input, 1, 7);  // => 1
  * input;                         // => { a: 7, b: 2, c: 1 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replaceobject-valueorpredicate-replacement
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replaceobject-valueorpredicate-replacement
  */
 export function replace<T extends object, const M extends object | Primitive, const V = never>(
   object: T,
@@ -1701,7 +1701,7 @@ export function replace<T extends object, const M extends object | Primitive, co
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.replace(input, 1, 7);  // => 1
  * input;                         // => { a: 7, b: 2, c: 1 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replaceobject-valueorpredicate-replacement
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replaceobject-valueorpredicate-replacement
  */
 export function replace<T extends object, const V = never>(
   object: T,
@@ -1734,7 +1734,7 @@ export function replace<T extends object, const V = never>(
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.replaceLast(input, 1, 7);  // => 1
  * input;                             // => { a: 1, b: 2, c: 7 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replacelastobject-valueorpredicate-replacement
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replacelastobject-valueorpredicate-replacement
  */
 export function replaceLast<T extends object, S extends Value<T>, const V = never>(
   object: T,
@@ -1767,7 +1767,7 @@ export function replaceLast<T extends object, S extends Value<T>, const V = neve
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.replaceLast(input, 1, 7);  // => 1
  * input;                             // => { a: 1, b: 2, c: 7 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replacelastobject-valueorpredicate-replacement
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replacelastobject-valueorpredicate-replacement
  */
 export function replaceLast<T extends object, const M extends object | Primitive, const V = never>(
   object: T,
@@ -1800,7 +1800,7 @@ export function replaceLast<T extends object, const M extends object | Primitive
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.replaceLast(input, 1, 7);  // => 1
  * input;                             // => { a: 1, b: 2, c: 7 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replacelastobject-valueorpredicate-replacement
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replacelastobject-valueorpredicate-replacement
  */
 export function replaceLast<T extends object, const V = never>(
   object: T,
@@ -1833,7 +1833,7 @@ export function replaceLast<T extends object, const V = never>(
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.replaceAll(input, 1, 7);   // => [1, 1]
  * input;                             // => { a: 7, b: 2, c: 7 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replaceallobject-valueorpredicate-replacement
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replaceallobject-valueorpredicate-replacement
  */
 export function replaceAll<T extends object, S extends Value<T>, const V = never>(
   object: T,
@@ -1866,7 +1866,7 @@ export function replaceAll<T extends object, S extends Value<T>, const V = never
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.replaceAll(input, 1, 7);   // => [1, 1]
  * input;                             // => { a: 7, b: 2, c: 7 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replaceallobject-valueorpredicate-replacement
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replaceallobject-valueorpredicate-replacement
  */
 export function replaceAll<T extends object, const M extends object | Primitive, const V = never>(
   object: T,
@@ -1899,7 +1899,7 @@ export function replaceAll<T extends object, const M extends object | Primitive,
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.replaceAll(input, 1, 7);   // => [1, 1]
  * input;                             // => { a: 7, b: 2, c: 7 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replaceallobject-valueorpredicate-replacement
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replaceallobject-valueorpredicate-replacement
  */
 export function replaceAll<T extends object, const V = never>(
   object: T,
@@ -1927,7 +1927,7 @@ export function replaceAll<T extends object, const V = never>(
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepForEach(input, () => undefined);   // => { a: { n: 1 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepforeachobject-callback-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepforeachobject-callback-options
  */
 export function deepForEach<T extends object>(
   object: T,
@@ -1957,7 +1957,7 @@ export function deepForEach<T extends object>(
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepMap(input, v => typeof v === 'number' ? v * 2 : v);  // => { a: { n: 2 }, b: 4 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepmapobject-callback-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepmapobject-callback-options
  */
 export function deepMap(
   object: object,
@@ -1986,7 +1986,7 @@ export function deepMap(
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFilter(input, v => typeof v !== 'number' || v > 1);  // => { a: {}, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfilterobject-predicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfilterobject-predicate-options
  */
 export function deepFilter(
   object: object,
@@ -2017,7 +2017,7 @@ export function deepFilter(
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepMapKeys(input, (_, k) => k.toUpperCase());   // => { A: { N: 1 }, B: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepmapkeysobject-callback-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepmapkeysobject-callback-options
  */
 export function deepMapKeys<T extends object, K extends Key>(
   object: T,
@@ -2048,7 +2048,7 @@ export function deepMapKeys<T extends object, K extends Key>(
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepMapKeys(input, (_, k) => k.toUpperCase());   // => { A: { N: 1 }, B: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepmapkeysobject-callback-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepmapkeysobject-callback-options
  */
 export function deepMapKeys<T extends object, K extends Key>(
   object: T,
@@ -2079,7 +2079,7 @@ export function deepMapKeys<T extends object, K extends Key>(
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepMapKeys(input, (_, k) => k.toUpperCase());   // => { A: { N: 1 }, B: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepmapkeysobject-callback-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepmapkeysobject-callback-options
  */
 export function deepMapKeys<T extends object, K extends Key>(
   object: T,
@@ -2107,7 +2107,7 @@ export function deepMapKeys<T extends object, K extends Key>(
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFind(input, 1);    // => 1
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindobject-valueorpredicate-options
  */
 export function deepFind<S>(object: object, predicate: DeepGuard<S>, options?: TraversalOptions): S | undefined;
 
@@ -2131,7 +2131,7 @@ export function deepFind<S>(object: object, predicate: DeepGuard<S>, options?: T
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFind(input, 1);    // => 1
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindobject-valueorpredicate-options
  */
 export function deepFind<const M = never>(
   object: object,
@@ -2160,7 +2160,7 @@ export function deepFind<const M = never>(
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFindLast(input, v => typeof v === 'number');   // => 2
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindlastobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindlastobject-valueorpredicate-options
  */
 export function deepFindLast<S>(object: object, predicate: DeepGuard<S>, options?: TraversalOptions): S | undefined;
 
@@ -2185,7 +2185,7 @@ export function deepFindLast<S>(object: object, predicate: DeepGuard<S>, options
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFindLast(input, v => typeof v === 'number');   // => 2
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindlastobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindlastobject-valueorpredicate-options
  */
 export function deepFindLast<const M = never>(
   object: object,
@@ -2213,7 +2213,7 @@ export function deepFindLast<const M = never>(
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFindAll(input, v => typeof v === 'number');  // => [1, 2]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindallobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindallobject-valueorpredicate-options
  */
 export function deepFindAll<S>(object: object, predicate: DeepGuard<S>, options?: TraversalOptions): S[];
 
@@ -2237,7 +2237,7 @@ export function deepFindAll<S>(object: object, predicate: DeepGuard<S>, options?
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFindAll(input, v => typeof v === 'number');  // => [1, 2]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindallobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindallobject-valueorpredicate-options
  */
 export function deepFindAll<const M = never>(
   object: object,
@@ -2265,7 +2265,7 @@ export function deepFindAll<const M = never>(
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFindKey(input, 1);   // => 'n'
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindkeyobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindkeyobject-valueorpredicate-options
  */
 export function deepFindKey<const M = never>(
   object: object,
@@ -2293,7 +2293,7 @@ export function deepFindKey<const M = never>(
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.findPath(input, 1);    // => ['a', 'n']
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findpathobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findpathobject-valueorpredicate-options
  */
 export function findPath<const M = never>(
   object: object,
@@ -2321,7 +2321,7 @@ export function findPath<const M = never>(
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepCount(input, () => true);  // => 3
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepcountobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepcountobject-valueorpredicate-options
  */
 export function deepCount<const M = never>(
   object: object,
@@ -2353,7 +2353,7 @@ export function deepCount<const M = never>(
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepRemove(input, 1);  // => 1
  * input;                         // => { a: {}, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepremoveobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepremoveobject-valueorpredicate-options
  */
 export function deepRemove<T extends object, const M = never>(
   object: T & NoInfer<DynamicInput<T>>,
@@ -2386,7 +2386,7 @@ export function deepRemove<T extends object, const M = never>(
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepRemoveLast(input, v => typeof v === 'number');   // => 2
  * input;                                                       // => { a: { n: 1 } }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepremovelastobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepremovelastobject-valueorpredicate-options
  */
 export function deepRemoveLast<T extends object, const M = never>(
   object: T & NoInfer<DynamicInput<T>>,
@@ -2419,7 +2419,7 @@ export function deepRemoveLast<T extends object, const M = never>(
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepRemoveAll(input, v => typeof v === 'number');  // => [1, 2]
  * input;                                                     // => { a: {} }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepremoveallobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepremoveallobject-valueorpredicate-options
  */
 export function deepRemoveAll<T extends object, const M = never>(
   object: T & NoInfer<DynamicInput<T>>,
@@ -2455,7 +2455,7 @@ export function deepRemoveAll<T extends object, const M = never>(
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepReplace(input, 1, 7);  // => 1
  * input;                             // => { a: { n: 7 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepreplaceobject-valueorpredicate-replacement-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepreplaceobject-valueorpredicate-replacement-options
  */
 export function deepReplace<T extends object, const M = never, const V = never>(
   object: T & NoInfer<DynamicInput<T>>,
@@ -2493,7 +2493,7 @@ export function deepReplace<T extends object, const M = never, const V = never>(
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepReplaceLast(input, v => typeof v === 'number', 7);   // => 2
  * input;                                                           // => { a: { n: 1 }, b: 7 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepreplacelastobject-valueorpredicate-replacement-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepreplacelastobject-valueorpredicate-replacement-options
  */
 export function deepReplaceLast<T extends object, const M = never, const V = never>(
   object: T & NoInfer<DynamicInput<T>>,
@@ -2531,7 +2531,7 @@ export function deepReplaceLast<T extends object, const M = never, const V = nev
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepReplaceAll(input, v => typeof v === 'number', 7);  // => [1, 2]
  * input;                                                         // => { a: { n: 7 }, b: 7 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepreplaceallobject-valueorpredicate-replacement-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepreplaceallobject-valueorpredicate-replacement-options
  */
 export function deepReplaceAll<T extends object, const M = never, const V = never>(
   object: T & NoInfer<DynamicInput<T>>,
@@ -2565,7 +2565,7 @@ export function deepReplaceAll<T extends object, const M = never, const V = neve
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.setImmutable(input, ['a', 'n'], 7);  // => { a: { n: 7 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#setimmutableobject-path-value
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#setimmutableobject-path-value
  */
 export function setImmutable<T extends object, const P extends Path, V>(
   object: T,
@@ -2598,7 +2598,7 @@ export function setImmutable<T extends object, const P extends Path, V>(
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.updateImmutable(input, ['a', 'n'], n => n + 1);  // => { a: { n: 2 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#updateimmutableobject-path-updater
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#updateimmutableobject-path-updater
  */
 export function updateImmutable<T extends object, const P extends Path, V>(
   object: T,
@@ -2629,7 +2629,7 @@ export function updateImmutable<T extends object, const P extends Path, V>(
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.unsetImmutable(input, ['a', 'n']);   // => { a: {}, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#unsetimmutableobject-path
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#unsetimmutableobject-path
  */
 export function unsetImmutable<T extends object, const P extends Path>(
   object: T,
@@ -2657,7 +2657,7 @@ export function unsetImmutable<T extends object, const P extends Path>(
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFindEntry(input, 1);   // => [['a', 'n'], 1]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindentryobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindentryobject-valueorpredicate-options
  */
 export function deepFindEntry<S>(
   object: object,
@@ -2686,7 +2686,7 @@ export function deepFindEntry<S>(
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFindEntry(input, 1);   // => [['a', 'n'], 1]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindentryobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindentryobject-valueorpredicate-options
  */
 export function deepFindEntry<const M = never>(
   object: object,
@@ -2717,7 +2717,7 @@ export interface Wrapper<T, R = T> {
    * @throws {RangeError} for an empty mutation path; `TypeError` for unsafe path segments, unsupported
    * containers or forbidden writes.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#setimmutableobject-path-value
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#setimmutableobject-path-value
    */
   setImmutable<const P extends Path, V>(
     this: CollectionThis<T, R>,
@@ -2746,7 +2746,7 @@ export interface Wrapper<T, R = T> {
    * @throws {RangeError} for an empty mutation path; `TypeError` for unsafe path segments, unsupported
    * containers or forbidden writes.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#updateimmutableobject-path-updater
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#updateimmutableobject-path-updater
    */
   updateImmutable<const P extends Path, V>(
     this: CollectionThis<T, R>,
@@ -2773,7 +2773,7 @@ export interface Wrapper<T, R = T> {
    * @throws {RangeError} for an empty mutation path; `TypeError` for unsafe path segments, unsupported
    * containers or forbidden writes.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#unsetimmutableobject-path
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#unsetimmutableobject-path
    */
   unsetImmutable<const P extends Path>(
     this: CollectionThis<T, R>,
@@ -2797,7 +2797,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection.
    * @throws {TypeError} for invalid options, depths or descent callbacks.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindentryobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindentryobject-valueorpredicate-options
    */
   deepFindEntry<S>(
     this: CollectionThis<T, R>,
@@ -2822,7 +2822,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection.
    * @throws {TypeError} for invalid options, depths or descent callbacks.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindentryobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindentryobject-valueorpredicate-options
    */
   deepFindEntry<const M = never>(
     this: CollectionThis<T, R>,
@@ -2856,7 +2856,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for invalid options, including unsupported values under the strict policy.
    * @throws Errors from proxy traps or native Error stack preparation propagate; custom property
    * getters are not invoked.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#clonevalue-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#clonevalue-options
    */
   clone(options?: CloneOptions): Wrapper<T>;
 
@@ -2874,7 +2874,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for invalid options, including unsupported values under the strict policy.
    * @throws Errors from proxy traps or native Error stack preparation propagate; custom property
    * getters are not invoked.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepclonevalue-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepclonevalue-options
    */
   deepClone(options?: CloneOptions): Wrapper<T>;
 
@@ -2886,7 +2886,7 @@ export interface Wrapper<T, R = T> {
    * @returns A new wrapper. Its current value and last result become the standalone return.
    * @throws {TypeError} when a required argument is omitted.
    * @throws Errors from proxy traps propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#keysobject
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#keysobject
    */
   keys(): Wrapper<OwnKey<T>[]>;
 
@@ -2899,7 +2899,7 @@ export interface Wrapper<T, R = T> {
    * @returns A new wrapper. Its current value and last result become the standalone return.
    * @throws {TypeError} when a required argument is omitted.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#valuesobject
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#valuesobject
    */
   values(): Wrapper<Value<T>[]>;
 
@@ -2912,7 +2912,7 @@ export interface Wrapper<T, R = T> {
    * @returns A new wrapper. Its current value and last result become the standalone return.
    * @throws {TypeError} when a required argument is omitted.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#entriesobject
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#entriesobject
    */
   entries(): Wrapper<Entry<T>[]>;
 
@@ -2926,7 +2926,7 @@ export interface Wrapper<T, R = T> {
    * @returns A new wrapper. Its current value and last result become the standalone return.
    * @throws {TypeError} when a required argument is omitted.
    * @throws Errors from proxy traps propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#haskeyobject-key
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#haskeyobject-key
    */
   hasKey(key: unknown): Wrapper<boolean>;
 
@@ -2940,7 +2940,7 @@ export interface Wrapper<T, R = T> {
    * @returns A new wrapper. Its current value and last result become the standalone return.
    * @throws {TypeError} when a required argument is omitted.
    * @throws Errors from proxy traps propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#haspropobject-key
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#haspropobject-key
    */
   hasProp(key: unknown): Wrapper<boolean>;
 
@@ -2956,7 +2956,7 @@ export interface Wrapper<T, R = T> {
    * @returns A new wrapper. Its current value and last result become the standalone return.
    * @throws {TypeError} when a required argument is omitted.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#hasvalueobject-value
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#hasvalueobject-value
    */
   hasValue(value: unknown): Wrapper<boolean>;
 
@@ -2973,7 +2973,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid path or key; malformed string syntax is rejected with
    * `SyntaxError`.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#hasobject-path
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#hasobject-path
    */
   has(path: Path): Wrapper<boolean>;
 
@@ -2992,7 +2992,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid path or key; malformed string syntax is rejected with
    * `SyntaxError`.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#getobject-path-defaultvalue
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#getobject-path-defaultvalue
    */
   get<const P extends Path>(path: P): Wrapper<GetResult<T, P>>;
 
@@ -3011,7 +3011,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid path or key; malformed string syntax is rejected with
    * `SyntaxError`.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#getobject-path-defaultvalue
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#getobject-path-defaultvalue
    */
   get<const P extends Path, D>(path: P, defaultValue: D): Wrapper<GetResult<T, P, D>>;
 
@@ -3029,7 +3029,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid path or key; malformed string syntax is rejected with
    * `SyntaxError`.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#geteachobject-paths-defaultvalue
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#geteachobject-paths-defaultvalue
    */
   getEach<const P extends readonly Path[]>(paths: P): Wrapper<PathResults<T, P>>;
 
@@ -3047,7 +3047,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid path or key; malformed string syntax is rejected with
    * `SyntaxError`.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#geteachobject-paths-defaultvalue
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#geteachobject-paths-defaultvalue
    */
   getEach<const P extends readonly Path[], D>(paths: P, defaultValue: D): Wrapper<PathResults<T, P, D>>;
 
@@ -3070,7 +3070,7 @@ export interface Wrapper<T, R = T> {
    * containers or forbidden writes.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#setobject-path-value
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#setobject-path-value
    */
   set<const P extends Path>(
     this: CollectionThis<T, R>,
@@ -3100,7 +3100,7 @@ export interface Wrapper<T, R = T> {
    * containers or forbidden writes.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#updateobject-path-updater
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#updateobject-path-updater
    */
   update<const P extends Path>(
     this: CollectionThis<T, R>,
@@ -3126,7 +3126,7 @@ export interface Wrapper<T, R = T> {
    * containers or forbidden writes.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#seteachobject-paths-value
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#seteachobject-paths-value
    */
   setEach<const P extends readonly Path[]>(
     this: CollectionThis<T, R>,
@@ -3154,7 +3154,7 @@ export interface Wrapper<T, R = T> {
    * @throws {RangeError} for an empty mutation path.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#unsetobject-path
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#unsetobject-path
    */
   unset<const P extends Path>(this: CollectionThis<T, R>, path: P & DeletePath<T, P>): Wrapper<T, true>;
 
@@ -3171,7 +3171,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a required argument is omitted.
    * @throws {TypeError} for an invalid collection or required callback.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#foreachobject-callback
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#foreachobject-callback
    */
   forEach(this: CollectionThis<T, R>, callback: Callback<Input<T>, unknown>): Wrapper<T>;
 
@@ -3188,7 +3188,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a required argument is omitted.
    * @throws {TypeError} for an invalid collection or required callback.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#mapobject-callback
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#mapobject-callback
    */
   map<U>(this: CollectionThis<T, R>, callback: Callback<Input<T>, U>): Wrapper<Mapped<T, U>>;
 
@@ -3209,7 +3209,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection or required callback.
    * @throws {TypeError} for invalid options, invalid mapped keys or a forbidden collision.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#mapkeysobject-callback-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#mapkeysobject-callback-options
    */
   mapKeys<K extends Key>(
     this: CollectionThis<T, R>,
@@ -3230,7 +3230,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a required argument is omitted.
    * @throws {TypeError} for an invalid collection or required callback.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#filterobject-predicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#filterobject-predicate
    */
   filter<S extends Value<T>>(
     this: CollectionThis<T, R>,
@@ -3250,7 +3250,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a required argument is omitted.
    * @throws {TypeError} for an invalid collection or required callback.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#filterobject-predicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#filterobject-predicate
    */
   filter(this: CollectionThis<T, R>, predicate: Predicate<Input<T>>): Wrapper<Filtered<T>>;
 
@@ -3267,7 +3267,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a required argument is omitted.
    * @throws {TypeError} for an invalid collection.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#someobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#someobject-valueorpredicate
    */
   some<const M = never>(this: CollectionThis<T, R>, valueOrPredicate: Matcher<Input<T>, M>): Wrapper<boolean>;
 
@@ -3284,7 +3284,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a required argument is omitted.
    * @throws {TypeError} for an invalid collection.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#everyobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#everyobject-valueorpredicate
    */
   every<const M = never>(this: CollectionThis<T, R>, valueOrPredicate: Matcher<Input<T>, M>): Wrapper<boolean>;
 
@@ -3301,7 +3301,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a required argument is omitted.
    * @throws {TypeError} for an invalid collection.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findobject-valueorpredicate
    */
   find<S extends Value<T>>(
     this: CollectionThis<T, R>,
@@ -3321,7 +3321,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a required argument is omitted.
    * @throws {TypeError} for an invalid collection.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findobject-valueorpredicate
    */
   find<const M = never>(
     this: CollectionThis<T, R>,
@@ -3342,7 +3342,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a required argument is omitted.
    * @throws {TypeError} for an invalid collection.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findlastobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findlastobject-valueorpredicate
    */
   findLast<S extends Value<T>>(
     this: CollectionThis<T, R>,
@@ -3363,7 +3363,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a required argument is omitted.
    * @throws {TypeError} for an invalid collection.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findlastobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findlastobject-valueorpredicate
    */
   findLast<const M = never>(
     this: CollectionThis<T, R>,
@@ -3382,7 +3382,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a required argument is omitted.
    * @throws {TypeError} for an invalid collection.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findallobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findallobject-valueorpredicate
    */
   findAll<S extends Value<T>>(
     this: CollectionThis<T, R>,
@@ -3401,7 +3401,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a required argument is omitted.
    * @throws {TypeError} for an invalid collection.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findallobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findallobject-valueorpredicate
    */
   findAll<const M = never>(this: CollectionThis<T, R>, valueOrPredicate: Matcher<Input<T>, M>): Wrapper<Value<T>[]>;
 
@@ -3417,7 +3417,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a required argument is omitted.
    * @throws {TypeError} for an invalid collection.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findkeyobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findkeyobject-valueorpredicate
    */
   findKey<const M = never>(
     this: CollectionThis<T, R>,
@@ -3438,7 +3438,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a required argument is omitted.
    * @throws {TypeError} for an invalid collection.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findentryobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findentryobject-valueorpredicate
    */
   findEntry<S extends Value<T>>(
     this: CollectionThis<T, R>,
@@ -3459,7 +3459,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a required argument is omitted.
    * @throws {TypeError} for an invalid collection.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findentryobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findentryobject-valueorpredicate
    */
   findEntry<const M = never>(
     this: CollectionThis<T, R>,
@@ -3481,7 +3481,7 @@ export interface Wrapper<T, R = T> {
    * @returns A new wrapper. Its current value and last result become the standalone return.
    * @throws {TypeError} for an invalid collection.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#countobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#countobject-valueorpredicate
    */
   count(this: CollectionThis<T, R>): Wrapper<number>;
 
@@ -3500,7 +3500,7 @@ export interface Wrapper<T, R = T> {
    * @returns A new wrapper. Its current value and last result become the standalone return.
    * @throws {TypeError} for an invalid collection.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#countobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#countobject-valueorpredicate
    */
   count<const M = never>(this: CollectionThis<T, R>, valueOrPredicate: Matcher<Input<T>, M>): Wrapper<number>;
 
@@ -3521,7 +3521,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection or required callback.
    * @throws {TypeError} for empty input without an initial accumulator.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#reduceobject-reducer-initialvalue
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#reduceobject-reducer-initialvalue
    */
   reduce(
     this: CollectionThis<T, R>,
@@ -3545,7 +3545,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection or required callback.
    * @throws {TypeError} for empty input without an initial accumulator.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#reduceobject-reducer-initialvalue
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#reduceobject-reducer-initialvalue
    */
   reduce<U>(
     this: CollectionThis<T, R>,
@@ -3571,7 +3571,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection or required callback.
    * @throws {TypeError} for empty input without an initial accumulator.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#reducerightobject-reducer-initialvalue
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#reducerightobject-reducer-initialvalue
    */
   reduceRight(
     this: CollectionThis<T, R>,
@@ -3596,7 +3596,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection or required callback.
    * @throws {TypeError} for empty input without an initial accumulator.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#reducerightobject-reducer-initialvalue
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#reducerightobject-reducer-initialvalue
    */
   reduceRight<U>(
     this: CollectionThis<T, R>,
@@ -3617,7 +3617,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection.
    * @throws {TypeError} for an invalid key list.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#pickobject-keys
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#pickobject-keys
    */
   pick<const K extends KeyList>(this: CollectionThis<T, R>, keys: K & ValidKeyList<K>): Wrapper<Picked<T, K>>;
 
@@ -3634,7 +3634,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection.
    * @throws {TypeError} for an invalid key list.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#omitobject-keys
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#omitobject-keys
    */
   omit<const K extends KeyList>(this: CollectionThis<T, R>, keys: K & ValidKeyList<K>): Wrapper<Omitted<T, K>>;
 
@@ -3650,7 +3650,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a required argument is omitted.
    * @throws {TypeError} for an invalid collection.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#mergeobject-others
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#mergeobject-others
    */
   merge<const Rest extends readonly object[]>(
     this: CollectionThis<T, R>,
@@ -3669,7 +3669,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a required argument is omitted.
    * @throws {TypeError} for an invalid collection.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#intersectobject-others
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#intersectobject-others
    */
   intersect(this: CollectionThis<T, R>, ...others: object[]): Wrapper<Partial<RecordShape<T>>>;
 
@@ -3685,7 +3685,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a required argument is omitted.
    * @throws {TypeError} for an invalid collection.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#exceptobject-others
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#exceptobject-others
    */
   except(this: CollectionThis<T, R>, ...others: object[]): Wrapper<Partial<RecordShape<T>>>;
 
@@ -3706,7 +3706,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a matched property is non-configurable and cannot be deleted.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#removeobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#removeobject-valueorpredicate
    */
   remove<const M = never>(
     this: CollectionThis<T, R> & Wrapper<DeletableInput<T>, R>,
@@ -3731,7 +3731,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a matched property is non-configurable and cannot be deleted.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#removelastobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#removelastobject-valueorpredicate
    */
   removeLast<const M = never>(
     this: CollectionThis<T, R> & Wrapper<DeletableInput<T>, R>,
@@ -3755,7 +3755,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a matched property is non-configurable and cannot be deleted.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#removeallobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#removeallobject-valueorpredicate
    */
   removeAll<const M = never>(
     this: CollectionThis<T, R> & Wrapper<DeletableInput<T>, R>,
@@ -3783,7 +3783,7 @@ export interface Wrapper<T, R = T> {
    * to the destination.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replaceobject-valueorpredicate-replacement
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replaceobject-valueorpredicate-replacement
    */
   replace<S extends Value<T>, const V = never>(
     this: CollectionThis<T, R>,
@@ -3812,7 +3812,7 @@ export interface Wrapper<T, R = T> {
    * to the destination.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replaceobject-valueorpredicate-replacement
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replaceobject-valueorpredicate-replacement
    */
   replace<const M extends object | Primitive, const V = never>(
     this: CollectionThis<T, R>,
@@ -3841,7 +3841,7 @@ export interface Wrapper<T, R = T> {
    * to the destination.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replaceobject-valueorpredicate-replacement
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replaceobject-valueorpredicate-replacement
    */
   replace<const V = never>(
     this: CollectionThis<T, R>,
@@ -3870,7 +3870,7 @@ export interface Wrapper<T, R = T> {
    * to the destination.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replacelastobject-valueorpredicate-replacement
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replacelastobject-valueorpredicate-replacement
    */
   replaceLast<S extends Value<T>, const V = never>(
     this: CollectionThis<T, R>,
@@ -3899,7 +3899,7 @@ export interface Wrapper<T, R = T> {
    * to the destination.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replacelastobject-valueorpredicate-replacement
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replacelastobject-valueorpredicate-replacement
    */
   replaceLast<const M extends object | Primitive, const V = never>(
     this: CollectionThis<T, R>,
@@ -3928,7 +3928,7 @@ export interface Wrapper<T, R = T> {
    * to the destination.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replacelastobject-valueorpredicate-replacement
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replacelastobject-valueorpredicate-replacement
    */
   replaceLast<const V = never>(
     this: CollectionThis<T, R>,
@@ -3957,7 +3957,7 @@ export interface Wrapper<T, R = T> {
    * to the destination.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replaceallobject-valueorpredicate-replacement
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replaceallobject-valueorpredicate-replacement
    */
   replaceAll<S extends Value<T>, const V = never>(
     this: CollectionThis<T, R>,
@@ -3986,7 +3986,7 @@ export interface Wrapper<T, R = T> {
    * to the destination.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replaceallobject-valueorpredicate-replacement
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replaceallobject-valueorpredicate-replacement
    */
   replaceAll<const M extends object | Primitive, const V = never>(
     this: CollectionThis<T, R>,
@@ -4015,7 +4015,7 @@ export interface Wrapper<T, R = T> {
    * to the destination.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replaceallobject-valueorpredicate-replacement
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replaceallobject-valueorpredicate-replacement
    */
   replaceAll<const V = never>(
     this: CollectionThis<T, R>,
@@ -4039,7 +4039,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection or required callback.
    * @throws {TypeError} for invalid options, depths or descent callbacks.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepforeachobject-callback-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepforeachobject-callback-options
    */
   deepForEach(this: CollectionThis<T, R>, callback: DeepCallback<unknown>, options?: TraversalOptions): Wrapper<T>;
 
@@ -4060,7 +4060,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection or required callback.
    * @throws {TypeError} for invalid options, depths or descent callbacks.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepmapobject-callback-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepmapobject-callback-options
    */
   deepMap(
     this: CollectionThis<T, R>,
@@ -4085,7 +4085,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection or required callback.
    * @throws {TypeError} for invalid options, depths or descent callbacks.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfilterobject-predicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfilterobject-predicate-options
    */
   deepFilter(
     this: CollectionThis<T, R>,
@@ -4111,7 +4111,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection or required callback.
    * @throws {TypeError} for invalid options, invalid mapped keys or a forbidden collision.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepmapkeysobject-callback-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepmapkeysobject-callback-options
    */
   deepMapKeys<K extends Key>(
     this: CollectionThis<T, R>,
@@ -4137,7 +4137,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection or required callback.
    * @throws {TypeError} for invalid options, invalid mapped keys or a forbidden collision.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepmapkeysobject-callback-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepmapkeysobject-callback-options
    */
   deepMapKeys<K extends Key>(
     this: CollectionThis<T, R>,
@@ -4163,7 +4163,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection or required callback.
    * @throws {TypeError} for invalid options, invalid mapped keys or a forbidden collision.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepmapkeysobject-callback-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepmapkeysobject-callback-options
    */
   deepMapKeys<K extends Key>(
     this: CollectionThis<T, R>,
@@ -4187,7 +4187,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection.
    * @throws {TypeError} for invalid options, depths or descent callbacks.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindobject-valueorpredicate-options
    */
   deepFind<S>(this: CollectionThis<T, R>, predicate: DeepGuard<S>, options?: TraversalOptions): Wrapper<S | undefined>;
 
@@ -4207,7 +4207,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection.
    * @throws {TypeError} for invalid options, depths or descent callbacks.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindobject-valueorpredicate-options
    */
   deepFind<const M = never>(
     this: CollectionThis<T, R>,
@@ -4232,7 +4232,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection.
    * @throws {TypeError} for invalid options, depths or descent callbacks.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindlastobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindlastobject-valueorpredicate-options
    */
   deepFindLast<S>(
     this: CollectionThis<T, R>,
@@ -4257,7 +4257,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection.
    * @throws {TypeError} for invalid options, depths or descent callbacks.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindlastobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindlastobject-valueorpredicate-options
    */
   deepFindLast<const M = never>(
     this: CollectionThis<T, R>,
@@ -4281,7 +4281,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection.
    * @throws {TypeError} for invalid options, depths or descent callbacks.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindallobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindallobject-valueorpredicate-options
    */
   deepFindAll<S>(this: CollectionThis<T, R>, predicate: DeepGuard<S>, options?: TraversalOptions): Wrapper<S[]>;
 
@@ -4301,7 +4301,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection.
    * @throws {TypeError} for invalid options, depths or descent callbacks.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindallobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindallobject-valueorpredicate-options
    */
   deepFindAll<const M = never>(
     this: CollectionThis<T, R>,
@@ -4325,7 +4325,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection.
    * @throws {TypeError} for invalid options, depths or descent callbacks.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindkeyobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindkeyobject-valueorpredicate-options
    */
   deepFindKey<const M = never>(
     this: CollectionThis<T, R>,
@@ -4349,7 +4349,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection.
    * @throws {TypeError} for invalid options, depths or descent callbacks.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findpathobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findpathobject-valueorpredicate-options
    */
   findPath<const M = never>(
     this: CollectionThis<T, R>,
@@ -4373,7 +4373,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} for an invalid collection.
    * @throws {TypeError} for invalid options, depths or descent callbacks.
    * @throws Errors from getters, proxy traps or user callbacks propagate.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepcountobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepcountobject-valueorpredicate-options
    */
   deepCount<const M = never>(
     this: CollectionThis<T, R>,
@@ -4401,7 +4401,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a matched property is non-configurable and cannot be deleted.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepremoveobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepremoveobject-valueorpredicate-options
    */
   deepRemove<const M = never>(
     this: CollectionThis<T, R> & Wrapper<DynamicInput<T>, R>,
@@ -4430,7 +4430,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a matched property is non-configurable and cannot be deleted.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepremovelastobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepremovelastobject-valueorpredicate-options
    */
   deepRemoveLast<const M = never>(
     this: CollectionThis<T, R> & Wrapper<DynamicInput<T>, R>,
@@ -4459,7 +4459,7 @@ export interface Wrapper<T, R = T> {
    * @throws {TypeError} when a matched property is non-configurable and cannot be deleted.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepremoveallobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepremoveallobject-valueorpredicate-options
    */
   deepRemoveAll<const M = never>(
     this: CollectionThis<T, R> & Wrapper<DynamicInput<T>, R>,
@@ -4491,7 +4491,7 @@ export interface Wrapper<T, R = T> {
    * to the destination.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepreplaceobject-valueorpredicate-replacement-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepreplaceobject-valueorpredicate-replacement-options
    */
   deepReplace<const M = never, const V = never>(
     this: CollectionThis<T, R> & Wrapper<DynamicInput<T>, R>,
@@ -4525,7 +4525,7 @@ export interface Wrapper<T, R = T> {
    * to the destination.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepreplacelastobject-valueorpredicate-replacement-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepreplacelastobject-valueorpredicate-replacement-options
    */
   deepReplaceLast<const M = never, const V = never>(
     this: CollectionThis<T, R> & Wrapper<DynamicInput<T>, R>,
@@ -4559,7 +4559,7 @@ export interface Wrapper<T, R = T> {
    * to the destination.
    * @throws Errors from getters, proxy traps or user callbacks propagate; earlier writes are not
    * rolled back.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepreplaceallobject-valueorpredicate-replacement-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepreplaceallobject-valueorpredicate-replacement-options
    */
   deepReplaceAll<const M = never, const V = never>(
     this: CollectionThis<T, R> & Wrapper<DynamicInput<T>, R>,
@@ -4595,7 +4595,7 @@ export interface Api {
    * @example
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.setImmutable(input, ['a', 'n'], 7);  // => { a: { n: 7 }, b: 2 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#setimmutableobject-path-value
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#setimmutableobject-path-value
    */
   readonly setImmutable: typeof setImmutable;
 
@@ -4624,7 +4624,7 @@ export interface Api {
    * @example
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.updateImmutable(input, ['a', 'n'], n => n + 1);  // => { a: { n: 2 }, b: 2 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#updateimmutableobject-path-updater
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#updateimmutableobject-path-updater
    */
   readonly updateImmutable: typeof updateImmutable;
 
@@ -4651,7 +4651,7 @@ export interface Api {
    * @example
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.unsetImmutable(input, ['a', 'n']);   // => { a: {}, b: 2 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#unsetimmutableobject-path
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#unsetimmutableobject-path
    */
   readonly unsetImmutable: typeof unsetImmutable;
 
@@ -4676,7 +4676,7 @@ export interface Api {
    * @example
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.deepFindEntry(input, 1);   // => [['a', 'n'], 1]
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindentryobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindentryobject-valueorpredicate-options
    */
   readonly deepFindEntry: typeof deepFindEntry;
 
@@ -4686,7 +4686,7 @@ export interface Api {
    * mutators still share and change the underlying input data.
    * @param value The initial pipeline value, retained by reference.
    * @returns A fresh wrapper whose current value and last result equal the input.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#objectsvalue
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#objectsvalue
    */
   <T>(value: T): Wrapper<T>;
 
@@ -4696,7 +4696,7 @@ export interface Api {
    * mutators still share and change the underlying input data.
    * @param value The initial pipeline value, retained by reference.
    * @returns A fresh wrapper whose current value and last result equal the input.
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#objectsvalue
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#objectsvalue
    */
   new <T>(value: T): Wrapper<T>;
   readonly prototype: Wrapper<unknown>;
@@ -4720,7 +4720,7 @@ export interface Api {
    * @example
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.clone(input);          // => { a: { n: 1 }, b: 2 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#clonevalue-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#clonevalue-options
    */
   readonly clone: typeof clone;
 
@@ -4744,7 +4744,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.count(input);          // => 3
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#countobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#countobject-valueorpredicate
    */
   readonly count: typeof count;
 
@@ -4767,7 +4767,7 @@ export interface Api {
    * @example
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.deepClone(input);      // => { a: { n: 1 }, b: 2 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepclonevalue-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepclonevalue-options
    */
   readonly deepClone: typeof deepClone;
 
@@ -4791,7 +4791,7 @@ export interface Api {
    * @example
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.deepCount(input, () => true);  // => 3
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepcountobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepcountobject-valueorpredicate-options
    */
   readonly deepCount: typeof deepCount;
 
@@ -4816,7 +4816,7 @@ export interface Api {
    * @example
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.deepFilter(input, v => typeof v !== 'number' || v > 1);  // => { a: {}, b: 2 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfilterobject-predicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfilterobject-predicate-options
    */
   readonly deepFilter: typeof deepFilter;
 
@@ -4840,7 +4840,7 @@ export interface Api {
    * @example
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.deepFind(input, 1);    // => 1
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindobject-valueorpredicate-options
    */
   readonly deepFind: typeof deepFind;
 
@@ -4864,7 +4864,7 @@ export interface Api {
    * @example
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.deepFindAll(input, v => typeof v === 'number');  // => [1, 2]
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindallobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindallobject-valueorpredicate-options
    */
   readonly deepFindAll: typeof deepFindAll;
 
@@ -4888,7 +4888,7 @@ export interface Api {
    * @example
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.deepFindKey(input, 1);   // => 'n'
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindkeyobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindkeyobject-valueorpredicate-options
    */
   readonly deepFindKey: typeof deepFindKey;
 
@@ -4913,7 +4913,7 @@ export interface Api {
    * @example
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.deepFindLast(input, v => typeof v === 'number');   // => 2
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindlastobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindlastobject-valueorpredicate-options
    */
   readonly deepFindLast: typeof deepFindLast;
 
@@ -4937,7 +4937,7 @@ export interface Api {
    * @example
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.deepForEach(input, () => undefined);   // => { a: { n: 1 }, b: 2 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepforeachobject-callback-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepforeachobject-callback-options
    */
   readonly deepForEach: typeof deepForEach;
 
@@ -4963,7 +4963,7 @@ export interface Api {
    * @example
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.deepMap(input, v => typeof v === 'number' ? v * 2 : v);  // => { a: { n: 2 }, b: 4 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepmapobject-callback-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepmapobject-callback-options
    */
   readonly deepMap: typeof deepMap;
 
@@ -4990,7 +4990,7 @@ export interface Api {
    * @example
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.deepMapKeys(input, (_, k) => k.toUpperCase());   // => { A: { N: 1 }, B: 2 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepmapkeysobject-callback-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepmapkeysobject-callback-options
    */
   readonly deepMapKeys: typeof deepMapKeys;
 
@@ -5018,7 +5018,7 @@ export interface Api {
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.deepRemove(input, 1);  // => 1
    * input;                         // => { a: {}, b: 2 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepremoveobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepremoveobject-valueorpredicate-options
    */
   readonly deepRemove: typeof deepRemove;
 
@@ -5047,7 +5047,7 @@ export interface Api {
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.deepRemoveAll(input, v => typeof v === 'number');  // => [1, 2]
    * input;                                                     // => { a: {} }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepremoveallobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepremoveallobject-valueorpredicate-options
    */
   readonly deepRemoveAll: typeof deepRemoveAll;
 
@@ -5076,7 +5076,7 @@ export interface Api {
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.deepRemoveLast(input, v => typeof v === 'number');   // => 2
    * input;                                                       // => { a: { n: 1 } }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepremovelastobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepremovelastobject-valueorpredicate-options
    */
   readonly deepRemoveLast: typeof deepRemoveLast;
 
@@ -5108,7 +5108,7 @@ export interface Api {
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.deepReplace(input, 1, 7);  // => 1
    * input;                             // => { a: { n: 7 }, b: 2 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepreplaceobject-valueorpredicate-replacement-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepreplaceobject-valueorpredicate-replacement-options
    */
   readonly deepReplace: typeof deepReplace;
 
@@ -5141,7 +5141,7 @@ export interface Api {
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.deepReplaceAll(input, v => typeof v === 'number', 7);  // => [1, 2]
    * input;                                                         // => { a: { n: 7 }, b: 7 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepreplaceallobject-valueorpredicate-replacement-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepreplaceallobject-valueorpredicate-replacement-options
    */
   readonly deepReplaceAll: typeof deepReplaceAll;
 
@@ -5174,7 +5174,7 @@ export interface Api {
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.deepReplaceLast(input, v => typeof v === 'number', 7);   // => 2
    * input;                                                           // => { a: { n: 1 }, b: 7 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepreplacelastobject-valueorpredicate-replacement-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepreplacelastobject-valueorpredicate-replacement-options
    */
   readonly deepReplaceLast: typeof deepReplaceLast;
 
@@ -5191,7 +5191,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.entries(input);        // => [['a', 1], ['b', 2], ['c', 1]]
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#entriesobject
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#entriesobject
    */
   readonly entries: typeof entries;
 
@@ -5212,7 +5212,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.every(input, n => n > 0);  // => true
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#everyobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#everyobject-valueorpredicate
    */
   readonly every: typeof every;
 
@@ -5232,7 +5232,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.except(input, { b: 2 });   // => { a: 1, c: 1 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#exceptobject-others
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#exceptobject-others
    */
   readonly except: typeof except;
 
@@ -5253,7 +5253,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.filter(input, n => n > 1);   // => { b: 2 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#filterobject-predicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#filterobject-predicate
    */
   readonly filter: typeof filter;
 
@@ -5274,7 +5274,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.find(input, n => n > 1);   // => 2
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findobject-valueorpredicate
    */
   readonly find: typeof find;
 
@@ -5294,7 +5294,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.findAll(input, 1);     // => [1, 1]
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findallobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findallobject-valueorpredicate
    */
   readonly findAll: typeof findAll;
 
@@ -5316,7 +5316,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.findEntry(input, 2);   // => ['b', 2]
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findentryobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findentryobject-valueorpredicate
    */
   readonly findEntry: typeof findEntry;
 
@@ -5336,7 +5336,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.findKey(input, 2);     // => 'b'
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findkeyobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findkeyobject-valueorpredicate
    */
   readonly findKey: typeof findKey;
 
@@ -5358,7 +5358,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.findLast(input, n => n < 2);   // => 1
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findlastobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findlastobject-valueorpredicate
    */
   readonly findLast: typeof findLast;
 
@@ -5382,7 +5382,7 @@ export interface Api {
    * @example
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.findPath(input, 1);    // => ['a', 'n']
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findpathobject-valueorpredicate-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findpathobject-valueorpredicate-options
    */
   readonly findPath: typeof findPath;
 
@@ -5403,7 +5403,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.forEach(input, () => undefined);   // => { a: 1, b: 2, c: 1 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#foreachobject-callback
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#foreachobject-callback
    */
   readonly forEach: typeof forEach;
 
@@ -5427,7 +5427,7 @@ export interface Api {
    * @example
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.get(input, 'a.n');     // => 1
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#getobject-path-defaultvalue
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#getobject-path-defaultvalue
    */
   readonly get: typeof get;
 
@@ -5449,7 +5449,7 @@ export interface Api {
    * @example
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.getEach(input, ['a.n', 'b', 'absent'], 9);   // => [1, 2, 9]
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#geteachobject-paths-defaultvalue
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#geteachobject-paths-defaultvalue
    */
   readonly getEach: typeof getEach;
 
@@ -5470,7 +5470,7 @@ export interface Api {
    * @example
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.has(input, 'a.n');     // => true
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#hasobject-path
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#hasobject-path
    */
   readonly has: typeof has;
 
@@ -5488,7 +5488,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.hasKey(input, 'a');    // => true
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#haskeyobject-key
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#haskeyobject-key
    */
   readonly hasKey: typeof hasKey;
 
@@ -5506,7 +5506,7 @@ export interface Api {
    * @example
    * const input = Object.defineProperty({}, 'hidden', { value: 1 });
    * Objects.hasProp(input, 'hidden');  // => true
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#haspropobject-key
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#haspropobject-key
    */
   readonly hasProp: typeof hasProp;
 
@@ -5526,7 +5526,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.hasValue(input, 2);    // => true
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#hasvalueobject-value
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#hasvalueobject-value
    */
   readonly hasValue: typeof hasValue;
 
@@ -5546,7 +5546,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.intersect(input, { b: 2 });  // => { b: 2 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#intersectobject-others
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#intersectobject-others
    */
   readonly intersect: typeof intersect;
 
@@ -5562,7 +5562,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.keys(input);           // => ['a', 'b', 'c']
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#keysobject
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#keysobject
    */
   readonly keys: typeof keys;
 
@@ -5583,7 +5583,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.map(input, n => n * 2);  // => { a: 2, b: 4, c: 2 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#mapobject-callback
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#mapobject-callback
    */
   readonly map: typeof map;
 
@@ -5608,7 +5608,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.mapKeys(input, (_, k) => k.toUpperCase());   // => { A: 1, B: 2, C: 1 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#mapkeysobject-callback-options
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#mapkeysobject-callback-options
    */
   readonly mapKeys: typeof mapKeys;
 
@@ -5628,7 +5628,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.merge(input, { a: 9, d: 4 });  // => { a: 9, b: 2, c: 1, d: 4 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#mergeobject-others
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#mergeobject-others
    */
   readonly merge: typeof merge;
 
@@ -5649,7 +5649,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.omit(input, ['b']);    // => { a: 1, c: 1 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#omitobject-keys
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#omitobject-keys
    */
   readonly omit: typeof omit;
 
@@ -5670,7 +5670,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.pick(input, ['b']);    // => { b: 2 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#pickobject-keys
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#pickobject-keys
    */
   readonly pick: typeof pick;
 
@@ -5695,7 +5695,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.reduce(input, (text, n) => text + n, '');  // => '121'
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#reduceobject-reducer-initialvalue
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#reduceobject-reducer-initialvalue
    */
   readonly reduce: typeof reduce;
 
@@ -5721,7 +5721,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 3 };
    * Objects.reduceRight(input, (text, n) => text + n, '');   // => '321'
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#reducerightobject-reducer-initialvalue
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#reducerightobject-reducer-initialvalue
    */
   readonly reduceRight: typeof reduceRight;
 
@@ -5746,7 +5746,7 @@ export interface Api {
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.remove(input, 1);      // => 1
    * input;                         // => { b: 2, c: 1 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#removeobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#removeobject-valueorpredicate
    */
   readonly remove: typeof remove;
 
@@ -5771,7 +5771,7 @@ export interface Api {
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.removeAll(input, 1);   // => [1, 1]
    * input;                         // => { b: 2 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#removeallobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#removeallobject-valueorpredicate
    */
   readonly removeAll: typeof removeAll;
 
@@ -5797,7 +5797,7 @@ export interface Api {
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.removeLast(input, 1);  // => 1
    * input;                         // => { a: 1, b: 2 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#removelastobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#removelastobject-valueorpredicate
    */
   readonly removeLast: typeof removeLast;
 
@@ -5826,7 +5826,7 @@ export interface Api {
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.replace(input, 1, 7);  // => 1
    * input;                         // => { a: 7, b: 2, c: 1 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replaceobject-valueorpredicate-replacement
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replaceobject-valueorpredicate-replacement
    */
   readonly replace: typeof replace;
 
@@ -5855,7 +5855,7 @@ export interface Api {
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.replaceAll(input, 1, 7);   // => [1, 1]
    * input;                             // => { a: 7, b: 2, c: 7 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replaceallobject-valueorpredicate-replacement
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replaceallobject-valueorpredicate-replacement
    */
   readonly replaceAll: typeof replaceAll;
 
@@ -5884,7 +5884,7 @@ export interface Api {
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.replaceLast(input, 1, 7);  // => 1
    * input;                             // => { a: 1, b: 2, c: 7 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replacelastobject-valueorpredicate-replacement
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replacelastobject-valueorpredicate-replacement
    */
   readonly replaceLast: typeof replaceLast;
 
@@ -5911,7 +5911,7 @@ export interface Api {
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.set(input, 'a.n', 7);  // => 1
    * input;                         // => { a: { n: 7 }, b: 2 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#setobject-path-value
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#setobject-path-value
    */
   readonly set: typeof set;
 
@@ -5938,7 +5938,7 @@ export interface Api {
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.setEach(input, ['a.n', 'b'], 7);   // => [1, 2]
    * input;                                     // => { a: { n: 7 }, b: 7 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#seteachobject-paths-value
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#seteachobject-paths-value
    */
   readonly setEach: typeof setEach;
 
@@ -5959,7 +5959,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.some(input, 2);        // => true
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#someobject-valueorpredicate
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#someobject-valueorpredicate
    */
   readonly some: typeof some;
 
@@ -5987,7 +5987,7 @@ export interface Api {
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.unset(input, 'a.n');   // => true
    * input;                         // => { a: {}, b: 2 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#unsetobject-path
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#unsetobject-path
    */
   readonly unset: typeof unset;
 
@@ -6018,7 +6018,7 @@ export interface Api {
    * const input = { a: { n: 1 }, b: 2 };
    * Objects.update(input, 'a.n', n => n + 1);  // => 1
    * input;                                     // => { a: { n: 2 }, b: 2 }
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#updateobject-path-updater
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#updateobject-path-updater
    */
   readonly update: typeof update;
 
@@ -6035,7 +6035,7 @@ export interface Api {
    * @example
    * const input = { a: 1, b: 2, c: 1 };
    * Objects.values(input);         // => [1, 2, 1]
-   * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#valuesobject
+   * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#valuesobject
    */
   readonly values: typeof values;
 }

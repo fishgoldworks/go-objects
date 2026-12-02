@@ -22,6 +22,6 @@
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.findPath(input, 1);    // => ['a', 'n']
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findpathobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findpathobject-valueorpredicate-options
  */
 module.exports = require('./internal/deep').findPath;

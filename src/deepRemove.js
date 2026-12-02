@@ -26,6 +26,6 @@
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepRemove(input, 1);  // => 1
  * input;                         // => { a: {}, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepremoveobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepremoveobject-valueorpredicate-options
  */
 module.exports = require('./internal/deep').deepRemove;

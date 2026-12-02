@@ -20,6 +20,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.findLast(input, n => n < 2);   // => 1
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findlastobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findlastobject-valueorpredicate
  */
 module.exports = require('./internal/collection').findLast;

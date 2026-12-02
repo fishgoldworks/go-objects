@@ -56,11 +56,11 @@
     "eslint-plugin-jsdoc": "63.3.3",
     "globals": "16.5.0",
     "prettier": "3.9.6",
-    "terser": "5.51.2",
+    "terser": "5.51.4",
     "typescript": "5.8.3",
     "typescript-eslint": "8.70.1"
   },
   "overrides": {
-    "minimatch@<11.0.1": "11.0.4"
+    "minimatch@<11.0.8": "11.0.8"
   }
 }

@@ -14,6 +14,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.keys(input);           // => ['a', 'b', 'c']
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#keysobject
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#keysobject
  */
 module.exports = require('./internal/collection').keys;

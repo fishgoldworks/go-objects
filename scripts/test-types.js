@@ -82,7 +82,7 @@ try {
     recursive: true,
     filter: (file) => !require('./package-layout').isTemporaryPath(path.relative(root, file))
   });
-  const snippets = ['README.md', 'docs/API.md', 'docs/MIGRATION.md'].flatMap((file) => [
+  const snippets = ['README.md', 'docs/API.md', 'docs/migration.md'].flatMap((file) => [
     ...fs
       .readFileSync(path.join(consumer, 'node_modules/go-objects', file), 'utf8')
       .matchAll(/\x60\x60\x60typescript\r?\n([\s\S]*?)\r?\n\x60\x60\x60/g)

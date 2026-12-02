@@ -28,6 +28,6 @@
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.update(input, 'a.n', n => n + 1);  // => 1
  * input;                                     // => { a: { n: 2 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#updateobject-path-updater
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#updateobject-path-updater
  */
 module.exports = require('./internal/path').update;

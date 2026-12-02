@@ -27,6 +27,6 @@
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.updateImmutable(input, ['a', 'n'], n => n + 1);  // => { a: { n: 2 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#updateimmutableobject-path-updater
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#updateimmutableobject-path-updater
  */
 module.exports = require('./internal/immutable').updateImmutable;

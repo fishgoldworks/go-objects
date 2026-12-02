@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { consumerEngines } = require('./package-layout');
-const documents = ['README.md', 'docs/API.md', 'docs/MIGRATION.md'];
+const documents = ['README.md', 'docs/API.md', 'docs/migration.md'];
 const slug = (title) =>
   title
     .toLowerCase()
@@ -174,7 +174,7 @@ function render(template, metadata, api, reference) {
 
 function validateLinks(directory, outputs = {}) {
   for (const file of documents) {
-    if (file === 'docs/MIGRATION.md' && !fs.existsSync(path.join(directory, file))) continue;
+    if (file === 'docs/migration.md' && !fs.existsSync(path.join(directory, file))) continue;
     const text = outputs[file] ?? fs.readFileSync(path.join(directory, file), 'utf8');
 
     for (const [, target] of text.matchAll(/\]\(([^)\s]+)\)/g)) {

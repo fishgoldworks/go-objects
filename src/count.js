@@ -21,6 +21,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.count(input);          // => 3
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#countobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#countobject-valueorpredicate
  */
 module.exports = require('./internal/collection').count;

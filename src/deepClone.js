@@ -20,6 +20,6 @@
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepClone(input);      // => { a: { n: 1 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepclonevalue-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepclonevalue-options
  */
 module.exports = require('./internal/clone').deepClone;

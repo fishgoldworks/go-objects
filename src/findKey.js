@@ -18,6 +18,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.findKey(input, 2);     // => 'b'
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findkeyobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findkeyobject-valueorpredicate
  */
 module.exports = require('./internal/collection').findKey;

@@ -19,6 +19,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.every(input, n => n > 0);  // => true
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#everyobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#everyobject-valueorpredicate
  */
 module.exports = require('./internal/collection').every;

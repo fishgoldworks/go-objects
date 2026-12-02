@@ -25,6 +25,6 @@
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.unsetImmutable(input, ['a', 'n']);   // => { a: {}, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#unsetimmutableobject-path
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#unsetimmutableobject-path
  */
 module.exports = require('./internal/immutable').unsetImmutable;

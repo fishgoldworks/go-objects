@@ -19,6 +19,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.filter(input, n => n > 1);   // => { b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#filterobject-predicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#filterobject-predicate
  */
 module.exports = require('./internal/collection').filter;

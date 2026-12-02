@@ -31,6 +31,6 @@
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepReplaceAll(input, v => typeof v === 'number', 7);  // => [1, 2]
  * input;                                                         // => { a: { n: 7 }, b: 7 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepreplaceallobject-valueorpredicate-replacement-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepreplaceallobject-valueorpredicate-replacement-options
  */
 module.exports = require('./internal/deep').deepReplaceAll;

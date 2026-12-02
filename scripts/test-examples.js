@@ -62,7 +62,7 @@ function asEsm(code) {
 function collect(directory) {
   const examples = [];
 
-  for (const file of ['README.md', 'docs/API.md', 'docs/MIGRATION.md']) {
+  for (const file of ['README.md', 'docs/API.md', 'docs/migration.md']) {
     const text = fs.readFileSync(path.join(directory, file), 'utf8');
 
     for (const [index, match] of [

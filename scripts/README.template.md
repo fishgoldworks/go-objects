@@ -194,11 +194,12 @@ Known keys and segment tuples preserve useful types. Dynamic or parsed string pa
 
 Shallow operations enumerate own keys; deep operations visit eligible property edges and expand shared containers once. Direct imports avoid loading unrelated utility families. Tree-shaking is checked with the pinned esbuild tool.
 
-See the [performance guide](https://github.com/fishgoldworks/go-objects/blob/main/docs/PERFORMANCE.md) for historical measurements, comparison commands and limitations.
+See the [performance guide](https://github.com/fishgoldworks/go-objects/blob/master/docs/PERFORMANCE.md) for historical measurements, comparison commands and limitations.
 
 ## Migration
 
-Version 3 introduced persistent wrapper bookkeeping and stricter argument/type validation. Retain the wrapper returned from each fluent operation. Read the [migration guide](docs/MIGRATION.md) and [changelog](CHANGELOG.md) before upgrading.
+- Replace the published `0.0.1` helpers using the [upgrade guide](docs/migration.md). The current API has explicit ownership, matching and mutation rules.
+- Retain the wrapper returned from each fluent operation, and check required arguments and return values against the [API reference](docs/API.md) and [changelog](CHANGELOG.md).
 
 ## Development
 
@@ -212,7 +213,7 @@ npm test
 
 `npm run build` regenerates the README and API reference, then creates the complete consumer package. Edit `scripts/README.template.md` and `scripts/API.template.md`; the full reference supplies the README summary. `npm run docs` regenerates just the documents. `npm run test:docs` checks both documents, links, complete API entries, examples and TypeScript snippets.
 
-`npm test` runs runtime regressions. `npm run verify` builds and packs one candidate, then checks lint, formatting, documentation, coverage, declarations, generated artifacts, installed imports, runtimes, tree-shaking and bounded mutations. `npm run verify:all` adds Chromium, Firefox and WebKit checks for both readable and minified browser bundles. Install Python Playwright and all three engines using the [contributor guide](https://github.com/fishgoldworks/go-objects/blob/main/CONTRIBUTING.md#setup-and-gates). The guide also covers build recovery and focused commands.
+`npm test` runs runtime regressions. `npm run verify` builds and packs one candidate, then checks lint, formatting, documentation, coverage, declarations, generated artifacts, installed imports, runtimes, tree-shaking and bounded mutations. `npm run verify:all` adds Chromium, Firefox and WebKit checks for both readable and minified browser bundles. Install Python Playwright and all three engines using the [contributor guide](https://github.com/fishgoldworks/go-objects/blob/master/CONTRIBUTING.md#setup-and-gates). The guide also covers build recovery and focused commands.
 
 The coverage badge reports source-line coverage. The verification thresholds are 100% lines/functions and 99% branches; coverage complements behavioural tests. The docs badge counts complete utility, callable and wrapper-accessor entries.
 
@@ -221,10 +222,10 @@ Generated consumer files live in `package/`; the repository is private developme
 ## Further reading
 
 - [Full API documentation](docs/API.md): Parameters, return values, errors and examples for every utility.
-- [Migration guide](docs/MIGRATION.md): Upgrade guidance from the published package.
+- [Migration guide](docs/migration.md): Upgrade guidance from the published package.
 - [Changelog](CHANGELOG.md): Consumer-visible changes and published history.
-- [Design guide](https://github.com/fishgoldworks/go-objects/blob/main/docs/project-design.md): Architecture and shared implementation rules.
-- [Contributor guide](https://github.com/fishgoldworks/go-objects/blob/main/CONTRIBUTING.md): Setup, development, validation and release commands.
+- [Design guide](https://github.com/fishgoldworks/go-objects/blob/master/docs/project-design.md): Architecture and shared implementation rules.
+- [Contributor guide](https://github.com/fishgoldworks/go-objects/blob/master/CONTRIBUTING.md): Setup, development, validation and release commands.
 
 ## Licence
 

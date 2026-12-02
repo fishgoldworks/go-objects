@@ -19,6 +19,6 @@
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.has(input, 'a.n');     // => true
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#hasobject-path
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#hasobject-path
  */
 module.exports = require('./internal/path').has;

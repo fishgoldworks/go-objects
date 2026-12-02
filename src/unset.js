@@ -26,6 +26,6 @@
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.unset(input, 'a.n');   // => true
  * input;                         // => { a: {}, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#unsetobject-path
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#unsetobject-path
  */
 module.exports = require('./internal/path').unset;

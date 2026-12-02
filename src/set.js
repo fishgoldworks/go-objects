@@ -25,6 +25,6 @@
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.set(input, 'a.n', 7);  // => 1
  * input;                         // => { a: { n: 7 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#setobject-path-value
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#setobject-path-value
  */
 module.exports = require('./internal/path').set;

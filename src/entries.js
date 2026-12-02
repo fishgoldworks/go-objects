@@ -15,6 +15,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.entries(input);        // => [['a', 1], ['b', 2], ['c', 1]]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#entriesobject
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#entriesobject
  */
 module.exports = require('./internal/collection').entries;

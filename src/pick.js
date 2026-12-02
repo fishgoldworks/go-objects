@@ -19,6 +19,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.pick(input, ['b']);    // => { b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#pickobject-keys
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#pickobject-keys
  */
 module.exports = require('./internal/collection').pick;

@@ -23,6 +23,6 @@
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepMap(input, v => typeof v === 'number' ? v * 2 : v);  // => { a: { n: 2 }, b: 4 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepmapobject-callback-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepmapobject-callback-options
  */
 module.exports = require('./internal/deep').deepMap;

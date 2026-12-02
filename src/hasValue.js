@@ -18,6 +18,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.hasValue(input, 2);    // => true
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#hasvalueobject-value
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#hasvalueobject-value
  */
 module.exports = require('./internal/collection').hasValue;

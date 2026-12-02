@@ -19,6 +19,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.some(input, 2);        // => true
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#someobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#someobject-valueorpredicate
  */
 module.exports = require('./internal/collection').some;

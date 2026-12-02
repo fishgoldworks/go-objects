@@ -23,6 +23,6 @@
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFindEntry(input, 1);   // => [['a', 'n'], 1]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindentryobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindentryobject-valueorpredicate-options
  */
 module.exports = require('./internal/deep').deepFindEntry;

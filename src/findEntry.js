@@ -20,6 +20,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.findEntry(input, 2);   // => ['b', 2]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findentryobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findentryobject-valueorpredicate
  */
 module.exports = require('./internal/collection').findEntry;

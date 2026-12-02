@@ -297,7 +297,7 @@ test('TypeScript example checking preserves source and uses package resolution',
       ].join('\n')
     );
     fs.writeFileSync(path.join(root, 'docs/API.md'), '# Fixture API\n');
-    fs.writeFileSync(path.join(root, 'docs/MIGRATION.md'), '# Fixture migration\n');
+    fs.writeFileSync(path.join(root, 'docs/migration.md'), '# Fixture migration\n');
     checkTypes(root);
     const markdown = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
 

@@ -23,6 +23,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.mapKeys(input, (_, k) => k.toUpperCase());   // => { A: 1, B: 2, C: 1 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#mapkeysobject-callback-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#mapkeysobject-callback-options
  */
 module.exports = require('./internal/collection').mapKeys;

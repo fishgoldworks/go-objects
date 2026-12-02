@@ -15,7 +15,7 @@ const consumerFiles = [
   'CHANGELOG.md',
   'LICENSE.md',
   'docs/API.md',
-  'docs/MIGRATION.md'
+  'docs/migration.md'
 ];
 
 function consumerManifest(names) {

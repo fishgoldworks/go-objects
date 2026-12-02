@@ -23,6 +23,6 @@
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.remove(input, 1);      // => 1
  * input;                         // => { b: 2, c: 1 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#removeobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#removeobject-valueorpredicate
  */
 module.exports = require('./internal/collection').remove;

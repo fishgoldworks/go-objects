@@ -27,6 +27,6 @@
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.setImmutable(input, ['a', 'n'], 7);  // => { a: { n: 7 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#setimmutableobject-path-value
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#setimmutableobject-path-value
  */
 module.exports = require('./internal/immutable').setImmutable;

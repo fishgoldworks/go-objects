@@ -22,6 +22,6 @@
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFindAll(input, v => typeof v === 'number');  // => [1, 2]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindallobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindallobject-valueorpredicate-options
  */
 module.exports = require('./internal/deep').deepFindAll;

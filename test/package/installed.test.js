@@ -99,7 +99,7 @@ test('packed archive installs offline and resolves public imports', () => {
       'dist/go-objects.d.mts',
       'README.md',
       'docs/API.md',
-      'docs/MIGRATION.md',
+      'docs/migration.md',
       'CHANGELOG.md',
       'LICENSE.md'
     ])

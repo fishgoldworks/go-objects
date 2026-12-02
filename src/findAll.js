@@ -18,6 +18,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.findAll(input, 1);     // => [1, 1]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findallobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findallobject-valueorpredicate
  */
 module.exports = require('./internal/collection').findAll;

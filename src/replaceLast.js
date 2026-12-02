@@ -27,6 +27,6 @@
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.replaceLast(input, 1, 7);  // => 1
  * input;                             // => { a: 1, b: 2, c: 7 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replacelastobject-valueorpredicate-replacement
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replacelastobject-valueorpredicate-replacement
  */
 module.exports = require('./internal/collection').replaceLast;

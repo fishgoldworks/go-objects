@@ -8,8 +8,6 @@
 
 Version `0.0.1` is the published upgrade baseline. Its npm archive contains an `index.js` that requires the missing `src/Functions`; the included `src/Objects.js` also requires a missing `Types` module. If your application uses a repaired or vendored copy, compare its actual behaviour with the current [API contracts](API.md). The current package is a substantial API replacement, not a drop-in repair of that source.
 
-The earlier `2.x` and `3.0.x` entries in this checkout described unpublished development snapshots. They are consolidated in the current changelog; changes relevant to users of those snapshots are covered below without implying separate published releases.
-
 ### Imports and runtime support
 
 Load the callable namespace through `require('go-objects')`, use named/default ESM imports, or import a documented function such as `go-objects/get`. Replace direct imports of `src/Objects.js`; it is not a current public entry. CommonJS and ESM are separate implementations, so do not compare their functions or wrappers by reference or `instanceof` across formats.

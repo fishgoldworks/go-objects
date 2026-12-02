@@ -23,6 +23,6 @@
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFindLast(input, v => typeof v === 'number');   // => 2
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindlastobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindlastobject-valueorpredicate-options
  */
 module.exports = require('./internal/deep').deepFindLast;

@@ -19,6 +19,6 @@
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.omit(input, ['b']);    // => { a: 1, c: 1 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#omitobject-keys
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#omitobject-keys
  */
 module.exports = require('./internal/collection').omit;
