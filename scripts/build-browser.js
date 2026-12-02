@@ -4,13 +4,15 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { minify_sync: minify } = require('terser');
 
-// Keep observable names, property access and callable host-object semantics intact.
-module.exports = function browserBundles(root, name, source) {
-  const metadata = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+function bundleNotice(root, metadata) {
   const notices = ['LICENSE.md', 'LICENSE', 'THIRD_PARTY_NOTICES']
     .filter((file) => fs.existsSync(path.join(root, file)))
     .map((file) => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n').trim());
-  const notice = `/*! ${metadata.name} v${metadata.version} | ${metadata.license}\n\n${notices.join('\n\n')}\n*/`;
+  return `/*! ${metadata.name} v${metadata.version} | ${metadata.license}\n\n${notices.join('\n\n')}\n*/`;
+}
+
+// Keep observable names, property access and callable host-object semantics intact.
+function browserBundles(name, source, notice) {
   const filename = name + '.js';
   const readable = minify(
     { [name + '.source.js']: source },
@@ -48,4 +50,6 @@ module.exports = function browserBundles(root, name, source) {
   }
 
   return output;
-};
+}
+
+module.exports = { browserBundles, bundleNotice };

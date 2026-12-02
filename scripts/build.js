@@ -7,6 +7,7 @@ const path = require('node:path');
 const ts = require('typescript');
 const { spawnSync } = require('node:child_process');
 const { assertCompleted } = require('./consumer-tools');
+const { browserBundles, bundleNotice } = require('./build-browser');
 const root = path.resolve(__dirname, '..');
 const pkg = require('../package.json');
 const sourceRoot = path.join(root, 'src');
@@ -303,8 +304,10 @@ export = utility;
 
   const wrapper = emit('ObjectWrapper.mjs');
   const lexical = scopes.join('\n');
+  const notice = bundleNotice(root, pkg);
   const esmBundle =
-    banner +
+    notice +
+    '\n' +
     lexical +
     '\nconst Objects = ' +
     wrapper +
@@ -326,7 +329,7 @@ export = utility;
   const browserSource = compatible(umd, 'go-objects.source.js');
 
   fs.mkdirSync(path.join(outputRoot, 'dist'), { recursive: true });
-  for (const [file, content] of Object.entries(require('./build-browser')(root, 'go-objects', browserSource)))
+  for (const [file, content] of Object.entries(browserBundles(pkg.name, browserSource, notice)))
     fs.writeFileSync(path.join(outputRoot, 'dist', file), content);
   write(path.join(outputRoot, 'dist/go-objects.mjs'), esmBundle);
   write(

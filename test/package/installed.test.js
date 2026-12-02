@@ -108,7 +108,7 @@ test('packed archive installs offline and resolves public imports', () => {
     for (const file of info.files) {
       assert.match(
         file.path,
-        /^(?:[a-zA-Z]+\.js|package\.json|README\.md|docs\/(?:API|MIGRATION)\.md|CHANGELOG\.md|LICENSE\.md|index\.(?:js|mjs|d\.ts|d\.mts)|src\/(?:internal\/)?[\w-]+\.(?:js|d\.ts)|esm\/(?:internal\/)?[\w-]+\.(?:mjs|d\.mts)|types\/api\.d\.ts|dist\/go-objects\.(?:js|js\.map|min\.js|min\.js\.map|mjs|d\.ts|d\.mts))$/,
+        /^(?:[a-zA-Z]+\.js|package\.json|README\.md|docs\/(?:API|migration)\.md|CHANGELOG\.md|LICENSE\.md|index\.(?:js|mjs|d\.ts|d\.mts)|src\/(?:internal\/)?[\w-]+\.(?:js|d\.ts)|esm\/(?:internal\/)?[\w-]+\.(?:mjs|d\.mts)|types\/api\.d\.ts|dist\/go-objects\.(?:js|js\.map|min\.js|min\.js\.map|mjs|d\.ts|d\.mts))$/,
         'Unexpected package file: ' + file.path
       );
       assert.ok(

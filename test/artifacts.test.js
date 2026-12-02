@@ -37,6 +37,10 @@ test('native ESM exposes default and all named utilities', async () => {
 });
 test('standalone ESM browser bundle exposes the complete API', async () => {
   const esm = await import('../package/dist/go-objects.mjs');
+  const notice = fs.readFileSync(path.join(root, 'LICENSE.md'), 'utf8').replace(/\r\n/g, '\n').trim();
+  const bundle = fs.readFileSync(path.join(root, 'package/dist/go-objects.mjs'), 'utf8');
+
+  assert.ok(bundle.includes(notice), 'Standalone ESM bundle must include the canonical licence notice');
 
   assert.equal(typeof esm.default, 'function');
   assert.equal(Object.keys(esm).length, 61);
