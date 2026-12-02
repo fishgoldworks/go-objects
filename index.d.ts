@@ -6,7 +6,7 @@ import type * as Types from './types/api.js';
  * mutators still share and change the underlying input data.
  * @param value The initial pipeline value, retained by reference.
  * @returns A fresh wrapper whose current value and last result equal the input.
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#objectsvalue
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#objectsvalue
  */
 declare const Objects: Types.Api;
 declare namespace Objects {

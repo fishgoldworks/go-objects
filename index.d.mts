@@ -29,7 +29,7 @@ export type {
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.clone(input);          // => { a: { n: 1 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#clonevalue-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#clonevalue-options
  */
 export const clone: typeof Objects.clone;
 
@@ -53,7 +53,7 @@ export const clone: typeof Objects.clone;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.count(input);          // => 3
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#countobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#countobject-valueorpredicate
  */
 export const count: typeof Objects.count;
 
@@ -76,7 +76,7 @@ export const count: typeof Objects.count;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepClone(input);      // => { a: { n: 1 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepclonevalue-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepclonevalue-options
  */
 export const deepClone: typeof Objects.deepClone;
 
@@ -100,7 +100,7 @@ export const deepClone: typeof Objects.deepClone;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepCount(input, () => true);  // => 3
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepcountobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepcountobject-valueorpredicate-options
  */
 export const deepCount: typeof Objects.deepCount;
 
@@ -125,7 +125,7 @@ export const deepCount: typeof Objects.deepCount;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFilter(input, v => typeof v !== 'number' || v > 1);  // => { a: {}, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfilterobject-predicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfilterobject-predicate-options
  */
 export const deepFilter: typeof Objects.deepFilter;
 
@@ -149,7 +149,7 @@ export const deepFilter: typeof Objects.deepFilter;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFind(input, 1);    // => 1
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindobject-valueorpredicate-options
  */
 export const deepFind: typeof Objects.deepFind;
 
@@ -173,7 +173,7 @@ export const deepFind: typeof Objects.deepFind;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFindAll(input, v => typeof v === 'number');  // => [1, 2]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindallobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindallobject-valueorpredicate-options
  */
 export const deepFindAll: typeof Objects.deepFindAll;
 
@@ -197,7 +197,7 @@ export const deepFindAll: typeof Objects.deepFindAll;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFindKey(input, 1);   // => 'n'
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindkeyobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindkeyobject-valueorpredicate-options
  */
 export const deepFindKey: typeof Objects.deepFindKey;
 
@@ -222,7 +222,7 @@ export const deepFindKey: typeof Objects.deepFindKey;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFindLast(input, v => typeof v === 'number');   // => 2
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindlastobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindlastobject-valueorpredicate-options
  */
 export const deepFindLast: typeof Objects.deepFindLast;
 
@@ -246,7 +246,7 @@ export const deepFindLast: typeof Objects.deepFindLast;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepForEach(input, () => undefined);   // => { a: { n: 1 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepforeachobject-callback-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepforeachobject-callback-options
  */
 export const deepForEach: typeof Objects.deepForEach;
 
@@ -272,7 +272,7 @@ export const deepForEach: typeof Objects.deepForEach;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepMap(input, v => typeof v === 'number' ? v * 2 : v);  // => { a: { n: 2 }, b: 4 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepmapobject-callback-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepmapobject-callback-options
  */
 export const deepMap: typeof Objects.deepMap;
 
@@ -299,7 +299,7 @@ export const deepMap: typeof Objects.deepMap;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepMapKeys(input, (_, k) => k.toUpperCase());   // => { A: { N: 1 }, B: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepmapkeysobject-callback-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepmapkeysobject-callback-options
  */
 export const deepMapKeys: typeof Objects.deepMapKeys;
 
@@ -327,7 +327,7 @@ export const deepMapKeys: typeof Objects.deepMapKeys;
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepRemove(input, 1);  // => 1
  * input;                         // => { a: {}, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepremoveobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepremoveobject-valueorpredicate-options
  */
 export const deepRemove: typeof Objects.deepRemove;
 
@@ -356,7 +356,7 @@ export const deepRemove: typeof Objects.deepRemove;
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepRemoveAll(input, v => typeof v === 'number');  // => [1, 2]
  * input;                                                     // => { a: {} }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepremoveallobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepremoveallobject-valueorpredicate-options
  */
 export const deepRemoveAll: typeof Objects.deepRemoveAll;
 
@@ -385,7 +385,7 @@ export const deepRemoveAll: typeof Objects.deepRemoveAll;
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepRemoveLast(input, v => typeof v === 'number');   // => 2
  * input;                                                       // => { a: { n: 1 } }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepremovelastobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepremovelastobject-valueorpredicate-options
  */
 export const deepRemoveLast: typeof Objects.deepRemoveLast;
 
@@ -417,7 +417,7 @@ export const deepRemoveLast: typeof Objects.deepRemoveLast;
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepReplace(input, 1, 7);  // => 1
  * input;                             // => { a: { n: 7 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepreplaceobject-valueorpredicate-replacement-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepreplaceobject-valueorpredicate-replacement-options
  */
 export const deepReplace: typeof Objects.deepReplace;
 
@@ -450,7 +450,7 @@ export const deepReplace: typeof Objects.deepReplace;
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepReplaceAll(input, v => typeof v === 'number', 7);  // => [1, 2]
  * input;                                                         // => { a: { n: 7 }, b: 7 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepreplaceallobject-valueorpredicate-replacement-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepreplaceallobject-valueorpredicate-replacement-options
  */
 export const deepReplaceAll: typeof Objects.deepReplaceAll;
 
@@ -483,7 +483,7 @@ export const deepReplaceAll: typeof Objects.deepReplaceAll;
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepReplaceLast(input, v => typeof v === 'number', 7);   // => 2
  * input;                                                           // => { a: { n: 1 }, b: 7 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepreplacelastobject-valueorpredicate-replacement-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepreplacelastobject-valueorpredicate-replacement-options
  */
 export const deepReplaceLast: typeof Objects.deepReplaceLast;
 
@@ -500,7 +500,7 @@ export const deepReplaceLast: typeof Objects.deepReplaceLast;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.entries(input);        // => [['a', 1], ['b', 2], ['c', 1]]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#entriesobject
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#entriesobject
  */
 export const entries: typeof Objects.entries;
 
@@ -521,7 +521,7 @@ export const entries: typeof Objects.entries;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.every(input, n => n > 0);  // => true
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#everyobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#everyobject-valueorpredicate
  */
 export const every: typeof Objects.every;
 
@@ -541,7 +541,7 @@ export const every: typeof Objects.every;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.except(input, { b: 2 });   // => { a: 1, c: 1 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#exceptobject-others
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#exceptobject-others
  */
 export const except: typeof Objects.except;
 
@@ -562,7 +562,7 @@ export const except: typeof Objects.except;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.filter(input, n => n > 1);   // => { b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#filterobject-predicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#filterobject-predicate
  */
 export const filter: typeof Objects.filter;
 
@@ -583,7 +583,7 @@ export const filter: typeof Objects.filter;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.find(input, n => n > 1);   // => 2
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findobject-valueorpredicate
  */
 export const find: typeof Objects.find;
 
@@ -603,7 +603,7 @@ export const find: typeof Objects.find;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.findAll(input, 1);     // => [1, 1]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findallobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findallobject-valueorpredicate
  */
 export const findAll: typeof Objects.findAll;
 
@@ -625,7 +625,7 @@ export const findAll: typeof Objects.findAll;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.findEntry(input, 2);   // => ['b', 2]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findentryobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findentryobject-valueorpredicate
  */
 export const findEntry: typeof Objects.findEntry;
 
@@ -645,7 +645,7 @@ export const findEntry: typeof Objects.findEntry;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.findKey(input, 2);     // => 'b'
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findkeyobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findkeyobject-valueorpredicate
  */
 export const findKey: typeof Objects.findKey;
 
@@ -667,7 +667,7 @@ export const findKey: typeof Objects.findKey;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.findLast(input, n => n < 2);   // => 1
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findlastobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findlastobject-valueorpredicate
  */
 export const findLast: typeof Objects.findLast;
 
@@ -691,7 +691,7 @@ export const findLast: typeof Objects.findLast;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.findPath(input, 1);    // => ['a', 'n']
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#findpathobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#findpathobject-valueorpredicate-options
  */
 export const findPath: typeof Objects.findPath;
 
@@ -712,7 +712,7 @@ export const findPath: typeof Objects.findPath;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.forEach(input, () => undefined);   // => { a: 1, b: 2, c: 1 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#foreachobject-callback
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#foreachobject-callback
  */
 export const forEach: typeof Objects.forEach;
 
@@ -736,7 +736,7 @@ export const forEach: typeof Objects.forEach;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.get(input, 'a.n');     // => 1
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#getobject-path-defaultvalue
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#getobject-path-defaultvalue
  */
 export const get: typeof Objects.get;
 
@@ -758,7 +758,7 @@ export const get: typeof Objects.get;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.getEach(input, ['a.n', 'b', 'absent'], 9);   // => [1, 2, 9]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#geteachobject-paths-defaultvalue
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#geteachobject-paths-defaultvalue
  */
 export const getEach: typeof Objects.getEach;
 
@@ -779,7 +779,7 @@ export const getEach: typeof Objects.getEach;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.has(input, 'a.n');     // => true
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#hasobject-path
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#hasobject-path
  */
 export const has: typeof Objects.has;
 
@@ -797,7 +797,7 @@ export const has: typeof Objects.has;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.hasKey(input, 'a');    // => true
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#haskeyobject-key
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#haskeyobject-key
  */
 export const hasKey: typeof Objects.hasKey;
 
@@ -815,7 +815,7 @@ export const hasKey: typeof Objects.hasKey;
  * @example
  * const input = Object.defineProperty({}, 'hidden', { value: 1 });
  * Objects.hasProp(input, 'hidden');  // => true
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#haspropobject-key
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#haspropobject-key
  */
 export const hasProp: typeof Objects.hasProp;
 
@@ -835,7 +835,7 @@ export const hasProp: typeof Objects.hasProp;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.hasValue(input, 2);    // => true
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#hasvalueobject-value
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#hasvalueobject-value
  */
 export const hasValue: typeof Objects.hasValue;
 
@@ -855,7 +855,7 @@ export const hasValue: typeof Objects.hasValue;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.intersect(input, { b: 2 });  // => { b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#intersectobject-others
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#intersectobject-others
  */
 export const intersect: typeof Objects.intersect;
 
@@ -871,7 +871,7 @@ export const intersect: typeof Objects.intersect;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.keys(input);           // => ['a', 'b', 'c']
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#keysobject
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#keysobject
  */
 export const keys: typeof Objects.keys;
 
@@ -892,7 +892,7 @@ export const keys: typeof Objects.keys;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.map(input, n => n * 2);  // => { a: 2, b: 4, c: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#mapobject-callback
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#mapobject-callback
  */
 export const map: typeof Objects.map;
 
@@ -917,7 +917,7 @@ export const map: typeof Objects.map;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.mapKeys(input, (_, k) => k.toUpperCase());   // => { A: 1, B: 2, C: 1 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#mapkeysobject-callback-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#mapkeysobject-callback-options
  */
 export const mapKeys: typeof Objects.mapKeys;
 
@@ -937,7 +937,7 @@ export const mapKeys: typeof Objects.mapKeys;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.merge(input, { a: 9, d: 4 });  // => { a: 9, b: 2, c: 1, d: 4 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#mergeobject-others
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#mergeobject-others
  */
 export const merge: typeof Objects.merge;
 
@@ -958,7 +958,7 @@ export const merge: typeof Objects.merge;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.omit(input, ['b']);    // => { a: 1, c: 1 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#omitobject-keys
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#omitobject-keys
  */
 export const omit: typeof Objects.omit;
 
@@ -979,7 +979,7 @@ export const omit: typeof Objects.omit;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.pick(input, ['b']);    // => { b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#pickobject-keys
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#pickobject-keys
  */
 export const pick: typeof Objects.pick;
 
@@ -1004,7 +1004,7 @@ export const pick: typeof Objects.pick;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.reduce(input, (text, n) => text + n, '');  // => '121'
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#reduceobject-reducer-initialvalue
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#reduceobject-reducer-initialvalue
  */
 export const reduce: typeof Objects.reduce;
 
@@ -1030,7 +1030,7 @@ export const reduce: typeof Objects.reduce;
  * @example
  * const input = { a: 1, b: 2, c: 3 };
  * Objects.reduceRight(input, (text, n) => text + n, '');   // => '321'
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#reducerightobject-reducer-initialvalue
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#reducerightobject-reducer-initialvalue
  */
 export const reduceRight: typeof Objects.reduceRight;
 
@@ -1055,7 +1055,7 @@ export const reduceRight: typeof Objects.reduceRight;
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.remove(input, 1);      // => 1
  * input;                         // => { b: 2, c: 1 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#removeobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#removeobject-valueorpredicate
  */
 export const remove: typeof Objects.remove;
 
@@ -1080,7 +1080,7 @@ export const remove: typeof Objects.remove;
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.removeAll(input, 1);   // => [1, 1]
  * input;                         // => { b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#removeallobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#removeallobject-valueorpredicate
  */
 export const removeAll: typeof Objects.removeAll;
 
@@ -1106,7 +1106,7 @@ export const removeAll: typeof Objects.removeAll;
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.removeLast(input, 1);  // => 1
  * input;                         // => { a: 1, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#removelastobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#removelastobject-valueorpredicate
  */
 export const removeLast: typeof Objects.removeLast;
 
@@ -1135,7 +1135,7 @@ export const removeLast: typeof Objects.removeLast;
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.replace(input, 1, 7);  // => 1
  * input;                         // => { a: 7, b: 2, c: 1 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replaceobject-valueorpredicate-replacement
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replaceobject-valueorpredicate-replacement
  */
 export const replace: typeof Objects.replace;
 
@@ -1164,7 +1164,7 @@ export const replace: typeof Objects.replace;
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.replaceAll(input, 1, 7);   // => [1, 1]
  * input;                             // => { a: 7, b: 2, c: 7 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replaceallobject-valueorpredicate-replacement
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replaceallobject-valueorpredicate-replacement
  */
 export const replaceAll: typeof Objects.replaceAll;
 
@@ -1193,7 +1193,7 @@ export const replaceAll: typeof Objects.replaceAll;
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.replaceLast(input, 1, 7);  // => 1
  * input;                             // => { a: 1, b: 2, c: 7 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#replacelastobject-valueorpredicate-replacement
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#replacelastobject-valueorpredicate-replacement
  */
 export const replaceLast: typeof Objects.replaceLast;
 
@@ -1220,7 +1220,7 @@ export const replaceLast: typeof Objects.replaceLast;
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.set(input, 'a.n', 7);  // => 1
  * input;                         // => { a: { n: 7 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#setobject-path-value
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#setobject-path-value
  */
 export const set: typeof Objects.set;
 
@@ -1247,7 +1247,7 @@ export const set: typeof Objects.set;
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.setEach(input, ['a.n', 'b'], 7);   // => [1, 2]
  * input;                                     // => { a: { n: 7 }, b: 7 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#seteachobject-paths-value
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#seteachobject-paths-value
  */
 export const setEach: typeof Objects.setEach;
 
@@ -1268,7 +1268,7 @@ export const setEach: typeof Objects.setEach;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.some(input, 2);        // => true
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#someobject-valueorpredicate
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#someobject-valueorpredicate
  */
 export const some: typeof Objects.some;
 
@@ -1296,7 +1296,7 @@ export const some: typeof Objects.some;
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.unset(input, 'a.n');   // => true
  * input;                         // => { a: {}, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#unsetobject-path
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#unsetobject-path
  */
 export const unset: typeof Objects.unset;
 
@@ -1326,7 +1326,7 @@ export const unset: typeof Objects.unset;
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.update(input, 'a.n', n => n + 1);  // => 1
  * input;                                     // => { a: { n: 2 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#updateobject-path-updater
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#updateobject-path-updater
  */
 export const update: typeof Objects.update;
 
@@ -1343,7 +1343,7 @@ export const update: typeof Objects.update;
  * @example
  * const input = { a: 1, b: 2, c: 1 };
  * Objects.values(input);         // => [1, 2, 1]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#valuesobject
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#valuesobject
  */
 export const values: typeof Objects.values;
 
@@ -1372,7 +1372,7 @@ export const values: typeof Objects.values;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.setImmutable(input, ['a', 'n'], 7);  // => { a: { n: 7 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#setimmutableobject-path-value
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#setimmutableobject-path-value
  */
 export const setImmutable: typeof Objects.setImmutable;
 
@@ -1401,7 +1401,7 @@ export const setImmutable: typeof Objects.setImmutable;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.updateImmutable(input, ['a', 'n'], n => n + 1);  // => { a: { n: 2 }, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#updateimmutableobject-path-updater
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#updateimmutableobject-path-updater
  */
 export const updateImmutable: typeof Objects.updateImmutable;
 
@@ -1428,7 +1428,7 @@ export const updateImmutable: typeof Objects.updateImmutable;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.unsetImmutable(input, ['a', 'n']);   // => { a: {}, b: 2 }
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#unsetimmutableobject-path
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#unsetimmutableobject-path
  */
 export const unsetImmutable: typeof Objects.unsetImmutable;
 
@@ -1453,6 +1453,6 @@ export const unsetImmutable: typeof Objects.unsetImmutable;
  * @example
  * const input = { a: { n: 1 }, b: 2 };
  * Objects.deepFindEntry(input, 1);   // => [['a', 'n'], 1]
- * @see https://github.com/fishgoldworks/go-objects/blob/main/docs/API.md#deepfindentryobject-valueorpredicate-options
+ * @see https://github.com/fishgoldworks/go-objects/blob/master/docs/API.md#deepfindentryobject-valueorpredicate-options
  */
 export const deepFindEntry: typeof Objects.deepFindEntry;
