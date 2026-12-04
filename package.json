@@ -1,24 +1,75 @@
 {
-    "name": "go-objects",
-    "description": "Object utilities",
-    "author": "Michael Ko",
-    "email": "koyote130708@gmail.com",
-    "version": "0.0.1",
-    "license": "GNU LGPLv3",
-    "keywords": ["object", "utilities"],
-    "main": "index.js",
-    "scripts": {
-        "test": "mocha -u tdd test/ObjectsTest.js",
-		"test-coverage": "nyc --reporter=html mocha -u tdd test/ObjectsTest.js",
-        "doc": "documentation build src/Objects.js -f md -o README.md",
-        "doc-html": "documentation build src/Objects.js -f html -o docs"
-    },
-    "dependencies": {
-    },
-    "devDependencies": {
-        "chai": "^3.5.0",
-        "mocha": "^3.1.2",
-        "documentation": "^13.2.5"
-    },
-    "engine": "node >= 0.10"
+  "name": "go-objects",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JavaScript utilities for inspecting and transforming objects, updating nested values and cloning object graphs.",
+  "license": "MIT",
+  "author": {
+    "name": "fishgoldworks",
+    "url": "https://github.com/fishgoldworks"
+  },
+  "keywords": [
+    "object-utils",
+    "object-path",
+    "immutable-update",
+    "deep-clone",
+    "object-traversal",
+    "map-values",
+    "map-keys",
+    "object-filter",
+    "object-pick",
+    "object-omit",
+    "shallow-merge"
+  ],
+  "homepage": "https://github.com/fishgoldworks/go-objects",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fishgoldworks/go-objects.git"
+  },
+  "type": "commonjs",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "docs": "node scripts/docs.js",
+    "pack:package": "node scripts/pack-package.js",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix --max-warnings 0",
+    "format": "node scripts/format.mjs",
+    "format:check": "prettier . --check",
+    "test": "node scripts/test.js",
+    "test:docs": "node scripts/docs.js --check && node scripts/lib/check-library-readme.cjs --repository . && node --test test/docs/*.test.js && node scripts/test-examples.js",
+    "test:types": "node scripts/test-types.js",
+    "test:build": "node --test test/build.test.js",
+    "test:tooling": "node --test test/tooling/*.test.{js,mjs}",
+    "test:artifacts": "node --test test/artifacts.test.js",
+    "test:runtime": "node scripts/test-runtime.js",
+    "test:tree-shaking": "node scripts/test-tree-shaking.js",
+    "test:package": "node scripts/test-package.js",
+    "test:release": "node --test test/package/workflow.test.js test/package/verify.test.js",
+    "test:browser": "python scripts/test-browser.py",
+    "test:mutations": "node scripts/test-mutations.js",
+    "coverage": "node scripts/test.js --coverage",
+    "verify": "node scripts/verify.js",
+    "verify:all": "node scripts/verify.js --all",
+    "benchmark": "node scripts/benchmark.js",
+    "benchmark:compare": "node scripts/benchmark-compare.js",
+    "prepack": "node scripts/root-package-guard.js",
+    "prepublishOnly": "node scripts/root-package-guard.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@stylistic/eslint-plugin": "5.10.0",
+    "esbuild": "0.25.5",
+    "eslint": "10.11.0",
+    "eslint-plugin-jsdoc": "63.3.3",
+    "globals": "16.5.0",
+    "prettier": "3.9.6",
+    "terser": "5.51.4",
+    "typescript": "5.8.3",
+    "typescript-eslint": "8.70.1"
+  },
+  "overrides": {
+    "minimatch@<11.0.8": "11.0.8"
+  }
 }
