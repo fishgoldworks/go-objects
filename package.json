@@ -2,7 +2,7 @@
   "name": "go-objects",
   "version": "1.0.0",
   "private": true,
-  "description": "JavaScript utilities for inspecting and transforming objects, updating nested values and cloning object graphs.",
+  "description": "Object utilities for inspection, transformation and deep cloning.",
   "license": "MIT",
   "author": {
     "name": "fishgoldworks",
