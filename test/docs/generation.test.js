@@ -237,6 +237,10 @@ for (const [name, code] of [
   ],
   ['spaced standalone import', ["const get = require( 'go-objects/get' );", "get({ n: 3 }, 'n'); // => 3"].join('\n')],
   [
+    'destructured root import',
+    ["const { get: read } = require('go-objects');", "read({ n: 3 }, 'n'); // => 3"].join('\n')
+  ],
+  [
     'multiline standalone import',
     ["const get =\n  require(\n    'go-objects/get'\n  );", "get({ n: 3 }, 'n'); // => 3"].join('\n')
   ]
@@ -458,7 +462,7 @@ test('README script delivery selects the exact version and rejects unrelated URL
           fence
       );
 
-    document(prefix + 'dist/go-objects.js');
+    document(prefix + 'dist/go-objects.min.js');
     const readable = browserDocument(root, 'go-objects.js');
 
     assert.equal(readable.scriptUrl, prefix + 'dist/go-objects.js');
@@ -469,8 +473,9 @@ test('README script delivery selects the exact version and rejects unrelated URL
     assert.ok(minified.html.includes('<script src="' + minified.scriptUrl + '"></script>'));
     assert.throws(() => browserDocument(root, '../index.js'), /Unsupported browser bundle/);
     for (const url of [
-      prefix.replace('@1.0.0', '@latest') + 'dist/go-objects.js',
-      'https://example.test/go-objects.js',
+      prefix.replace('@1.0.0', '@latest') + 'dist/go-objects.min.js',
+      'https://example.test/go-objects.min.js',
+      prefix + 'dist/go-objects.js',
       prefix + 'dist/missing.js'
     ]) {
       document(url);

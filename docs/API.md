@@ -740,11 +740,11 @@ Creates a record by renaming own enumerable keys while retaining their values.
 
 **Parameters**
 
-| Parameter  | Type             | Default     | Description                                                                                                         |
-| ---------- | ---------------- | ----------- | ------------------------------------------------------------------------------------------------------------------- |
-| `object`   | `object`         | —           | The input object or value.                                                                                          |
-| `callback` | `Callback`       | —           | Called with `(value, key, object)` and `this` bound to the input. Must return a string, symbol or safe integer key. |
-| `options?` | `MapKeysOptions` | `undefined` | Optional settings; see key-mapping collision rules below. Unknown options throw.                                    |
+| Parameter  | Type                                                | Default     | Description                                                                                                         |
+| ---------- | --------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------- |
+| `object`   | `object`                                            | —           | The input object or value.                                                                                          |
+| `callback` | `Callback`                                          | —           | Called with `(value, key, object)` and `this` bound to the input. Must return a string, symbol or safe integer key. |
+| `options?` | [`MapKeysOptions`](#iteration-and-transformation-1) | `undefined` | Optional settings; see key-mapping collision rules below. Unknown options throw.                                    |
 
 **Returns:** `Renamed<T, K>` — A new record with mapped keys and original value references.
 
@@ -1162,11 +1162,11 @@ Returns the path to the first deep match during depth-first traversal.
 
 **Parameters**
 
-| Parameter          | Type               | Default     | Description                                                                                                        |
-| ------------------ | ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| `object`           | `object`           | —           | The input root whose own enumerable properties are traversed.                                                      |
-| `valueOrPredicate` | `DeepMatcher`      | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
-| `options?`         | `TraversalOptions` | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
+| Parameter          | Type                                     | Default     | Description                                                                                                        |
+| ------------------ | ---------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| `object`           | `object`                                 | —           | The input root whose own enumerable properties are traversed.                                                      |
+| `valueOrPredicate` | `DeepMatcher`                            | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
+| `options?`         | [`TraversalOptions`](#traversal-options) | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
 
 **Returns:** `(string | symbol)[] | undefined` — A fresh array of string/symbol path segments, or `undefined`.
 
@@ -1666,11 +1666,11 @@ Visits own enumerable property edges depth-first and returns the original root.
 
 **Parameters**
 
-| Parameter  | Type               | Default     | Description                                                                                       |
-| ---------- | ------------------ | ----------- | ------------------------------------------------------------------------------------------------- |
-| `object`   | `object`           | —           | The input root whose own enumerable properties are traversed.                                     |
-| `callback` | `DeepCallback`     | —           | Called with `(value, key, parent, path)` and `this` bound to the parent. Results are not awaited. |
-| `options?` | `TraversalOptions` | `undefined` | Optional settings; see traversal options below. Unknown options throw.                            |
+| Parameter  | Type                                     | Default     | Description                                                                                       |
+| ---------- | ---------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------- |
+| `object`   | `object`                                 | —           | The input root whose own enumerable properties are traversed.                                     |
+| `callback` | `DeepCallback`                           | —           | Called with `(value, key, parent, path)` and `this` bound to the parent. Results are not awaited. |
+| `options?` | [`TraversalOptions`](#traversal-options) | `undefined` | Optional settings; see traversal options below. Unknown options throw.                            |
 
 **Returns:** `T` — The original root; callback results are ignored.
 
@@ -1707,11 +1707,11 @@ Creates a structure by transforming values during depth-first traversal.
 
 **Parameters**
 
-| Parameter  | Type               | Default     | Description                                                                                       |
-| ---------- | ------------------ | ----------- | ------------------------------------------------------------------------------------------------- |
-| `object`   | `object`           | —           | The input root whose own enumerable properties are traversed.                                     |
-| `callback` | `DeepCallback`     | —           | Called with `(value, key, parent, path)` and `this` bound to the parent. Results are not awaited. |
-| `options?` | `TraversalOptions` | `undefined` | Optional settings; see traversal options below. Unknown options throw.                            |
+| Parameter  | Type                                     | Default     | Description                                                                                       |
+| ---------- | ---------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------- |
+| `object`   | `object`                                 | —           | The input root whose own enumerable properties are traversed.                                     |
+| `callback` | `DeepCallback`                           | —           | Called with `(value, key, parent, path)` and `this` bound to the parent. Results are not awaited. |
+| `options?` | [`TraversalOptions`](#traversal-options) | `undefined` | Optional settings; see traversal options below. Unknown options throw.                            |
 
 **Returns:** `Record<string | symbol, unknown> | unknown[]` — A new object or array containing mapped branches, preserving aliases among copied containers.
 
@@ -1748,11 +1748,11 @@ Creates a structure by recursively renaming own enumerable keys.
 
 **Parameters**
 
-| Parameter  | Type                 | Default     | Description                                                                                                                |
-| ---------- | -------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `object`   | `object`             | —           | The input root whose own enumerable properties are traversed.                                                              |
-| `callback` | `DeepCallback`       | —           | Called with `(value, key, parent, path)` and `this` bound to the parent. Must return a string, symbol or safe integer key. |
-| `options?` | `DeepMapKeysOptions` | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                                     |
+| Parameter  | Type                                       | Default     | Description                                                                                                                |
+| ---------- | ------------------------------------------ | ----------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `object`   | `object`                                   | —           | The input root whose own enumerable properties are traversed.                                                              |
+| `callback` | `DeepCallback`                             | —           | Called with `(value, key, parent, path)` and `this` bound to the parent. Must return a string, symbol or safe integer key. |
+| `options?` | [`DeepMapKeysOptions`](#traversal-options) | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                                     |
 
 **Returns:** `Partial<Record<RuntimeKey<K>, unknown>> | unknown[]` — A new record structure by default; `arrays: 'preserve'` retains arrays and their structural indexes.
 
@@ -1790,11 +1790,11 @@ Creates a structure by retaining matching branches and pruning rejected containe
 
 **Parameters**
 
-| Parameter   | Type               | Default     | Description                                                                                                  |
-| ----------- | ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------ |
-| `object`    | `object`           | —           | The input root whose own enumerable properties are traversed.                                                |
-| `predicate` | `DeepCallback`     | —           | Called with `(value, key, parent, path)` and `this` bound to the parent. Truthy results retain the property. |
-| `options?`  | `TraversalOptions` | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                       |
+| Parameter   | Type                                     | Default     | Description                                                                                                  |
+| ----------- | ---------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------ |
+| `object`    | `object`                                 | —           | The input root whose own enumerable properties are traversed.                                                |
+| `predicate` | `DeepCallback`                           | —           | Called with `(value, key, parent, path)` and `this` bound to the parent. Truthy results retain the property. |
+| `options?`  | [`TraversalOptions`](#traversal-options) | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                       |
 
 **Returns:** `Record<string | symbol, unknown> | unknown[]` — A new object or array of retained properties, with compacted array indexes.
 
@@ -1829,11 +1829,11 @@ Returns the first matching value during depth-first traversal.
 
 **Parameters**
 
-| Parameter          | Type               | Default     | Description                                                                                                        |
-| ------------------ | ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| `object`           | `object`           | —           | The input root whose own enumerable properties are traversed.                                                      |
-| `valueOrPredicate` | `DeepMatcher`      | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
-| `options?`         | `TraversalOptions` | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
+| Parameter          | Type                                     | Default     | Description                                                                                                        |
+| ------------------ | ---------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| `object`           | `object`                                 | —           | The input root whose own enumerable properties are traversed.                                                      |
+| `valueOrPredicate` | `DeepMatcher`                            | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
+| `options?`         | [`TraversalOptions`](#traversal-options) | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
 
 **Returns:** `unknown` — The matching value, or `undefined` when no property matches.
 
@@ -1868,11 +1868,11 @@ Returns the last matching value during depth-first traversal.
 
 **Parameters**
 
-| Parameter          | Type               | Default     | Description                                                                                                        |
-| ------------------ | ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| `object`           | `object`           | —           | The input root whose own enumerable properties are traversed.                                                      |
-| `valueOrPredicate` | `DeepMatcher`      | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
-| `options?`         | `TraversalOptions` | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
+| Parameter          | Type                                     | Default     | Description                                                                                                        |
+| ------------------ | ---------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| `object`           | `object`                                 | —           | The input root whose own enumerable properties are traversed.                                                      |
+| `valueOrPredicate` | `DeepMatcher`                            | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
+| `options?`         | [`TraversalOptions`](#traversal-options) | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
 
 **Returns:** `unknown` — The matching value, or `undefined` when no property matches.
 
@@ -1907,11 +1907,11 @@ Returns all matching values during depth-first traversal.
 
 **Parameters**
 
-| Parameter          | Type               | Default     | Description                                                                                                        |
-| ------------------ | ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| `object`           | `object`           | —           | The input root whose own enumerable properties are traversed.                                                      |
-| `valueOrPredicate` | `DeepMatcher`      | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
-| `options?`         | `TraversalOptions` | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
+| Parameter          | Type                                     | Default     | Description                                                                                                        |
+| ------------------ | ---------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| `object`           | `object`                                 | —           | The input root whose own enumerable properties are traversed.                                                      |
+| `valueOrPredicate` | `DeepMatcher`                            | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
+| `options?`         | [`TraversalOptions`](#traversal-options) | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
 
 **Returns:** `unknown[]` — A new array of matching values in traversal order, or `[]`.
 
@@ -1946,11 +1946,11 @@ Returns the final key of the first deep match during depth-first traversal.
 
 **Parameters**
 
-| Parameter          | Type               | Default     | Description                                                                                                        |
-| ------------------ | ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| `object`           | `object`           | —           | The input root whose own enumerable properties are traversed.                                                      |
-| `valueOrPredicate` | `DeepMatcher`      | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
-| `options?`         | `TraversalOptions` | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
+| Parameter          | Type                                     | Default     | Description                                                                                                        |
+| ------------------ | ---------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| `object`           | `object`                                 | —           | The input root whose own enumerable properties are traversed.                                                      |
+| `valueOrPredicate` | `DeepMatcher`                            | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
+| `options?`         | [`TraversalOptions`](#traversal-options) | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
 
 **Returns:** `string | symbol | undefined` — The final string or symbol key of the first match, or `undefined`.
 
@@ -1985,11 +1985,11 @@ Counts matching property edges during depth-first traversal.
 
 **Parameters**
 
-| Parameter          | Type               | Default     | Description                                                                                                        |
-| ------------------ | ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| `object`           | `object`           | —           | The input root whose own enumerable properties are traversed.                                                      |
-| `valueOrPredicate` | `DeepMatcher`      | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
-| `options?`         | `TraversalOptions` | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
+| Parameter          | Type                                     | Default     | Description                                                                                                        |
+| ------------------ | ---------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| `object`           | `object`                                 | —           | The input root whose own enumerable properties are traversed.                                                      |
+| `valueOrPredicate` | `DeepMatcher`                            | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
+| `options?`         | [`TraversalOptions`](#traversal-options) | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
 
 **Returns:** `number` — The number of matching visited property edges, excluding the root.
 
@@ -2024,11 +2024,11 @@ Removes the first deep match in place and returns its previous value.
 
 **Parameters**
 
-| Parameter          | Type               | Default     | Description                                                                                                        |
-| ------------------ | ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| `object`           | `object`           | —           | The input root whose own enumerable properties are traversed.                                                      |
-| `valueOrPredicate` | `DeepMatcher`      | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
-| `options?`         | `TraversalOptions` | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
+| Parameter          | Type                                     | Default     | Description                                                                                                        |
+| ------------------ | ---------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| `object`           | `object`                                 | —           | The input root whose own enumerable properties are traversed.                                                      |
+| `valueOrPredicate` | `DeepMatcher`                            | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
+| `options?`         | [`TraversalOptions`](#traversal-options) | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
 
 **Returns:** `unknown` — The previous matching value, or `undefined` when no property matches.
 
@@ -2067,11 +2067,11 @@ Removes the last deep match in place and returns its previous value.
 
 **Parameters**
 
-| Parameter          | Type               | Default     | Description                                                                                                        |
-| ------------------ | ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| `object`           | `object`           | —           | The input root whose own enumerable properties are traversed.                                                      |
-| `valueOrPredicate` | `DeepMatcher`      | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
-| `options?`         | `TraversalOptions` | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
+| Parameter          | Type                                     | Default     | Description                                                                                                        |
+| ------------------ | ---------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| `object`           | `object`                                 | —           | The input root whose own enumerable properties are traversed.                                                      |
+| `valueOrPredicate` | `DeepMatcher`                            | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
+| `options?`         | [`TraversalOptions`](#traversal-options) | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
 
 **Returns:** `unknown` — The previous matching value, or `undefined` when no property matches.
 
@@ -2110,11 +2110,11 @@ Removes all selected deep matches in place and returns their previous values.
 
 **Parameters**
 
-| Parameter          | Type               | Default     | Description                                                                                                        |
-| ------------------ | ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| `object`           | `object`           | —           | The input root whose own enumerable properties are traversed.                                                      |
-| `valueOrPredicate` | `DeepMatcher`      | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
-| `options?`         | `TraversalOptions` | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
+| Parameter          | Type                                     | Default     | Description                                                                                                        |
+| ------------------ | ---------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| `object`           | `object`                                 | —           | The input root whose own enumerable properties are traversed.                                                      |
+| `valueOrPredicate` | `DeepMatcher`                            | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
+| `options?`         | [`TraversalOptions`](#traversal-options) | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
 
 **Returns:** `unknown[]` — A new array of previous values in traversal order, or `[]` when nothing matches.
 
@@ -2153,12 +2153,12 @@ Replaces the first deep match in place and returns its previous value.
 
 **Parameters**
 
-| Parameter          | Type               | Default     | Description                                                                                                        |
-| ------------------ | ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| `object`           | `object`           | —           | The input root whose own enumerable properties are traversed.                                                      |
-| `valueOrPredicate` | `DeepMatcher`      | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
-| `replacement`      | `unknown`          | —           | A literal or synchronous replacement callback. Return a function from a callback to store function data.           |
-| `options?`         | `TraversalOptions` | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
+| Parameter          | Type                                     | Default     | Description                                                                                                        |
+| ------------------ | ---------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| `object`           | `object`                                 | —           | The input root whose own enumerable properties are traversed.                                                      |
+| `valueOrPredicate` | `DeepMatcher`                            | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
+| `replacement`      | `unknown`                                | —           | A literal or synchronous replacement callback. Return a function from a callback to store function data.           |
+| `options?`         | [`TraversalOptions`](#traversal-options) | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
 
 **Returns:** `unknown` — The previous matching value, or `undefined` when no property matches.
 
@@ -2197,12 +2197,12 @@ Replaces the last deep match in place and returns its previous value.
 
 **Parameters**
 
-| Parameter          | Type               | Default     | Description                                                                                                        |
-| ------------------ | ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| `object`           | `object`           | —           | The input root whose own enumerable properties are traversed.                                                      |
-| `valueOrPredicate` | `DeepMatcher`      | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
-| `replacement`      | `unknown`          | —           | A literal or synchronous replacement callback. Return a function from a callback to store function data.           |
-| `options?`         | `TraversalOptions` | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
+| Parameter          | Type                                     | Default     | Description                                                                                                        |
+| ------------------ | ---------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| `object`           | `object`                                 | —           | The input root whose own enumerable properties are traversed.                                                      |
+| `valueOrPredicate` | `DeepMatcher`                            | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
+| `replacement`      | `unknown`                                | —           | A literal or synchronous replacement callback. Return a function from a callback to store function data.           |
+| `options?`         | [`TraversalOptions`](#traversal-options) | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
 
 **Returns:** `unknown` — The previous matching value, or `undefined` when no property matches.
 
@@ -2241,12 +2241,12 @@ Replaces all selected deep matches in place and returns their previous values.
 
 **Parameters**
 
-| Parameter          | Type               | Default     | Description                                                                                                        |
-| ------------------ | ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| `object`           | `object`           | —           | The input root whose own enumerable properties are traversed.                                                      |
-| `valueOrPredicate` | `DeepMatcher`      | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
-| `replacement`      | `unknown`          | —           | A literal or synchronous replacement callback. Return a function from a callback to store function data.           |
-| `options?`         | `TraversalOptions` | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
+| Parameter          | Type                                     | Default     | Description                                                                                                        |
+| ------------------ | ---------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| `object`           | `object`                                 | —           | The input root whose own enumerable properties are traversed.                                                      |
+| `valueOrPredicate` | `DeepMatcher`                            | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
+| `replacement`      | `unknown`                                | —           | A literal or synchronous replacement callback. Return a function from a callback to store function data.           |
+| `options?`         | [`TraversalOptions`](#traversal-options) | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
 
 **Returns:** `unknown[]` — A new array of previous values in traversal order, or `[]` when nothing matches.
 
@@ -2285,10 +2285,10 @@ Creates a shallow copy of supported data while preserving property descriptors.
 
 **Parameters**
 
-| Parameter  | Type           | Default     | Description                                                                                           |
-| ---------- | -------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
-| `value`    | `T`            | —           | The value to copy.                                                                                    |
-| `options?` | `CloneOptions` | `undefined` | Optional settings; see the clone support policy in the full API documentation. Unknown options throw. |
+| Parameter  | Type                                          | Default     | Description                                                                                           |
+| ---------- | --------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
+| `value`    | `T`                                           | —           | The value to copy.                                                                                    |
+| `options?` | [`CloneOptions`](#shallow-and-deep-cloning-1) | `undefined` | Optional settings; see the clone support policy in the full API documentation. Unknown options throw. |
 
 **Returns:** `T` — A supported object copy, or the original primitive/opaque value according to the unsupported-value policy.
 
@@ -2324,10 +2324,10 @@ Creates a graph-preserving copy of supported nested data and property descriptor
 
 **Parameters**
 
-| Parameter  | Type           | Default     | Description                                                                                           |
-| ---------- | -------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
-| `value`    | `T`            | —           | The value to copy.                                                                                    |
-| `options?` | `CloneOptions` | `undefined` | Optional settings; see the clone support policy in the full API documentation. Unknown options throw. |
+| Parameter  | Type                                          | Default     | Description                                                                                           |
+| ---------- | --------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
+| `value`    | `T`                                           | —           | The value to copy.                                                                                    |
+| `options?` | [`CloneOptions`](#shallow-and-deep-cloning-1) | `undefined` | Optional settings; see the clone support policy in the full API documentation. Unknown options throw. |
 
 **Returns:** `T` — A copied supported graph with shared identities and cycles preserved; primitives and permitted opaque values retain identity.
 
@@ -2366,11 +2366,11 @@ Returns the path and observed value of the first deep match during depth-first t
 
 **Parameters**
 
-| Parameter          | Type               | Default     | Description                                                                                                        |
-| ------------------ | ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| `object`           | `object`           | —           | The input root whose own enumerable properties are traversed.                                                      |
-| `valueOrPredicate` | `DeepMatcher`      | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
-| `options?`         | `TraversalOptions` | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
+| Parameter          | Type                                     | Default     | Description                                                                                                        |
+| ------------------ | ---------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| `object`           | `object`                                 | —           | The input root whose own enumerable properties are traversed.                                                      |
+| `valueOrPredicate` | `DeepMatcher`                            | —           | A literal matched by SameValueZero, or a synchronous predicate using truthiness. A function is always a predicate. |
+| `options?`         | [`TraversalOptions`](#traversal-options) | `undefined` | Optional settings; see traversal options below. Unknown options throw.                                             |
 
 **Returns:** `[(string | symbol)[], unknown] | undefined` — A `[pathSegments, observedValue]` pair, or `undefined` when no property matches.
 
@@ -2519,7 +2519,7 @@ Every utility method creates a new wrapper. Earlier wrapper bookkeeping stays un
 
 Browser host objects such as `document.all` remain objects even when `typeof` reports `"undefined"`. Own-property inspection and root collection operations still apply. Callable host collections are accepted as callbacks, predicates and replacement functions; falsy callables are still invoked for `shouldDescend`. To match or store the callable itself, use an explicit predicate or returning callback. Cloning keeps unsupported host objects by reference or rejects them in strict mode.
 
-**Required arguments.** Omitting a documented required object, matcher, callback, path, or replacement throws before property values or callbacks are evaluated. An explicitly supplied `undefined` is still a valid matcher, replacement, or stored value. `count(object)` and a reducer without an initial accumulator are intentional optional-argument cases.
+**Required arguments.** Omitting a documented required object, matcher, callback, path, or replacement throws before property values or callbacks are evaluated. An explicitly supplied `undefined` is still a valid matcher, replacement, or stored value. [`count(object)`](#countobject-valueorpredicate) and a reducer without an initial accumulator are intentional optional-argument cases.
 
 **Callbacks.** Shallow callbacks receive `(value, key, object)`. Deep callbacks receive `(value, key, parent, path)`. A regular function's `this` is the current object/parent. Reducers receive `(accumulator, value, key, object)`. Callback errors propagate unchanged. Path arrays are fresh copies: retaining or modifying them does not change traversal.
 
@@ -2739,7 +2739,7 @@ A found `undefined` value and no match both return `undefined` from value-only s
 
 [`some`](#someobject-valueorpredicate), [`every`](#everyobject-valueorpredicate), and [`findEntry`](#findentryobject-valueorpredicate) require a matcher argument: explicitly passing `undefined` matches undefined values, but omitting it throws. All use the existing SameValueZero/predicate conventions, callback context, symbol handling, and property snapshot rules. `some({ }, predicate)` is false and `every({ }, predicate)` is true. Short-circuiting stops both callback evaluation and later property-value reads (key enumeration itself still occurs up front).
 
-`count(object)` counts keys without evaluating getters. `count(object, undefined)` still counts values equal to undefined and therefore does read values. The wrapper and standalone imports preserve that distinction. [`deepCount`](#deepcountobject-valueorpredicate-options) retains its required matcher; use an always-true predicate to count visited property edges, including containers but excluding the root.
+[`count(object)`](#countobject-valueorpredicate) counts keys without evaluating getters. [`count(object, undefined)`](#countobject-valueorpredicate) still counts values equal to undefined and therefore does read values. The wrapper and standalone imports preserve that distinction. [`deepCount`](#deepcountobject-valueorpredicate-options) retains its required matcher; use an always-true predicate to count visited property edges, including containers but excluding the root.
 
 <!-- prettier-ignore -->
 ```javascript
@@ -2771,7 +2771,7 @@ Objects.findPath({ account: { profile: { active: true } } }, true);  // => ['acc
 
 ### Selection, merging, and entry comparisons
 
-`keys` must be an array of literal property keys, not paths. [`omit`](#omitobject-keys) checks exclusions before reading values: excluded getters are never evaluated, retained getters are read once, and their errors propagate. Reflection can still trigger Proxy traps; omission is not a security sandbox. Merge does not recursively merge nested objects or mutate any source. Entry comparison uses own enumerable properties and SameValueZero, not deep equality. With no additional objects, [`intersect`](#intersectobject-others) and [`except`](#exceptobject-others) still return new records.
+`keys` must be an array of literal property keys, not paths. [`omit`](#omitobject-keys) checks exclusions before reading values: excluded getters are never evaluated, retained getters are read once, and their errors propagate. Reflection can still trigger Proxy traps; omission is not a security sandbox. [`merge`](#mergeobject-others) does not recursively merge nested objects or mutate any source. Entry comparison uses own enumerable properties and SameValueZero, not deep equality. With no additional objects, [`intersect`](#intersectobject-others) and [`except`](#exceptobject-others) still return new records.
 
 <!-- prettier-ignore -->
 ```javascript
@@ -2946,8 +2946,8 @@ Both functions preserve own property descriptors, non-enumerable properties, sym
 | Plain records, including null-prototype and cross-realm records                                                      | Copied, retaining their prototype and own descriptors.                                                                                                                                                                                              |
 | Ordinary arrays, including arrays with a null prototype                                                              | Copied with length, holes, extra properties, and descriptors. A null prototype is retained.                                                                                                                                                         |
 | Date, RegExp                                                                                                         | Native state copied, including regexp `lastIndex`.                                                                                                                                                                                                  |
-| Map, Set                                                                                                             | Containers copied; deepClone also copies keys/members/values with shared identity preserved.                                                                                                                                                        |
-| Fixed-length ArrayBuffer, DataView, typed arrays, Node Buffer with supported ordinary backing buffers                | Data copied. Shared backing-buffer relationships are preserved by deepClone.                                                                                                                                                                        |
+| Map, Set                                                                                                             | Containers copied; [`deepClone`](#deepclonevalue-options) also copies keys/members/values with shared identity preserved.                                                                                                                           |
+| Fixed-length ArrayBuffer, DataView, typed arrays, Node Buffer with supported ordinary backing buffers                | Data copied. Shared backing-buffer relationships are preserved by [`deepClone`](#deepclonevalue-options).                                                                                                                                           |
 | Boxed Boolean, Number, String, BigInt, Symbol                                                                        | Native boxed value and own descriptors copied.                                                                                                                                                                                                      |
 | Builtin Error types, including AggregateError                                                                        | Valid native Error instances with ordinary native branding and own state/cause copied. Error-prototype lookalikes, ordinary proxies and Errors with custom `Symbol.toStringTag` are opaque under the unsupported policy. See stack exception below. |
 | Functions, promises, weak collections, custom class instances, builtin subclasses, unsupported host objects          | Kept by reference by default; strict mode throws.                                                                                                                                                                                                   |

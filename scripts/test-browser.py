@@ -136,7 +136,7 @@ with sync_playwright() as playwright:
     report['documentationExamples'] = documentation_count
     report['transportRegressionChecks'] = 2
 
-    # Load the unmodified documented script URL (or its documented minified alternative)
+    # Load the unmodified documented script URL (or its documented readable alternative)
     # in a fresh page. Only the exact selected URL receives candidate bytes.
     delivery_page = browser.new_page()
     delivery_errors, delivery_requests, delivery_logs = [], [], []

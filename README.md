@@ -10,7 +10,7 @@
 - **Version:** [1.0.0](CHANGELOG.md)
 - **Licence:** [MIT](LICENSE.md)
 
-Read nested settings and transform records. Update values in place or create an updated copy that reuses unchanged branches. Clone supported object graphs while preserving property descriptors, cycles and shared references within the copy.
+Read and update nested properties, transform records and select or merge fields. Update an object in place or return a copy that reuses unchanged parts. Deep-copy supported objects while preserving property descriptors, cycles and shared references within the copy.
 
 No runtime dependencies. TypeScript declarations included.
 
@@ -45,13 +45,19 @@ yarn add go-objects
 
 ### Runtime support
 
-| Environment | Requirement                                                                                                                                                                                                                                                                |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CommonJS    | Node.js 8.0.0 or later, including supported direct function imports.                                                                                                                                                                                            |
-| ES modules  | Node.js 13.7.0 or later, or 12.17.0+ within 12.x; default, named and direct imports use the native ESM graph.                                                                                                                                                              |
-| Browser     | ES2017-capable engines (plus ES module support for ESM entries) with standard features including `Map`, `Set`, `WeakMap`, `WeakSet`, `Reflect` and `Symbol`. Readable/minified UMD and standalone ESM bundles are supplied; no legacy-browser support or global polyfills. |
+<!-- prettier-ignore -->
+| Environment | Requirement |
+| --- | --- |
+| CommonJS | Node.js 8.0.0 or later. |
+| ES modules | Node.js 13.7.0 or later, or Node.js 12.x from 12.17.0. |
+| Browser | ES2017-capable engines with standard features including `Map`, `Set`, `WeakMap`, `WeakSet`, `Reflect` and `Symbol`. ES module entries also require native module support. |
 
-Optional native capabilities include `BigInt`, BigInt typed arrays, `AggregateError` and newer buffer and regular expression features. Unrelated APIs still load when these features are absent. See the [clone support and opaque-value policy](docs/API.md#shallow-and-deep-cloning-1).
+- **Module entry points.** CommonJS includes supported direct function imports. Default, named and direct ES module imports use the native ESM graph.
+- **Browser bundles.** The package ships readable and minified UMD bundles and a standalone ESM bundle. Legacy browsers are outside the support policy.
+- **Optional features.** Unrelated APIs still load without `BigInt`, BigInt typed arrays, `AggregateError` and newer buffer and regular expression features. See the [clone support and opaque-value policy](docs/API.md#shallow-and-deep-cloning-1).
+- **Polyfills.** The package installs no global polyfills.
+
+See [Development](#development) for contributor requirements.
 
 ## Usage
 
@@ -71,8 +77,7 @@ The default import is also available for [wrapper pipelines](#inspect-a-wrapper-
 
 <!-- prettier-ignore -->
 ```javascript
-const Objects = require('go-objects');
-const { get } = Objects;
+const { get } = require('go-objects');
 
 const account = { active: true };
 console.log(get({ account }, 'account.active'));   // => true
@@ -105,14 +110,14 @@ The ESM root is static and tree-shakeable, but native Node loads its full depend
 
 ### Browser
 
-Both versioned bundles expose `globalThis.goObjects` when loaded with a script tag.
-
 - [Minified bundle](https://cdn.jsdelivr.net/npm/go-objects@1.0.0/dist/go-objects.min.js)
 - [Readable bundle](https://cdn.jsdelivr.net/npm/go-objects@1.0.0/dist/go-objects.js)
 
+Both bundles expose [`goObjects`](docs/API.md#objectsvalue) when loaded with a script tag.
+
 <!-- prettier-ignore -->
 ```html
-<script src="https://cdn.jsdelivr.net/npm/go-objects@1.0.0/dist/go-objects.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/go-objects@1.0.0/dist/go-objects.min.js"></script>
 <script>
   const { get } = goObjects;
 
@@ -122,7 +127,11 @@ Both versioned bundles expose `globalThis.goObjects` when loaded with a script t
 </script>
 ```
 
-For a standalone ES module:
+Both bundles support CommonJS and AMD loaders and include source maps and licence notices.
+
+**Native browser modules**
+
+Serve the standalone `dist/go-objects.mjs` file with `dist/` beside your HTML page.
 
 <!-- prettier-ignore -->
 ```html
@@ -135,7 +144,7 @@ For a standalone ES module:
 </script>
 ```
 
-The two UMD files also support AMD and CommonJS and include source maps and licence notices. To serve the static ES module graph, keep `index.mjs` and `esm/` together.
+To serve the package's static ES module graph, keep `index.mjs` and `esm/` together.
 
 ## Common tasks
 
@@ -436,7 +445,7 @@ draft.appearance.title;        // => 'About'
 
 ### Inspect a wrapper after a mutation
 
-Each fluent call returns a new wrapper. After a mutating call, `unwrap()` reads the original object with its changes, and `result()` reads what the standalone call would have returned.
+Each fluent call returns a new wrapper. After a mutating call, [`unwrap()`](docs/API.md#wrapperunwrap) reads the original object with its changes, and [`result()`](docs/API.md#wrapperresult) reads what the standalone call would have returned.
 
 <!-- prettier-ignore -->
 ```javascript
@@ -608,19 +617,21 @@ Cloning preserves descriptors, including non-enumerable properties. Unsupported 
 
 TypeScript declarations are included; no separate `@types` package is required.
 
-Declarations cover the callable namespace, all utilities and direct imports, browser formats and wrapper pipelines. The minimum consumer compiler is TypeScript 5.3.3. See the [typing contracts and supported import forms](docs/API.md#typescript).
+Declarations cover the callable namespace, utilities, function subpaths, browser bundles and wrapper pipelines. Known keys and segment tuples preserve value types. Dynamic or parsed string paths return `unknown`, and array or dictionary entries can be missing. Mutable writes must fit the existing schema. Immutable helpers can infer a changed schema, though named or symbol array-property edits can return `unknown`.
 
-Known keys and segment tuples preserve useful types. Dynamic or parsed string paths stay conservative. Mutable writes must satisfy the existing schema; immutable helpers support intentional schema changes. Results account for missing array/dictionary entries; named or symbol array-property edits can return `unknown`. See [typing behaviour and examples](docs/API.md#typescript).
+Consumer declarations require TypeScript 5.3.3 or later. Use `Node16`, `NodeNext` or `Bundler` module resolution for native ES module imports. Legacy `node`/`node10` resolution supports the CommonJS package root and function subpaths. Use an explicit type predicate for narrowing on compilers earlier than TypeScript 5.5.
+
+See the [typing contracts and examples](docs/API.md#typescript) and the [tested compiler configurations](https://github.com/fishgoldworks/go-objects/blob/master/CONTRIBUTING.md#typescript-compatibility).
 
 ## Performance
 
-Shallow operations enumerate own keys; deep operations visit eligible property edges and expand shared containers once. Direct imports avoid loading unrelated utility families. Tree-shaking is checked with the pinned esbuild tool.
+Shallow collection operations enumerate own keys. Deep traversal visits eligible properties and expands each shared container once, so the amount of work depends on the traversed graph. Use an [immutable path update](docs/API.md#immutable-path-updates) for a local change that can share untouched branches. Use [function subpaths](#function-subpaths) to load only the relevant utilities in native Node.js.
 
-See the [benchmark instructions](https://github.com/fishgoldworks/go-objects/blob/master/CONTRIBUTING.md#performance) for comparison commands and limitations.
+The [benchmark instructions](https://github.com/fishgoldworks/go-objects/blob/master/CONTRIBUTING.md#performance) cover path lookups, collection transforms, deep cloning and comparisons between source checkouts.
 
 ## Development
 
-Use npm on Node.js 22.16.0 or later within Node 22, or Node.js 24 or later. Contributor checks use TypeScript 5.8.3. See [Runtime support](#runtime-support) for consumer requirements.
+Use npm for development. Contributor tools require Node.js 22.16.0 or later in the 22.x line, or 24.0.0 or later. Contributor checks use TypeScript 5.8.3. See [Runtime support](#runtime-support) for consumer requirements.
 
 ```sh
 npm ci
@@ -628,20 +639,26 @@ npm run build
 npm test
 ```
 
-`npm run build` regenerates the README and API reference, then creates the complete consumer package. Edit `scripts/README.template.md` and `scripts/API.template.md`; the full reference supplies the README summary. `npm run docs` regenerates just the documents. `npm run test:docs` checks both documents, links, complete API entries, examples and TypeScript snippets.
+Edit `scripts/README.template.md` and `scripts/API.template.md`. `npm run build` regenerates `README.md` and `docs/API.md`, then assembles the consumer package under `package/`, including the browser bundles in `package/dist/`. Use `npm run docs` for documentation-only updates.
 
-`npm test` runs runtime regressions. `npm run verify` builds and packs one candidate, then checks lint, formatting, documentation, coverage, declarations, generated artifacts, installed imports, runtimes, tree-shaking and bounded mutations. `npm run verify:all` adds Chromium, Firefox and WebKit checks against the same archive, covering both browser bundles, the ES module formats and the README example. Install Python Playwright and all three engines using the [contributor guide](https://github.com/fishgoldworks/go-objects/blob/master/CONTRIBUTING.md#setup-and-gates). The guide also covers build recovery and focused commands.
+```sh
+npm run verify
+```
 
-The coverage badge reports source-line coverage. The verification thresholds are 100% lines/functions and 99% branches; coverage complements behavioural tests. The docs badge counts complete utility, callable and wrapper-accessor entries.
+`npm run verify` checks lint, formatting, generated documentation, examples, source coverage, declarations, build recovery, package contents and installed consumers. It also checks tree-shaking and a bounded set of mutations. `npm run verify:all` adds Chromium, Firefox and WebKit checks against the same archive, including the UMD and ES module formats and the README example. Install Python Playwright and the three engines before running the full gate using the [browser setup instructions](https://github.com/fishgoldworks/go-objects/blob/master/CONTRIBUTING.md#setup-and-gates).
 
-Generated consumer files live in `package/`; the repository is private development tooling. Run `npm run verify:all` to build, pack and validate one consumer tarball in `artifacts/`; `npm run pack:package` performs only the build and pack. Publish the reviewed tarball, not the repository root. To check an existing tarball on another runtime, run `npm run test:runtime -- --node /path/to/node --tarball /path/to/go-objects.tgz`; add `--esm` for Node.js 13.7.0 or later, or 12.17.0+ within 12.x.
+Run `npm run pack:package` to build and pack a local candidate in `artifacts/`. Both verification commands accept `--tarball /path/to/go-objects.tgz` after `--` to check an existing archive.
+
+The coverage badge measures executable source-line coverage. The documentation badge measures public API reference coverage.
+
+See the [contributor guide](https://github.com/fishgoldworks/go-objects/blob/master/CONTRIBUTING.md) for build recovery, exact-runtime checks and release verification.
 
 ## Further reading
 
-- [Full API documentation](docs/API.md): Parameters, return values, errors and examples for every utility.
-- [Changelog](CHANGELOG.md): Release notes.
-- [Design guide](https://github.com/fishgoldworks/go-objects/blob/master/docs/project-design.md): Architecture and shared implementation rules.
-- [Development guide](https://github.com/fishgoldworks/go-objects/blob/master/CONTRIBUTING.md): Setup, development, validation and release commands.
+- [Full API documentation](docs/API.md) covers signatures, parameters, return values, errors and examples.
+- [Changelog](CHANGELOG.md) records release changes.
+- [Development guide](https://github.com/fishgoldworks/go-objects/blob/master/CONTRIBUTING.md) covers setup, validation and release commands.
+- [Design guide](https://github.com/fishgoldworks/go-objects/blob/master/docs/project-design.md) explains the architecture and implementation rules.
 
 ## Licence
 

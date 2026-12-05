@@ -39,7 +39,7 @@ function asEsm(code) {
 
     if (
       !(statement.declarationList.flags & ts.NodeFlags.Const) ||
-      !ts.isIdentifier(declaration.name) ||
+      !(ts.isIdentifier(declaration.name) || ts.isObjectBindingPattern(declaration.name)) ||
       !call ||
       !ts.isCallExpression(call) ||
       !ts.isIdentifier(call.expression) ||
@@ -49,10 +49,16 @@ function asEsm(code) {
       !isPackageImport(call.arguments[0].text)
     )
       continue;
+    const specifier = JSON.stringify(call.arguments[0].text);
+
+    if (ts.isObjectBindingPattern(declaration.name)) {
+      edits.push({ start: call.getStart(ast), end: call.end, text: '(await import(' + specifier + ')).default' });
+      continue;
+    }
     edits.push({
       start: statement.getStart(ast),
       end: statement.end,
-      text: 'import ' + declaration.name.text + ' from ' + JSON.stringify(call.arguments[0].text) + ';'
+      text: 'import ' + declaration.name.text + ' from ' + specifier + ';'
     });
   }
 
@@ -358,7 +364,7 @@ function browserDocument(directory = root, bundle = 'go-objects.js') {
   const scripts = [...block[1].matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>/g)];
 
   assert.equal(scripts.length, 1, 'Expected one README script URL');
-  assert.equal(scripts[0][1], prefix + 'dist/go-objects.js', 'Expected exact-version README bundle URL');
+  assert.equal(scripts[0][1], prefix + 'dist/go-objects.min.js', 'Expected exact-version README bundle URL');
   const scriptUrl = prefix + 'dist/' + bundle;
 
   return { scriptUrl, html: block[1].replace('src="' + scripts[0][1] + '"', 'src="' + scriptUrl + '"') };

@@ -14,12 +14,14 @@
     "immutable-update",
     "deep-clone",
     "object-traversal",
+    "shallow-merge",
     "map-values",
     "map-keys",
     "object-filter",
     "object-pick",
     "object-omit",
-    "shallow-merge"
+    "circular-references",
+    "property-descriptors"
   ],
   "homepage": "https://github.com/fishgoldworks/go-objects",
   "repository": {
