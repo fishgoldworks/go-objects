@@ -57,7 +57,7 @@ for (const filename of ['go-objects.js', 'go-objects.min.js']) {
       .replaceAll(cdnPrefix, './')
       .match(/```html\r?\n([\s\S]*?)```/)[1];
 
-    assert.match(html, /<script src=".\/dist\/go-objects\.js"><\/script>/);
+    assert.match(html, /<script src="\.\/dist\/go-objects\.min\.js"><\/script>/);
     const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
     const context = { console: { log() {} } };
 
