@@ -32,6 +32,48 @@ test('cloning loads and preserves ordinary graphs without newer optional native 
   assert.equal(typeof globalThis.BigInt, 'function');
 });
 
+for (const failure of ['SyntaxError', 'TypeError']) {
+  test('cloning handles a failed buffer probe and a RegExp probe throwing ' + failure, () => {
+    const filename = path.resolve(__dirname, '../src/internal/clone.js'),
+      output = { exports: {} };
+    const context = vm.createContext({ assert, failure, module: output, require: createRequire(filename) });
+
+    vm.runInContext(
+      `
+        delete ArrayBuffer.prototype.resizable;
+        delete RegExp.prototype.hasIndices;
+        const construct = Reflect.construct;
+        Reflect.construct = (target, args, newTarget = target) => {
+          if (target === ArrayBuffer) throw new TypeError('ArrayBuffer probe unavailable');
+          if (target === RegExp && args[1] === 'd') throw new globalThis[failure]('RegExp probe unavailable');
+          return construct(target, args, newTarget);
+        };
+      `,
+      context
+    );
+    vm.runInContext(fs.readFileSync(filename, 'utf8'), context, { filename });
+    vm.runInContext(
+      `
+        const buffer = new ArrayBuffer(8), pattern = /abc/gi;
+        for (const copy of [module.exports.clone, module.exports.deepClone]) {
+          assert.equal(copy(buffer), buffer);
+          assert.throws(() => copy(buffer, { unsupported: 'throw' }), TypeError);
+          if (failure === 'SyntaxError') {
+            const result = copy(pattern, { unsupported: 'throw' });
+            assert.notEqual(result, pattern);
+            assert.equal(result.source, 'abc');
+            assert.equal(result.flags, 'gi');
+          } else {
+            assert.equal(copy(pattern), pattern);
+            assert.throws(() => copy(pattern, { unsupported: 'throw' }), TypeError);
+          }
+        }
+      `,
+      context
+    );
+  });
+}
+
 const { spawnSync } = require('node:child_process');
 const optionalNames = ['BigInt', 'BigInt64Array', 'BigUint64Array', 'AggregateError', 'Float16Array', 'Buffer'];
 const optionalMembers = [

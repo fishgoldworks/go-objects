@@ -447,11 +447,15 @@ test('browser example instrumentation preserves annotated return control flow', 
 
 test('README script delivery selects the exact version and rejects unrelated URLs', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'go-objects-browser-document-'));
-  const { browserDocument } = require('../../scripts/test-examples');
+  const { browserDocument, browserExamples } = require('../../scripts/test-examples');
   const prefix = 'https://cdn.jsdelivr.net/npm/go-objects@1.0.0/';
 
   try {
     fs.writeFileSync(path.join(root, 'package.json'), JSON.stringify({ name: 'go-objects', version: '1.0.0' }));
+    fs.mkdirSync(path.join(root, 'docs'));
+    fs.mkdirSync(path.join(root, 'dist'));
+    fs.writeFileSync(path.join(root, 'docs/API.md'), '# API\n');
+    fs.writeFileSync(path.join(root, 'dist/go-objects.min.js'), '');
     const document = (url) =>
       fs.writeFileSync(
         path.join(root, 'README.md'),
@@ -463,6 +467,7 @@ test('README script delivery selects the exact version and rejects unrelated URL
       );
 
     document(prefix + 'dist/go-objects.min.js');
+    assert.equal(browserExamples(root).length, 1);
     const readable = browserDocument(root, 'go-objects.js');
 
     assert.equal(readable.scriptUrl, prefix + 'dist/go-objects.js');

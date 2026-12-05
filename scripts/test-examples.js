@@ -319,7 +319,7 @@ function browserExamples(directory = root) {
         const external = /\bsrc="([^"]+)"/.exec(attributes);
 
         if (external) {
-          assert.equal(external[1], './dist/go-objects.js', 'Unexpected documented classic bundle');
+          assert.match(external[1], /^\.\/dist\/go-objects(?:\.min)?\.js$/, 'Unexpected documented classic bundle');
           assert.ok(fs.existsSync(path.join(directory, external[1])));
           continue;
         }
