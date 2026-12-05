@@ -55,6 +55,7 @@ function asEsm(code) {
       edits.push({ start: call.getStart(ast), end: call.end, text: '(await import(' + specifier + ')).default' });
       continue;
     }
+
     edits.push({
       start: statement.getStart(ast),
       end: statement.end,
